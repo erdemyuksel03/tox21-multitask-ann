@@ -1,0 +1,8 @@
+model,n_parameters,mean_fit_sec_per_run,scaffold_test_roc_auc
+LogReg,,0.6,0.7305
+RandomForest,,89.6,0.7354
+MLP-A,13378572.0,115.5,0.7211
+MLP-B,2629132.0,42.6,0.7263
+MLP-C,2635276.0,36.8,0.7605
+GNN,343184.0,142.3,0.7589
+GNN-B,344720.0,130.3,0.78

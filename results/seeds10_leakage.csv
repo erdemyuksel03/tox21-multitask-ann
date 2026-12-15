@@ -1,0 +1,11 @@
+n_train,n_valid,n_test,smiles_overlap_train_test,smiles_overlap_train_valid,smiles_overlap_valid_test,scaffold_overlap_train_test,scaffold_overlap_train_valid,scaffold_overlap_valid_test,n_scaffolds_train,n_scaffolds_test,protocol,seed
+6040,755,756,0,0,0,0,0,0,758,756,scaffold,5
+6040,755,756,0,0,0,0,0,0,758,756,scaffold,6
+6040,755,756,0,0,0,0,0,0,758,756,scaffold,7
+6040,755,756,0,0,0,0,0,0,758,756,scaffold,8
+6040,755,756,0,0,0,0,0,0,758,756,scaffold,9
+6041,755,755,0,0,0,167,159,65,1918,350,random,5
+6041,755,755,0,0,0,154,182,66,1909,338,random,6
+6041,755,755,0,0,0,165,176,76,1897,356,random,7
+6041,755,755,0,0,0,153,173,69,1881,350,random,8
+6041,755,755,0,0,0,144,177,68,1908,329,random,9

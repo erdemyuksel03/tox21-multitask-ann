@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Sanal ortam — requirements.txt ile yeniden kurulur
+.venv/
+venv/
+env/
+
+# Ham veri: yeniden dagitilmaz, kaynagindan indirilir.
+# Komut README.md icinde ("Veri" bolumu).
+data/tox21.csv.gz
+data/*.csv
+data/*.gz
+
+# Isletim sistemi / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Gecici
+*.tmp
+*.log
+~$*

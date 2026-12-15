@@ -1,0 +1,11 @@
+,0
+scaffold/Majority,0.0
+scaffold/LogReg,0.8852672576904297
+scaffold/RandomForest,30.305347442626953
+scaffold/MLP-A,38.688265800476074
+scaffold/MLP-B,5.957782745361328
+random/Majority,0.0
+random/LogReg,1.057795524597168
+random/RandomForest,33.39106726646423
+random/MLP-A,30.849515438079834
+random/MLP-B,6.870361089706421

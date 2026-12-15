@@ -1,0 +1,114 @@
+{
+  "desc_full": {
+    "dim": 214,
+    "MLP-B": {
+      "hidden": [
+        1024,
+        512
+      ],
+      "dropout": 0.5,
+      "weight_decay": 0.003,
+      "pos_weight_cap": 10.0
+    },
+    "MLP-B_valid_auc": 0.7988605334348368,
+    "MLP-A": {
+      "hidden": [
+        512,
+        128
+      ],
+      "dropout": 0.5,
+      "weight_decay": 0.03,
+      "pos_weight_cap": 50.0
+    },
+    "MLP-A_valid_auc": 0.8035648858562445,
+    "RF": {
+      "n_estimators": 500,
+      "max_features": 0.1
+    },
+    "RF_valid_auc": 0.7951752169561784
+  },
+  "morgan_r2_2048+desc_full": {
+    "dim": 2262,
+    "MLP-B": {
+      "hidden": [
+        1024,
+        512
+      ],
+      "dropout": 0.5,
+      "weight_decay": 0.003,
+      "pos_weight_cap": 10.0
+    },
+    "MLP-B_valid_auc": 0.7992167026682836,
+    "MLP-A": {
+      "hidden": [
+        512,
+        128
+      ],
+      "dropout": 0.5,
+      "weight_decay": 0.03,
+      "pos_weight_cap": 50.0
+    },
+    "MLP-A_valid_auc": 0.8080686341573969,
+    "RF": {
+      "n_estimators": 500,
+      "max_features": "sqrt"
+    },
+    "RF_valid_auc": 0.7961444066732336
+  },
+  "atompair_2048_count": {
+    "dim": 2006,
+    "MLP-B": {
+      "hidden": [
+        1024,
+        512
+      ],
+      "dropout": 0.3,
+      "weight_decay": 0.01,
+      "pos_weight_cap": 10.0
+    },
+    "MLP-B_valid_auc": 0.7781477143657166,
+    "MLP-A": {
+      "hidden": [
+        512,
+        128
+      ],
+      "dropout": 0.5,
+      "weight_decay": 0.03,
+      "pos_weight_cap": 50.0
+    },
+    "MLP-A_valid_auc": 0.7773313411450418,
+    "RF": {
+      "n_estimators": 500,
+      "max_features": "sqrt"
+    },
+    "RF_valid_auc": 0.7850077701103847
+  },
+  "atompair_2048": {
+    "dim": 2020,
+    "MLP-B": {
+      "hidden": [
+        1024,
+        512
+      ],
+      "dropout": 0.5,
+      "weight_decay": 0.001,
+      "pos_weight_cap": 10.0
+    },
+    "MLP-B_valid_auc": 0.7810014119316143,
+    "MLP-A": {
+      "hidden": [
+        512,
+        128
+      ],
+      "dropout": 0.5,
+      "weight_decay": 0.01,
+      "pos_weight_cap": 50.0
+    },
+    "MLP-A_valid_auc": 0.7839495728078885,
+    "RF": {
+      "n_estimators": 500,
+      "max_features": "sqrt"
+    },
+    "RF_valid_auc": 0.7766506748032173
+  }
+}

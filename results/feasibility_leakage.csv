@@ -1,0 +1,3 @@
+n_train,n_valid,n_test,smiles_overlap_train_test,smiles_overlap_train_valid,smiles_overlap_valid_test,scaffold_overlap_train_test,scaffold_overlap_train_valid,scaffold_overlap_valid_test,n_scaffolds_train,n_scaffolds_test,protocol
+6040,755,756,0,0,0,0,0,0,758,756,scaffold
+6041,755,755,0,0,0,165,163,66,1909,359,random

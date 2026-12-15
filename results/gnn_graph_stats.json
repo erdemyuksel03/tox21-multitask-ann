@@ -1,0 +1,9 @@
+{
+  "n_molecules": 7551,
+  "atom_feature_dim": 42,
+  "bond_feature_dim": 7,
+  "mean_atoms": 18.358098265130447,
+  "max_atoms": 132,
+  "mean_bonds_directed": 38.22698980267514,
+  "n_single_atom_molecules": 19
+}

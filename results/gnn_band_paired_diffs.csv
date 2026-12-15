@@ -1,0 +1,19 @@
+similarity_bin,karsilastirma,mean_diff,std_diff,ayni_yon,anlamli
+<0.3,GNN-B − MLP-C,-0.0052,0.0354,False,False
+<0.3,GNN − MLP-C,-0.0528,0.0646,False,False
+<0.3,GNN-B − RandomForest,0.087,0.0149,True,True
+0.3–0.4,GNN-B − MLP-C,0.0415,0.0203,True,True
+0.3–0.4,GNN − MLP-C,0.0141,0.0192,False,False
+0.3–0.4,GNN-B − RandomForest,0.0693,0.0147,True,True
+0.4–0.5,GNN-B − MLP-C,0.0356,0.0238,True,True
+0.4–0.5,GNN − MLP-C,0.0236,0.0283,False,False
+0.4–0.5,GNN-B − RandomForest,0.0771,0.0415,True,True
+0.5–0.6,GNN-B − MLP-C,0.0249,0.0163,False,False
+0.5–0.6,GNN − MLP-C,0.0129,0.0213,False,False
+0.5–0.6,GNN-B − RandomForest,0.0333,0.0157,True,True
+0.6–0.7,GNN-B − MLP-C,-0.0076,0.0478,False,False
+0.6–0.7,GNN − MLP-C,-0.0235,0.0333,False,False
+0.6–0.7,GNN-B − RandomForest,-0.0144,0.0244,False,False
+>0.7,GNN-B − MLP-C,-0.0687,0.0361,True,True
+>0.7,GNN − MLP-C,-0.0622,0.0554,False,False
+>0.7,GNN-B − RandomForest,-0.0429,0.0204,True,True

@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tox21 Çok-Görevli Toksisite Tahmini: Temsil, Görev Paylaşımı ve İskelet Genellemesi Üzerine Kontrollü Bir Çalışma</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --surface-1:#ffffff; --page:#f4f4f3; --ink:#191919; --ink-2:#5c5c5c; --ink-3:#8a8a8a;
+  --grid:#e7e7e7; --axis:#c2c2c2; --rule:#d8d8d6;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894;
+  --good:#006c10; --crit:#dc3c3d; --warn:#fbb315;
+  --tint:#f7f9fc;
+}
+:root[data-theme="dark"]{
+  --surface-1:#191919; --page:#0b0b0b; --ink:#efefef; --ink-2:#a8a8a8; --ink-3:#7c7c7c;
+  --grid:#303030; --axis:#474747; --rule:#333331;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888;
+  --good:#53c556; --crit:#eb6263; --warn:#fbb315;
+  --tint:#1f2227;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --surface-1:#191919; --page:#0b0b0b; --ink:#efefef; --ink-2:#a8a8a8; --ink-3:#7c7c7c;
+    --grid:#303030; --axis:#474747; --rule:#333331;
+    --s1:#338ced; --s2:#e76624; --s3:#00a888;
+    --good:#53c556; --crit:#eb6263; --warn:#fbb315;
+    --tint:#1f2227;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--page); color:var(--ink);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:15px; line-height:1.5;
+}
+.sheet{
+  max-width:1120px; margin:0 auto; background:var(--surface-1);
+  padding:48px 56px 72px;
+  box-shadow:0 1px 3px rgba(0,0,0,.07), 0 12px 32px rgba(0,0,0,.05);
+}
+:root[data-theme="dark"] .sheet,
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sheet{box-shadow:none}}
+
+/* ---- front matter ---- */
+.docinfo{
+  font-size:11px; letter-spacing:.09em; text-transform:uppercase;
+  color:var(--ink-3); border-bottom:1px solid var(--rule);
+  padding-bottom:10px; margin-bottom:28px; display:flex; flex-wrap:wrap; gap:6px 20px;
+}
+h1.title{
+  font-size:28px; line-height:1.24; font-weight:600; letter-spacing:-.015em;
+  margin:0 0 18px; text-align:center; max-width:800px; margin-inline:auto;
+}
+.byline{text-align:center; font-size:14px; margin:0 0 4px}
+.affil{text-align:center; font-size:12.5px; color:var(--ink-2); margin:0 0 32px; line-height:1.6}
+.abstract{
+  max-width:860px; margin:0 auto 10px; font-size:13.5px; line-height:1.62;
+}
+.abstract p{margin:0 0 10px}
+.abstract .lead{font-weight:600; font-style:italic}
+.kw{max-width:860px;margin:0 auto 36px;font-size:13px}
+.kw b{font-style:italic;font-weight:600}
+
+/* ---- two-column body ---- */
+.body{
+  column-count:2; column-gap:30px; font-size:13.6px; line-height:1.62;
+  text-align:justify; hyphens:auto;
+  border-top:1px solid var(--rule); padding-top:26px;
+}
+.body > *{break-inside:avoid-column}
+.body p{margin:0 0 10px; break-inside:auto}
+h2{
+  font-size:12px; font-weight:600; letter-spacing:.07em; text-transform:uppercase;
+  margin:20px 0 8px; text-align:center; break-after:avoid;
+}
+h2:first-child{margin-top:0}
+h3{
+  font-size:13.2px; font-weight:600; font-style:italic; letter-spacing:0;
+  margin:14px 0 6px; break-after:avoid;
+}
+h4{font-size:13.2px;font-weight:600;margin:12px 0 4px;break-after:avoid}
+.body ul,.body ol{margin:0 0 10px; padding-left:20px}
+.body li{margin:0 0 5px}
+code{
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:.9em;
+  background:var(--tint); padding:1px 4px; border-radius:3px;
+}
+.eq{
+  display:block; text-align:center; margin:10px 0; font-size:13.5px;
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+
+/* ---- full-width blocks ---- */
+.span{column-span:all; break-inside:avoid; margin:20px 0 22px}
+figure{margin:0}
+figcaption,.tabcap{
+  font-size:11.8px; line-height:1.5; color:var(--ink-2); margin-top:9px;
+}
+.tabcap{margin:0 0 8px; text-align:center; color:var(--ink)}
+.tabcap b{font-weight:600; letter-spacing:.04em; text-transform:uppercase; font-size:11px}
+figcaption b{color:var(--ink); font-weight:600}
+
+/* ---- tables ---- */
+table{border-collapse:collapse; width:100%; font-size:11.9px; font-variant-numeric:tabular-nums}
+th,td{padding:4.5px 8px; text-align:right; border:none}
+th:first-child,td:first-child{text-align:left}
+thead th{
+  border-top:1.2px solid var(--ink); border-bottom:.8px solid var(--ink);
+  font-weight:600; vertical-align:bottom; color:var(--ink);
+}
+tbody tr:last-child td{border-bottom:1.2px solid var(--ink)}
+tbody td{border-bottom:1px solid var(--grid)}
+tbody tr.grp td{
+  background:var(--tint); font-weight:600; text-align:left; font-size:11px;
+  letter-spacing:.05em; text-transform:uppercase; color:var(--ink-2);
+}
+tbody tr.best td{font-weight:700}
+.sub{color:var(--ink-3); font-size:10.8px}
+.pos{color:var(--good)} .neg{color:var(--crit)}
+.sig{font-weight:700}
+.nowrap{white-space:nowrap}
+
+/* ---- callout ---- */
+.note{
+  background:var(--tint); border-left:2.5px solid var(--s1);
+  padding:11px 14px; font-size:12.8px; line-height:1.56; margin:12px 0;
+}
+.note .h{font-weight:600; display:block; margin-bottom:3px}
+.note.caution{border-left-color:var(--warn)}
+
+/* ---- charts ---- */
+.chart{width:100%; display:block; overflow:visible}
+.chart text{font-family:Inter,system-ui,sans-serif}
+.ax{font-size:10.5px; fill:var(--ink-2)}
+.axt{font-size:10.5px; fill:var(--ink-2); font-weight:500}
+.vlab{font-size:10.5px; fill:var(--ink); font-variant-numeric:tabular-nums}
+.gl{stroke:var(--grid); stroke-width:1}
+.bl{stroke:var(--axis); stroke-width:1}
+.legend{display:flex; flex-wrap:wrap; gap:7px 20px; font-size:11.5px; color:var(--ink-2); margin:2px 0 10px; justify-content:center}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.sw{width:11px; height:11px; border-radius:2.5px; display:inline-block}
+.tip{
+  position:fixed; pointer-events:none; opacity:0; transition:opacity .08s;
+  background:var(--ink); color:var(--surface-1); font-size:11.5px; line-height:1.45;
+  padding:7px 10px; border-radius:5px; z-index:50; max-width:260px;
+  font-variant-numeric:tabular-nums; box-shadow:0 3px 10px rgba(0,0,0,.2);
+}
+.tip b{font-weight:600}
+.hitz{fill:transparent; cursor:default}
+
+/* ---- refs & footer ---- */
+.refs{column-count:2; column-gap:30px; font-size:11.6px; line-height:1.5; counter-reset:r}
+.refs div{margin:0 0 7px; padding-left:24px; text-indent:-24px; break-inside:avoid}
+.refs i{font-style:italic}
+
+/* ---- toolbar ---- */
+.bar{
+  position:sticky; top:0; z-index:40; background:var(--surface-1);
+  border-bottom:1px solid var(--rule); padding:7px 56px;
+  display:flex; gap:10px; align-items:center; justify-content:flex-end;
+  max-width:1120px; margin:0 auto; font-size:12px;
+}
+.bar .t{margin-right:auto; color:var(--ink-3); font-size:11px; letter-spacing:.06em; text-transform:uppercase}
+button{
+  font:inherit; font-size:12px; color:var(--ink); background:var(--surface-1);
+  border:1px solid var(--rule); border-radius:5px; padding:4px 10px; cursor:pointer;
+}
+button:hover{background:var(--tint)}
+button[aria-pressed="true"]{background:var(--ink); color:var(--surface-1); border-color:var(--ink)}
+
+@media (max-width:860px){
+  .sheet{padding:28px 20px 48px}
+  .bar{padding:7px 20px}
+  .body,.refs{column-count:1}
+  h1.title{font-size:23px}
+}
+@media print{
+  .bar{display:none}
+  body{background:#fff}
+  .sheet{box-shadow:none; max-width:none; padding:0}
+  .span{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <span class="t">COM4573 · Dönem Projesi · Final Raporu</span>
+  <button id="tblBtn" aria-pressed="false">Şekilleri tablo olarak göster</button>
+  <button id="thBtn">Koyu / açık</button>
+</div>
+
+<div class="sheet">
+
+<div class="docinfo">
+  <span>Ankara Üniversitesi</span>
+  <span>Bilgisayar Mühendisliği</span>
+  <span>COM4573 — Yapay Sinir Ağları</span>
+  <span>Aralık 2026</span>
+</div>
+
+<h1 class="title">Tox21 Çok-Görevli Toksisite Tahmini: Temsil, Görev&nbsp;Paylaşımı ve İskelet Genellemesi Üzerine Kontrollü Bir Çalışma</h1>
+
+<p class="byline">Mehmet Erdem Yüksel</p>
+<p class="affil">Bilgisayar Mühendisliği Bölümü, Ankara Üniversitesi<br>Öğrenci No. 22290344</p>
+
+<div class="abstract">
+  <p><span class="lead">Özet —</span> Tox21 veri kümesi, 7.551 küçük molekül üzerinde ölçülmüş 12 ayrı hücresel toksisite tahlilini içerir; etiketlerin %7–26'sı eksiktir ve pozitif sınıf oranı tahlile göre %2,4 ile %14,9 arasında değişir. Bu çalışma, çok-görevli bir yapay sinir ağının bu 12 tahlili birlikte öğrenmesinin tek-görevli öğrenmeye kıyasla fayda sağlayıp sağlamadığını kontrollü bir deney tasarımıyla ölçer. Eksik etiketler maskelenmiş kayıp fonksiyonuyla, sınıf dengesizliği görev başına pozitif ağırlıklandırmayla ele alınmıştır. Molekül ön işleme, tekrar temizliği ve iskelet çıkarımı bölmeden önce yapılmış; iskelet temelli bölmede eğitim ve test kümeleri arasında sıfır molekül ve sıfır iskelet örtüşmesi doğrulanmıştır. Dört hücreli (2×2) bir faktöriyel tasarım, görev paylaşımı ile tanımlayıcı eklemenin etkilerini birbirinden ayırmak için eşit eğitim bütçesiyle kurulmuştur. On tohum üzerinden eşleştirilmiş testler, görev paylaşımının faydasının <b>bölme protokoluna bağlı</b> olduğunu göstermektedir: rastgele bölmede paylaşım dört temsilin dördünde de ROC-AUC'yi artırır (+0,013 ile +0,018 arası, tümü Holm düzeltmesi sonrası anlamlı), iskelet bölmesinde ise hiçbirinde anlamlı bir kazanç yoktur (+0,006 ile +0,010 arası, <i>p</i><sub>Holm</sub> ≥ 0,059) ve parmak izi üzerinde PR-AUC'yi anlamlı biçimde <i>bozar</i> (−0,019). Tahlil başına çözümleme, ortalamanın içinde zıt yönlü iki etkiyi gizlediğini ortaya koyar: pozitif örnek sayısı ile paylaşım kazancı arasında anlamlı ters sıra ilişkisi vardır (Spearman <i>ρ</i> = −0,685, <i>p</i> = 0,014). Paylaşımın <i>yapısı</i> ise önemsizdir: on iki görevi kimyasal mekanizmaya göre iki gövdeye ayırmak, aynı boyutta rastgele bir ayırmadan ölçülebilir bir fark yaratmaz (dört hücrenin dördünde de <i>p</i><sub>Holm</sub> = 1,00). Temsil seçimi ise belirleyicidir: 2048 bitlik Morgan parmak izi yerine 214 RDKit tanımlayıcısı kullanmak ROC-AUC'yi +0,043 artırmaktadır (10/10 tohum, <i>p</i><sub>Holm</sub> &lt; 0,0001). En iyi tek model, iskelet bölmesinde 0,785 ± 0,014 ROC-AUC ile bir sinir ağı değil rastgele ormandır; altı modelin sıra ortalamasıyla kurulan topluluk 0,806 ± 0,019'a çıkar. Her iki değer de aynı görev için yayımlanmış grafik sinir ağı kıyaslama değerlerinin (0,775–0,776) üzerindedir. Tüm etiketler laboratuvar tahlil sonuçlarıdır; tahminler insan veya çevre toksisitesinin doğrudan kanıtı değildir.</p>
+</div>
+<p class="kw"><b>Anahtar kelimeler —</b> çok-görevli öğrenme, toksisite tahmini, Tox21, moleküler tanımlayıcılar, iskelet bölmesi, sınıf dengesizliği, eksik etiket, grafik sinir ağları</p>
+
+<div class="body">
+
+<h2>I. Giriş</h2>
+
+<p>Bir kimyasalın insan sağlığına ya da çevreye zarar verip vermeyeceğini laboratuvarda ölçmek pahalı ve yavaştır. Bu nedenle hesaplamalı tarama, aday bileşikleri deneysel doğrulamadan önce sıralamak için kullanılır. Tox21 girişimi bu amaçla, yaklaşık yedi bin bileşiği on iki farklı hücresel tahlilde test ederek açık bir kıyaslama kümesi oluşturmuştur [1].</p>
+
+<p>Burada tam olarak neyin tahmin edildiğini başta netleştirmek gerekir, çünkü sonuçların yorumu buna bağlıdır. On iki etiketin her biri, belirli bir biyolojik yol üzerinde yapılmış <i>in vitro</i> bir tahlilin sonucudur: örneğin NR-AR etiketi, bileşiğin androjen reseptörüyle etkileşime girip girmediğini hücre kültüründe ölçen bir deneyin çıktısıdır. Bu etiket "bu madde insanda toksiktir" demez. Bir bileşiğin bir hücresel yolu etkilemesi, canlı bir organizmada zarar oluşturması için gerekli olabilir ancak yeterli değildir; emilim, dağılım, metabolizma ve atılım süreçleri, doz, maruz kalma süresi ve türler arası farklar bu zincirin dışında kalır. Dolayısıyla bu çalışmada eğitilen modeller <b>laboratuvar tahlil sonuçlarını</b> tahmin eder; çıktıları insan veya çevre toksisitesine dair doğrudan kanıt değil, deneysel önceliklendirme için bir sıralama sinyalidir. Bu ayrım yalnızca bir uyarı değildir: modelin hata yaptığı yerlerin nasıl okunacağını da belirler.</p>
+
+<p>Veri kümesinin yapısı iki tasarım sorusunu doğal olarak gündeme getirir. Birincisi, on iki tahlil aynı moleküller üzerinde ölçüldüğü ve ortak kimyasal mekanizmaları paylaştığı için, bunların ortak bir gösterim üzerinden birlikte öğrenilmesi tek tek öğrenilmesine kıyasla fayda sağlayabilir. Bu, çok-görevli öğrenmenin klasik gerekçesidir. İkincisi, etiket matrisi seyrektir; her bileşik her tahlilde test edilmemiştir. Eksikliğin oranı tahlile göre %7,4 ile %26,1 arasında değişir. Eksik etiketlerin tutarsız biçimde ele alınması, hem eğitim sinyalini hem de bildirilen başarı ölçütlerini sessizce bozabilir.</p>
+
+<p>Bu rapor şu katkıları sunar:</p>
+<ol>
+  <li>Görev paylaşımı ile girdi temsilinin etkilerini ayıran, eşit eğitim bütçeli dört hücreli bir faktöriyel tasarım ve bu tasarım üzerinde <b>on tohumla</b> eşleştirilmiş istatistiksel testler.</li>
+  <li>Eksik etiketlerin tüm modellerde ve tüm ölçütlerde aynı maske üzerinden işlendiğinin sayısal doğrulaması.</li>
+  <li>İskelet bölmesinde sıfır molekül ve sıfır iskelet örtüşmesinin bölme başına doğrulanması, ve rastgele bölmeyle arasındaki iyimserlik farkının ölçülmesi.</li>
+  <li>On yedi moleküler temsilin taranması ve dört adayın tam deneyi; 217 RDKit tanımlayıcısının sekiz aileye bölünerek iki yönlü ablasyonla incelenmesi.</li>
+  <li>Tahlil başına ROC-AUC ve PR-AUC raporlaması, ve çok-görevli öğrenmenin faydasının tahlilin veri bütçesine göre nasıl değiştiğinin ölçülmesi.</li>
+  <li>Görev paylaşımının <i>yapısının</i> sınanması: on iki görevin kimyasal mekanizmaya göre iki gövdeye ayrılması, aynı boyutta <b>rastgele bir ayırma kontrolüyle</b> karşılaştırılarak test edilmiştir. Kontrol olmadan bu deneyin sonucu yanlış yorumlanırdı.</li>
+  <li>Altı taban modelin dört ayrı yöntemle birleştirilmesi, hata kalıklarının model çiftleri arasındaki ilişkisinin ölçülmesi ve istiflenmiş birleştirmenin neden başarısız olduğunun gösterilmesi.</li>
+</ol>
+
+<h2>II. İlgili Çalışmalar</h2>
+
+<p>Tox21 Veri Yarışması'nın kazananı olan DeepTox, çok görevli derin ağların kimyasal tanımlayıcı ve parmak izi birleşimleriyle beslendiğinde o dönemin klasik yöntemlerini geçtiğini göstermiştir [6]. MoleculeNet, Tox21'i standart bir kıyaslama olarak kurumsallaştırmış ve grafik tabanlı modellerin parmak izi temelli taban çizgilerine karşı değerlendirilmesini kolaylaştırmıştır [2]. Kearnes ve arkadaşları, grafik evrişim modellerinin Tox21'de rastgele orman taban çizgilerini belirgin biçimde geçtiğini bildirmiştir [5].</p>
+
+<p>Ancak bu üstünlüğün koşullu olduğuna dair güçlü kanıtlar vardır. Jiang ve arkadaşlarının tanımlayıcı tabanlı ve grafik tabanlı modelleri sistematik olarak karşılaştırdığı çalışma, ortalamada tanımlayıcı tabanlı modellerin hem tahmin doğruluğu hem de hesaplama verimliliği açısından grafik tabanlı modelleri geçtiğini, ancak Tox21 ve ToxCast gibi daha büyük çok-görevli kümelerde grafik modellerinin öne geçebildiğini bulmuştur [4]. Daha yeni ve yinelenebilirliğe odaklanan bir Tox21 sıralama tablosu çalışması ise, moleküler tanımlayıcılarla beslenen rastgele orman ve XGBoost gibi geleneksel yöntemlerin yalnızca grafiğe dayanan yaklaşımları geçtiğini bildirmektedir [13]. Dolayısıyla literatürdeki tablo tek yönlü değildir ve sonucun bölme protokolüne, ayar titizliğine ve temsil seçimine duyarlı olduğu anlaşılmaktadır.</p>
+
+<p>Karşılaştırma için en kullanışlı sabit referans, Open Graph Benchmark'ın <code>ogbg-moltox21</code> kümesidir: aynı on iki tahlil, 7.831 molekül ve standartlaştırılmış bir iskelet bölmesi [3]. Bu kurulumda sanal düğümlü GIN modeli %77,57 ± 0,62, sanal düğümlü GCN %77,46 test ROC-AUC bildirmektedir; sanal düğüm olmadan GIN %74,91'e düşer. Aynı veri kümesinin rastgele bölmesinde ise en iyi GIN %86,03 ± 1,37'ye ulaşır. İskelet ve rastgele bölme arasındaki bu yaklaşık sekiz puanlık fark, protokol seçiminin modeller arası farklardan daha büyük bir etki yarattığını göstermesi bakımından önemlidir.</p>
+
+<p>Çok-görevli öğrenmenin ne zaman fayda sağladığı konusunda ise literatür, faydanın görev ilişkisine ve görev başına veri miktarına bağlı olduğunu öne sürer. Bu çalışmanın tahlil başına çözümlemesi, bu beklentiyi doğrudan sınamaktadır.</p>
+
+<h2>III. Veri Kümesi ve Ön İşleme</h2>
+
+<p>Ham veri, DeepChem dağıtımındaki Tox21 dosyasıdır: SMILES dizgileri ve on iki ikili etiket. Ön işleme hattı sırayla şu adımlardan geçer: SMILES ayrıştırma, RDKit ile standartlaştırma ve kanonik SMILES üretimi, tuz/karşı iyon ayrıştırmasının ardından en büyük bileşenin seçilmesi, ayrıştırılamayan kayıtların düşürülmesi ve kanonik SMILES üzerinden tekrar birleştirme. Bu adımların tamamı <b>bölmeden önce</b> ve bir kez uygulanır.</p>
+
+<p>Sıralamanın bu olması bir tercih değil, bir zorunluluktur. Eğer tekrarlar bölmeden sonra temizlenseydi, aynı molekülün iki farklı kaydı eğitim ve test kümelerine düşebilir ve model test sırasında zaten gördüğü bir molekülle sınanabilirdi. Benzer biçimde, Bemis–Murcko iskeletleri bölmeden sonra hesaplanırsa, bölme ölçütü ile bölmenin kendisi arasında tutarsızlık doğar. Temizleme sonrası elde edilen küme <b>7.551 benzersiz molekül</b> içerir ve Tablo I'de özetlenmiştir.</p>
+
+<div class="span">
+  <p class="tabcap"><b>Tablo I</b><br>Tahlil başına etiket istatistikleri (temizlenmiş küme, 7.551 molekül)</p>
+  <table>
+    <thead><tr>
+      <th>Tahlil</th><th>Etiketli</th><th>Pozitif</th><th>Pozitif oranı</th><th>Eksik oranı</th><th>neg/poz</th>
+    </tr></thead>
+    <tbody id="t1"></tbody>
+  </table>
+  <p class="tabcap" style="text-align:left;color:var(--ink-2);font-size:11.3px;margin-top:8px">
+    Pozitif oranı yalnızca etiketli kayıtlar üzerinden hesaplanmıştır. Eksik oranı yüksek olan tahliller
+    aynı zamanda genellikle pozitif oranı yüksek olanlardır; bu, eksikliğin rastgele olmadığına işaret eder
+    ve Bölüm IX'da ele alınmıştır.
+  </p>
+</div>
+
+<h3>A. Eksik etiketlerin ele alınması</h3>
+
+<p>Etiket matrisi <i>Y</i> ∈ {0,1}<sup>N×12</sup> ile birlikte aynı boyutta bir maske matrisi <i>M</i> ∈ {0,1}<sup>N×12</sup> tutulur; <i>M<sub>ij</sub></i> = 1 yalnızca <i>i</i> molekülü <i>j</i> tahlilinde ölçülmüşse geçerlidir. Bu maske tek bir yerde üretilir ve tüm modeller ile tüm ölçüt hesaplamaları aynı maskeyi kullanır. Sinir ağlarında kayıp, maskelenmiş ikili çapraz entropidir:</p>
+
+<span class="eq">L = Σ<sub>ij</sub> M<sub>ij</sub> · BCE(ŷ<sub>ij</sub>, y<sub>ij</sub>) ⁄ Σ<sub>ij</sub> M<sub>ij</sub></span>
+
+<p>Bölen, maskelenmiş eleman sayısı olduğundan, eksik etiketler ne gradyana katkı verir ne de kaybı seyreltir. Klasik modellerde (rastgele orman, lojistik regresyon) her tahlil için ayrı bir sınıflandırıcı yalnızca o tahlilde etiketli satırlarla eğitilir. Değerlendirmede ise ROC-AUC, PR-AUC ve F1, görev başına yalnızca maskelenmiş satırlar üzerinden hesaplanır.</p>
+
+<p>Bu tutarlılığın varsayılmak yerine ölçülmesi gerekir, çünkü maskeleme hatası sessizdir: model yine eğitilir, ölçüt yine bir sayı üretir, yalnızca sayı yanlış olur. Bu nedenle tüm model–protokol–tohum–tahlil birleşimleri için, değerlendirmede kullanılan örnek sayısının gerçek maske toplamına eşit olup olmadığı karşılaştırılmıştır. <b>240 birleşimin tamamında</b> değerlendirilen örnek sayısı ilgili maske toplamına birebir eşittir; tutarsızlık sayısı sıfırdır. Böylece modeller arası karşılaştırmalar aynı örnek kümeleri üzerinde yapılmış olur.</p>
+
+<h3>B. Bölme protokolleri ve sızıntı denetimi</h3>
+
+<p>İki bölme protokolü kullanılmıştır. <b>Rastgele bölme</b>, molekülleri 80/10/10 oranında gelişigüzel ayırır. <b>İskelet bölmesi</b>, her molekülün Bemis–Murcko iskeletini [7] çıkarır ve iskeletleri bütün olarak kümelere atar; böylece aynı çekirdek yapıyı paylaşan moleküller aynı kümede kalır. İkincisi, gerçek kullanımı daha iyi temsil eder: yeni bir bileşik taranırken eğitim kümesinde onun yakın yapısal akrabası bulunmaz.</p>
+
+<p>Her bölme için üç örtüşme sayacı kaydedilmiştir: kanonik SMILES örtüşmesi, iskelet örtüşmesi ve küme büyüklükleri. İskelet protokolünün beş tohumunun tamamında eğitim–test, eğitim–geçerleme ve geçerleme–test SMILES örtüşmesi sıfırdır ve <b>iskelet örtüşmesi de sıfırdır</b>. Rastgele protokolde ise, beklendiği gibi, eğitim ile test arasında 165–193 iskelet ortaktır. Bu sayı kendi başına bir hata değildir; rastgele bölmenin tanımı gereği böyle olması gerekir. Ancak iki protokol arasındaki başarı farkının neden bu kadar büyük olduğunu açıklayan temel etmen tam olarak budur.</p>
+
+<h3>C. Sınıf dengesizliği</h3>
+
+<p>Pozitif sınıf oranı eğitim kümesinde %2,4 (NR-PPAR-gamma) ile %14,9 (SR-MMP) arasında değişir. Sinir ağlarında bu, görev başına pozitif ağırlıkla ele alınır: <i>w<sub>j</sub></i> = min(<i>n</i><sub>neg,<i>j</i></sub>/<i>n</i><sub>poz,<i>j</i></sub>, <i>c</i>), burada <i>c</i> bir üst sınırdır ve ağırlıklar yalnızca eğitim bölümünden hesaplanır. Üst sınır, çok seyrek görevlerde gradyanın tek bir pozitif örnek tarafından domine edilmesini engellemek için konulmuştur.</p>
+
+<p>Üst sınırın bağlayıcı olup olmadığı önemsiz bir ayrıntı değildir. Tablo II, çok-görevli ağ için seçilen <i>c</i> = 10 değerinin <b>on iki tahlilin sekizinde</b> gerçekten devrede olduğunu göstermektedir; örneğin NR-PPAR-gamma için ham oran 39,8 iken uygulanan ağırlık 10'dur. Buna karşılık rastgele ormanda kullanılan <code>class_weight="balanced"</code> ayarı üst sınırsızdır ve aynı tahlil için 20,4 ağırlık uygular. İki model ailesi bu nedenle dengesizliğe farklı şiddette tepki verir ve bu fark, Bölüm VII'de görülen PR-AUC farklarının mekanik bir açıklamasını sunar.</p>
+
+<div class="span">
+  <p class="tabcap"><b>Tablo II</b><br>Eğitim bölümünde sınıf dengesizliği ve uygulanan pozitif ağırlıklar (iskelet, tohum 0)</p>
+  <table>
+    <thead><tr>
+      <th>Tahlil</th><th>Etiketli</th><th>Pozitif</th><th>Pozitif %</th><th>neg/poz</th>
+      <th>Ağırlık (<i>c</i>=10)</th><th>Ağırlık (<i>c</i>=50)</th><th>sklearn <i>balanced</i></th><th>Sınır devrede</th>
+    </tr></thead>
+    <tbody id="t2"></tbody>
+  </table>
+</div>
+
+<h2>IV. Moleküler Temsiller</h2>
+
+<p>Bir molekülü sabit uzunlukta bir vektöre dönüştürmenin tek bir doğru yolu yoktur ve seçim sonucu doğrudan etkiler. Bu çalışmada on dört tekil temsil ve üç birleşim taranmıştır. Temsiller üç kavramsal aileye ayrılır.</p>
+
+<p><b>Alt yapı parmak izleri</b> bir molekülde belirli yerel desenlerin bulunup bulunmadığını ikili bitlerle kodlar. Morgan/ECFP parmak izi [8], her atomun belirli bir yarıçap içindeki komşuluğunu özetler; yarıçap (1, 2, 3) ve bit sayısı (1024, 2048, 4096) değiştirilerek incelenmiştir. FCFP değişkeni, atom kimliği yerine farmakofor benzeri işlevsel değişmezler kullanır. Sayım (<i>count</i>) değişkenleri, bir desenin varlığı yerine kaç kez görüldüğünü tutar. RDKit yol parmak izi, MACCS (167 anahtar) ve Avalon da bu aileye girer.</p>
+
+<p><b>Topolojik mesafe temelli parmak izleri</b> atom çiftlerini aralarındaki bağ mesafesiyle birlikte kodlar (atom-çifti, burulma). Bu, yerel komşuluk yerine moleküldeki uzun erimli düzenlemeyi yakalar.</p>
+
+<p><b>Fizikokimyasal tanımlayıcılar</b> ise desen varlığı yerine ölçülebilir nicelikler bildirir: moleküler ağırlık, yağda çözünürlük tahmini, polar yüzey alanı, kısmi yük uç değerleri, halka sayısı ve benzerleri. RDKit'in tam tanımlayıcı kümesi <b>217 tanımlayıcı</b> üretir. Bu küme, projenin önerisinde kullanılan altı tanımlayıcının oldukça ötesindedir ve bu çalışmada sekiz aileye bölünerek incelenmiştir (Tablo III).</p>
+
+<div class="span">
+  <p class="tabcap"><b>Tablo III</b><br>217 RDKit tanımlayıcısının aile dağılımı ve ailelerin tek başına başarısı</p>
+  <table>
+    <thead><tr>
+      <th>Aile</th><th>Tanımlayıcı</th><th>Ne ölçer</th>
+      <th>Tek başına ROC-AUC</th><th>Tek başına PR-AUC</th>
+    </tr></thead>
+    <tbody id="t3"></tbody>
+  </table>
+  <p class="tabcap" style="text-align:left;color:var(--ink-2);font-size:11.3px;margin-top:8px">
+    Tek başına değerler, yalnızca o aileyi girdi olarak alan bir rastgele ormanın geçerleme başarısıdır
+    (iskelet protokolü, beş tohum ortalaması). Karşılaştırma için 217 tanımlayıcının tamamı 0,781 ROC-AUC verir.
+  </p>
+</div>
+
+<h3>A. Sayısal kararlılık</h3>
+
+<p>Tam tanımlayıcı kümesi doğrudan kullanılamaz. Bu kümedeki on iki tanımlayıcı bazı moleküller için tanımsız değer üretir ve <code>Ipc</code> tanımlayıcısı 10<sup>41</sup> mertebesine ulaşabilir. Bu değerler z-skoru normalleştirmesine sokulduğunda, tek bir molekül tüm sütunun ölçeğini belirleyebilir ve bilgi pratikte yok olur. Bu nedenle dört adımlı bir hazırlama uygulanmıştır: (i) eğitim bölümünde maksimum mutlak değeri 10<sup>4</sup>'ü aşan sütunlara işaretli logaritma, (ii) tanımsız değerlerin <b>eğitim medyanıyla</b> doldurulması, (iii) eğitim bölümünde sıfır varyanslı sütunların düşürülmesi, (iv) eğitim ortalaması ve standart sapmasıyla z-skoru ve ±10'da kırpma. Dört adımın parametreleri yalnızca ilgili bölmenin eğitim bölümünden kestirilir.</p>
+
+<p>Üçüncü adımın bir yan etkisi vardır ve raporlanması gerekir: hangi sütunun sıfır varyanslı olduğu eğitim bölümüne bağlıdır. Bu nedenle seyrek temsillerde (atom-çifti) nihai boyut tohumdan tohuma değişir (2001–2021). Bu, doğru davranışın bir sonucudur; alternatifi, sıfır varyans ölçütünü tüm veri üzerinden hesaplamak olurdu ki bu bir sızıntı biçimidir.</p>
+
+<h2>V. Modeller</h2>
+
+<p>Projenin birincil ilgisi yapay sinir ağlarındadır; klasik yöntemler taban çizgisi ve kontrol olarak yer alır. Beş model ailesi eğitilmiştir.</p>
+
+<h3>A. Çok katmanlı algılayıcılar</h3>
+
+<p>Dört MLP yapılandırması, görev paylaşımı ile girdi temsilini ayıran bir 2×2 tasarım oluşturur. <b>MLP-A</b> tek-görevlidir: her tahlil için ayrı bir ağ, girdi olarak Morgan parmak izi. <b>MLP-B</b> çok-görevlidir: ortak bir gövde ve on iki çıktı başlığı, aynı girdi. <b>MLP-C</b>, MLP-B'nin girdisine altı tanımlayıcı eklenmiş biçimidir. <b>MLP-D</b>, bu çalışmada tasarıma eklenen dördüncü hücredir: tek-görevli, tanımlayıcı eklenmiş.</p>
+
+<p>Dördüncü hücre olmadan tasarım yorumlanamaz. MLP-C ile MLP-B arasındaki fark tanımlayıcı etkisini yalnızca çok-görevli kolda ölçer; MLP-B ile MLP-A arasındaki fark ise paylaşım etkisini yalnızca parmak izi temsilinde ölçer. İki etkinin birbiriyle etkileşip etkileşmediği, yani "tanımlayıcı varken paylaşım işe yarar mı?" sorusu, dört hücre tamamlanmadan sorulamaz.</p>
+
+<p>Çok-görevli ağlar (1024, 512) gizli katman, tek-görevli ağlar (512, 128) kullanır; her katmanda ReLU, toplu normalleştirme ve bırakma (dropout) vardır. Eniyileyici Adam, öğrenme oranı 10<sup>−3</sup>, yığın boyu 128'dir. Eğitim, geçerleme ROC-AUC'si üzerinde erken durdurma ile sona erer.</p>
+
+<div class="note">
+  <span class="h">Eğitim bütçesinin eşitlenmesi</span>
+  Projenin ilk kurulumunda tek-görevli ağlar 150 dönem / sabır 20, çok-görevli ağlar 200 dönem / sabır 25
+  kullanıyordu. Bu, ana karşılaştırmada boş hipotezin test edildiği tarafa daha küçük bir bütçe vermek
+  anlamına gelir ve bulguyu savunulamaz kılar. Bu çalışmada tüm MLP'ler 200 dönem / sabır 25 kullanır.
+  Bütçe değişiminin kendi etkisi ayrıca ölçülmüş ve ihmal edilebilir bulunmuştur (+0,0003 ROC-AUC,
+  <i>p</i> = 0,73); yani ana sonuç bütçe asimetrisinden kaynaklanmıyordu.
+</div>
+
+<h3>B. Grafik sinir ağları</h3>
+
+<p>Projenin önerisi, zaman yeterse dördüncü bir yapılandırma olarak bir grafik sinir ağının eklenebileceğini belirtiyordu. İki GIN değişkeni [9] eğitilmiştir. Molekül, atomların düğüm ve bağların kenar olduğu bir grafik olarak verilir; düğüm öznitelikleri atom numarası, derece, biçimsel yük, hibritleşme, aromatiklik ve hidrojen sayısını, kenar öznitelikleri bağ türünü ve halka üyeliğini içerir. Dört GINEConv katmanı, ardından ortalama ve maksimum biriktirmenin birleşimi ve on iki çıktılı bir başlık kullanılır. İki değişken yalnızca ağırlık sönümünde ayrılır (GNN: 10<sup>−4</sup>, GNN-B: 10<sup>−3</sup>).</p>
+
+<p>Grafik modeli, parmak izi ya da tanımlayıcı gibi elle tasarlanmış bir temsile hiç dayanmaz; gösterimi veriden öğrenir. Bu nedenle tasarımdaki rolü yalnızca "daha iyi model" aramak değil, elle tasarlanmış temsillerin ne kadarının kaçınılmaz olduğunu sınamaktır.</p>
+
+<h3>C. Klasik taban çizgileri</h3>
+
+<p>Üç taban çizgisi kullanılmıştır. <b>Rastgele orman</b> görev başına ayrı bir sınıflandırıcı eğitir (500 ağaç, dengeli sınıf ağırlığı). <b>Lojistik regresyon</b>, düzenlileştirme gücü geçerlemede aranan doğrusal bir taban çizgisidir. <b>Çoğunluk sınıfı</b> tahmincisi ise ölçüt tabanını verir ve dengesiz veride doğruluk ölçütünün neden yanıltıcı olduğunu gösterir: bu tahminci yüksek doğruluk elde ederken ROC-AUC'de tam olarak 0,500 ve PR-AUC'de 0,103 alır.</p>
+
+<p>Taban çizgilerinin varlığı tasarımın özüdür. Bir sinir ağının 0,78 ROC-AUC alması kendi başına bir şey söylemez; aynı veride basit bir ormanın ne aldığı bilinmeden bu sayı yorumlanamaz.</p>
+
+<h2>VI. Deney Protokolü</h2>
+
+<p>Ana karşılaştırmaya giren her yapılandırma iki protokolde (iskelet, rastgele) ve <b>on tohumda (0–9)</b> eğitilmiştir. Tohum, bölmeyi, ağırlık başlatmasını ve yığın karıştırmasını birlikte belirler; bu nedenle tohumlar arası değişim hem veri bölünmesinden hem de eniyilemeden gelen toplam belirsizliği yansıtır. Yardımcı deneyler (grafik sinir ağları, tanımlayıcı ablasyonları, veri azaltma, görev gruplaması, topluluk) hesaplama bütçesi nedeniyle ilk beş tohumda kalmıştır; bu tablolarda tohum sayısı açıkça belirtilmiştir.</p>
+
+<div class="note">
+  <span class="h">Tohum sayısını neden ikiye katlamak gerekti</span>
+  Beş tohumla ölçülen bazı farklar on tohumla işaret değiştirmedi ama anlamlılık kazandı. Bunun nedeni
+  bölme zorluğunun kendi değişkenliğidir: bir tohumun tüm modellerdeki ortalama başarısı 0,041–0,045
+  ROC-AUC bandında dolaşır, yani karşılaştırılan model farklarının (0,005–0,030) birkaç katı kadar.
+  Son beş tohumda rastgele bölmeler sistematik olarak biraz kolay (on iki model hücresinin
+  <b>on ikisinde de</b> başarı arttı, ortalama +0,0075, <i>p</i> = 0,0001), iskelet bölmeleri ise biraz
+  zor çıkmıştır (−0,0027, <i>p</i> = 0,0096). Tüm modeller bir blokta birlikte hareket ettiği için bu
+  model gürültüsü değil bölme zorluğudur ve eşleştirilmiş tasarımda farkın içinde sadeleşir — tek bir
+  bölmede bildirilen hiçbir fark yorumlanamaz.
+</div>
+
+<p>Hiperparametreler yalnızca geçerleme kümesi üzerinden, iskelet protokolünde ve tohum 0'da seçilmiştir. Test kümesi ayar aşamasında hiç okunmaz; ayar betikleri test indekslerini açıkça serbest bırakır. Seçilen değerler yapılandırma dosyasına seçim kaydıyla birlikte yazılır, böylece hangi sayının hangi taramadan geldiği izlenebilir.</p>
+
+<p>Karar eşikleri de yalnızca geçerleme kümesinde, görev başına F1'i enbüyükleyecek biçimde seçilir ve test kümesine olduğu gibi uygulanır. Eşiğin test kümesinde aranması, tipik olarak abartılı F1 değerleri üretir ve karşılaştırmayı geçersiz kılar.</p>
+
+<h3>A. İstatistiksel değerlendirme</h3>
+
+<p>Modeller aynı bölmelerde eğitildiği için karşılaştırmalar eşleştirilmiştir. Her karşılaştırma iki ayrı düzeyde yapılır: <b>tohum düzeyinde</b> (<i>n</i> = 10, on iki tahlilin ortalaması alınarak) ve <b>tahlil düzeyinde</b> (<i>n</i> = 12, on tohumun ortalaması alınarak). İki düzey farklı soruları yanıtlar — ilki "bu fark yeni bir bölmede tekrarlanır mı?", ikincisi "bu fark tahliller boyunca tutarlı mı?" — ve ikisinin ayrışması kendi başına bilgi taşır. Her karşılaştırma için şunlar bildirilir: ortalama fark, standart sapma, farkın işaretinin tutarlı olduğu birim sayısı, %95 güven aralığı, eşleştirilmiş <i>t</i> testi <i>p</i> değeri, Wilcoxon işaretli sıra testi, Cohen <i>d<sub>z</sub></i> etki büyüklüğü ve bir aile içindeki çoklu karşılaştırmalar için Holm–Bonferroni düzeltmesi [11]. Holm düzeltmesi her soru ailesi içinde ayrı uygulanır; aileler farklı hipotezleri sınadığı için ortak bir düzeltme kümesi oluşturmazlar.</p>
+
+<p>Projenin önerisinde bildirilen ölçüt — "tohumlar arası değişimden küçük farklar anlamlı sayılmayacaktır" — korunmuş ve her tabloda ayrı bir sütun olarak verilmiştir. Bu ölçüt, verilen sözün tutulması için bırakılmıştır; ancak tek başına yetersizdir, çünkü bir dağılım varsayımı yapmaz ve çoklu karşılaştırma için düzeltme içermez. Nitekim bazı satırlarda bu ölçüt "anlamlı" derken Holm düzeltmeli test "anlamlı değil" demektedir; böyle durumlarda resmî sonuç olarak test kabul edilmiştir.</p>
+
+<h2>VII. Sonuçlar</h2>
+
+<h3>A. Ana karşılaştırma</h3>
+
+<p>Tablo IV ve Şekil 1, tüm model–temsil birleşimlerinin test başarısını iki protokolde vermektedir. İlk gözlem, protokol etkisinin model etkisinden büyük olduğudur: en iyi tek model iskelet bölmesinde 0,785, rastgele bölmede 0,856 ROC-AUC alır. Bu <b>0,071 puanlık iyimserlik farkı</b>, karşılaştırılan modeller arasındaki en büyük farktan (0,045) daha büyüktür. Rastgele bölmede bildirilen bir sayı, yeni kimyasal alanlara genelleme hakkında bilgi vermez.</p>
+
+<div class="span">
+  <p class="tabcap"><b>Tablo IV</b><br>Test başarısı (ortalama ± standart sapma, <b>on tohum</b>; † ile işaretli satırlar beş tohum). Tüm MLP'ler eşit bütçeyle (200 dönem / sabır 25) eğitilmiştir.</p>
+  <table>
+    <thead><tr>
+      <th>Model</th><th>Temsil</th><th>Boyut</th>
+      <th>İskelet ROC-AUC</th><th>İskelet PR-AUC</th><th>İskelet F1</th>
+      <th>Rastgele ROC-AUC</th><th>Rastgele PR-AUC</th><th>Rastgele F1</th>
+    </tr></thead>
+    <tbody id="t4"></tbody>
+  </table>
+  <p class="tabcap" style="text-align:left;color:var(--ink-2);font-size:11.3px;margin-top:8px">
+    Koyu satır genel en iyi ROC-AUC'yi gösterir. Boyut, z-skoru öncesi sıfır varyans süzgeci
+    sonrası özellik sayısıdır; atom-çifti temsillerinde bu sayı tohuma göre değiştiği için aralık verilmiştir.
+    † işaretli satırlar beş tohuma dayanır (çoğunluk sınıfı, 150 dönemle eğitilen özgün MLP-A, grafik
+    sinir ağları, atom-çifti temsilleri ve topluluk). Özgün MLP-A yalnızca eğitim bütçesinin kaydı için
+    bırakılmıştır; eşit bütçeli karşılığı MLP-A-eq satırıdır ve tüm karşılaştırmalarda o kullanılmıştır.
+  </p>
+</div>
+
+<div class="span">
+  <figure>
+    <div class="legend" id="lg1"></div>
+    <div id="f1"></div>
+    <figcaption><b>Şekil 1.</b> Test ROC-AUC, iki bölme protokolünde. Yatay çizgiler tohumlar arası
+    standart sapmayı gösterir. İki protokol arasındaki boşluk, modeller arasındaki farklardan büyüktür.
+    Çoğunluk sınıfı tahmincisi tam olarak 0,500 alarak ölçüt tabanını işaretler.</figcaption>
+  </figure>
+</div>
+
+<p>İkinci gözlem, en iyi <i>tek</i> modelin bir sinir ağı değil, <b>rastgele orman</b> olmasıdır: Morgan parmak izi ile 217 tanımlayıcının birleşimi üzerinde 0,785 ± 0,014 (iskelet) ve 0,856 ± 0,015 (rastgele). Ancak on tohumla bakıldığında bu üstünlüğün iki ölçütte çok farklı şiddette olduğu görülür ve ayrımın yapılması gerekir.</p>
+
+<p>ROC-AUC'de fark küçüktür ve her yerde anlamlı değildir. İskelet bölmesinde rastgele orman, aynı temsil üzerindeki çok-görevli ağı üç temsilin yalnızca birinde geçer (Morgan + 217 tanımlayıcı: +0,0119, 10 tohumun 9'unda, <i>p</i><sub>Holm</sub> = 0,024) — ancak bu da Bölüm X'teki ilişkili tohum düzeltmesinden sonra anlamlılığını yitirir (<i>p</i><sub>Holm</sub> = 0,162); 217 tanımlayıcı (+0,0089) ve Morgan (+0,0073) temsillerinde fark zaten anlamsızdır. Yani <b>ROC-AUC'de iki model ayırt edilemez</b>; aradaki fark yalnızca PR-AUC'de güvenilir biçimde görünür. Rastgele bölmede ise iki model fiilen eşittir (farklar ≤ 0,003, hiçbiri anlamlı değil).</p>
+
+<p>PR-AUC'de tablo tamamen değişir. Rastgele orman, çok-görevli ağı <b>dört karşılaştırmanın dördünde de, on tohumun onunda da</b> geçer: iskelet bölmesinde +0,052 ile +0,060, rastgele bölmede +0,035 ile +0,059 arası, hepsi <i>p</i><sub>Holm</sub> ≤ 0,005. Tahlil düzeyinde de aynı sonuç çıkar (12/12 tahlil). Bu, projenin en tutarlı bulgularından biridir: bu veri ölçeğinde sinir ağları <b>sıralamada</b> rastgele ormanla yarışabilir ama <b>nadir pozitif sınıfı yukarı taşımada</b> açık biçimde geride kalır. Bir yapay sinir ağları dersi projesi için rahatsız edici bir sonuçtur, ancak Bölüm II'de aktarılan literatür tablosuyla tutarlıdır [4], [13] ve Bölüm III-C'deki pozitif ağırlık karşılaştırmasıyla mekanik bir açıklaması vardır: rastgele ormanın <code>balanced</code> ayarı üst sınırsızdır, sinir ağının <i>c</i> = 10 sınırı ise on iki tahlilin sekizinde devrededir.</p>
+
+<p>Grafik sinir ağı, elle tasarlanmış temsil kullanan ağları iskelet bölmesinde geçer (GNN-B 0,780 ile MLP-C 0,760 karşısında) ve rastgele bölmede parmak izi tabanlı ağların hepsinin üzerindedir (0,844). Buna karşılık yeni tanımlayıcı temsilleri eklendiğinde rastgele ormanın her iki protokolde de önde olduğu görülmektedir. Yani grafik modelinin üstünlüğü, karşılaştırıldığı temsilin gücüne bağlıdır — Jiang ve arkadaşlarının bulgusuyla aynı yönde [4]. Üçüncü gözlem ise tabloyu kapatır: en yüksek değer tek bir modelden değil, altı modelin birleştirilmesinden gelir (0,806; Bölüm VII-G).</p>
+
+<h3>B. Temsil seçiminin etkisi</h3>
+
+<p>On yedi temsil, iskelet protokolünde ve yalnızca geçerleme kümesinde, üç model ailesiyle taranmıştır (119 yapılandırma). Tablo V sonuçları verir. Tarama, dört adayı tam deneye taşımıştır: tanımlayıcıların tamamı, tanımlayıcı artı Morgan birleşimi, atom-çifti ve atom-çifti sayım.</p>
+
+<div class="span">
+  <p class="tabcap"><b>Tablo V</b><br>Temsil taraması: geçerleme başarısı (iskelet, tohum 0; her temsil için yedi yapılandırmanın en iyisi)</p>
+  <table>
+    <thead><tr><th>Temsil</th><th>Aile</th><th>Boyut</th><th>ROC-AUC</th><th>PR-AUC</th></tr></thead>
+    <tbody id="t5"></tbody>
+  </table>
+</div>
+
+<p>En belirgin bulgu, sıralamanın tepesinde parmak izi değil tanımlayıcıların bulunmasıdır. 214 tanımlayıcı (217'nin sıfır varyans süzgecinden geçen kısmı), 2048 bitlik Morgan parmak izini açık farkla geçer. Tam deneyde eşleştirilmiş testle ölçüldüğünde, eşit bütçeyle:</p>
+
+<ul>
+  <li>Çok-görevli kolda +0,0432 ROC-AUC (10/10 tohum, <i>p</i><sub>Holm</sub> &lt; 0,0001)</li>
+  <li>Tek-görevli kolda +0,0416 ROC-AUC (10/10 tohum, <i>p</i><sub>Holm</sub> &lt; 0,0001)</li>
+  <li>Rastgele ormanda +0,0448 ROC-AUC (10/10 tohum, <i>p</i><sub>Holm</sub> &lt; 0,0001)</li>
+</ul>
+
+<p>Bu, projede ölçülen en büyük tek kazançtır, <b>on kat daha az özellikle</b> elde edilmiştir ve tahlil düzeyinde de dayanıklıdır (12 tahlilin 10–11'inde aynı yön, <i>p</i><sub>Holm</sub> ≤ 0,0023). PR-AUC'de de aynı yönde ve benzer büyüklüktedir (+0,037 çok-görevli ve rastgele ormanda, 10/10 tohum), tek istisna tek-görevli koldur (+0,0051, anlamsız).</p>
+
+<div class="note">
+  <span class="h">Beş tohumla varılan bir sonucun düzeltilmesi</span>
+  Bu çalışmanın beş tohumlu ilk turunda, tanımlayıcıların üzerine parmak izi eklemenin ROC-AUC'ye
+  katkısı ölçülemez bulunmuş ve "parmak izinin taşıdığı bilginin neredeyse tamamı tanımlayıcı
+  kümesinde mevcuttur" sonucuna varılmıştı. On tohumla bu sonuç <b>geçersizdir</b>: on iki hücrenin
+  onunda fark anlamlıdır. Ancak kanıt, Bölüm X'teki ilişkili tohum düzeltmesinden sonra <b>tek
+  ölçüte iner</b>. <i>PR-AUC'de kazanç sağlamdır</i> — +0,0167 ile +0,0304 arası, dokuz hücrenin
+  dokuzunda 10/10 tohum, düzeltmeden sonra da dört hücrenin dördünde anlamlı
+  (<i>p</i><sub>Holm</sub> ≤ 0,017). <i>ROC-AUC kanadı ise ayakta kalmaz</i>: iskelet bölmesinde
+  rastgele ormanda +0,0055 (10/10 tohum) ve rastgele bölmede çok-görevli ağda +0,0046 gibi küçük
+  farklar düzeltilmemiş haliyle anlamlıyken (<i>p</i><sub>Holm</sub> = 0,013 ve 0,018), düzeltmeden
+  sonra dört ROC hücresinin dördü de işaret düzeyine iner (<i>p</i><sub>Holm</sub> = 0,099–0,138).
+  Dolayısıyla savunulabilir ifade şudur: iki temsil tam örtüşmez ve parmak izi, tanımlayıcıların
+  kaçırdığı bir şeyi taşır — fakat bu katkı <b>nadir pozitif sınıfın sıralamasında ölçülebilir,
+  genel sıralama başarısında değil</b>. Beş tohum bu düzeydeki bir etkiyi hiç saptayamıyordu.
+</div>
+
+<p>Projenin önerisinde kullanılan altı tanımlayıcıdan 217'ye genişlemenin ayrıca ölçülmesi gerekir, çünkü bu doğrudan bir tasarım kararıdır. Morgan artı 217 tanımlayıcı, Morgan artı altı tanımlayıcıyı her iki protokolde ve her iki ölçütte geçer: iskelet bölmesinde +0,0130 ROC-AUC (8/10 tohum, <i>p</i> = 0,0060) ve +0,0416 PR-AUC (9/10 tohum, <i>p</i> = 0,0008); rastgele bölmede +0,0130 ROC-AUC ve +0,0298 PR-AUC (ikisi de 10/10 tohum, <i>p</i> ≤ 0,0005). Beş tohumda bu farkın ROC-AUC kanadı anlamsız görünüyordu; on tohumla her iki kanat da anlamlıdır. Genişleme kesin olarak değmiştir ve kazanç PR-AUC'de üç kat daha büyüktür.</p>
+
+<h3>C. Görev paylaşımı: dört hücreli tasarım</h3>
+
+<p>Projenin merkezî sorusu budur. Tablo VI, dört hücrenin eşit bütçeyle elde edilmiş ROC-AUC değerlerini ve iki ana etkiyi her iki protokolde verir. İki protokolün birlikte verilmesi zorunludur, çünkü cevap protokole göre değişmektedir.</p>
+
+<div class="span">
+  <p class="tabcap"><b>Tablo VI</b><br>2×2 faktöriyel tasarım: test ROC-AUC (on tohum ortalaması). Koyu etki değerleri Holm düzeltmesi sonrası anlamlıdır.</p>
+  <table style="max-width:660px;margin:0 auto">
+    <thead><tr><th></th><th>Morgan-2048</th><th>Morgan + 6 tanımlayıcı</th><th>Tanımlayıcı etkisi</th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="4">İskelet bölmesi</td></tr>
+      <tr><td>Tek-görevli</td><td>0,7192 <span class="sub">(MLP-A-eq)</span></td><td>0,7615 <span class="sub">(MLP-D)</span></td><td class="pos sig">+0,0423</td></tr>
+      <tr><td>Çok-görevli</td><td>0,7273 <span class="sub">(MLP-B)</span></td><td>0,7600 <span class="sub">(MLP-C)</span></td><td class="pos sig">+0,0326</td></tr>
+      <tr><td>Paylaşım etkisi</td><td>+0,0082</td><td>−0,0015</td><td class="sub">etkileşim: −0,0097</td></tr>
+      <tr class="grp"><td colspan="4">Rastgele bölme</td></tr>
+      <tr><td>Tek-görevli</td><td>0,8046 <span class="sub">(MLP-A-eq)</span></td><td>0,8299 <span class="sub">(MLP-D)</span></td><td class="pos sig">+0,0253</td></tr>
+      <tr><td>Çok-görevli</td><td>0,8223 <span class="sub">(MLP-B)</span></td><td>0,8430 <span class="sub">(MLP-C)</span></td><td class="pos sig">+0,0207</td></tr>
+      <tr><td>Paylaşım etkisi</td><td class="pos sig">+0,0176</td><td class="pos sig">+0,0131</td><td class="sub">etkileşim: −0,0045</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Tanımlayıcı etkisi (sütunlar arası) dört satırın dördünde de büyük ve anlamlıdır; on tohumun onunda aynı yöndedir ve tahlil düzeyinde de 11–12 tahlilde tutarlıdır. Bu eksende belirsizlik yoktur.</p>
+
+<p>Paylaşım etkisi (satırlar arası) ise protokole göre ayrışır. <b>Rastgele bölmede paylaşım işe yarar:</b> dört temsilin dördünde de ROC-AUC artar — parmak izinde +0,0176 (9/10 tohum, <i>p</i><sub>Holm</sub> = 0,0012), parmak izi + 6 tanımlayıcıda +0,0131 (10/10, <i>p</i><sub>Holm</sub> = 0,0003), 214 tanımlayıcıda +0,0141 (10/10, <i>p</i><sub>Holm</sub> = 0,0001) ve birleşik temsilde +0,0133 (10/10, <i>p</i><sub>Holm</sub> = 0,0001). <b>İskelet bölmesinde paylaşım işe yaramaz:</b> aynı dört karşılaştırma +0,0082, −0,0015, +0,0098 ve +0,0062 verir ve hiçbiri Holm düzeltmesi sonrası anlamlı değildir (<i>p</i><sub>Holm</sub> = 0,059 ile 0,71 arası).</p>
+
+<p>Ters yönde bir bulgu da vardır ve gizlenmemelidir: iskelet bölmesinde parmak izi üzerinde paylaşım PR-AUC'yi <b>düşürme eğilimindedir</b> (−0,0194, 10 tohumun 9'unda; <i>p</i><sub>Holm</sub> = 0,013, ancak Bölüm X'teki <i>ilişkili tohumlar</i> düzeltmesinden sonra <i>p</i><sub>Holm</sub> = 0,105). Yani paylaşım, sıralama becerisini artırırken nadir pozitif sınıfın kesinliğini düşürebilmektedir. Etkinin yönü tutarlıdır, fakat <b>bu çalışmanın verisiyle anlamlılık iddia edilemez</b>; bulgu işaret düzeyinde bırakılmalıdır.</p>
+
+<div class="note">
+  <span class="h">Beş tohumla varılan ana sonucun düzeltilmesi</span>
+  Bu çalışmanın ilk turunda paylaşım etkisi üç temsilde, iki ölçütte, eşit bütçeyle ve beş tohumla
+  test edilmiş; sekiz karşılaştırmanın hiçbiri anlamlı çıkmamış ve "görev paylaşımı anlamlı bir
+  kazanç sağlamamaktadır" sonucuna varılmıştı. Aynı testler on tohumla yapıldığında rastgele
+  bölmedeki dört karşılaştırma da anlamlı hale gelmiştir. Dolayısıyla doğru ifade, kayıtsız bir
+  olumsuz bulgu değil <b>koşullu bir olumlu bulgudur</b>: paylaşım, test molekülleri eğitim
+  kümesindekilere kimyasal olarak benzediğinde ROC-AUC'yi 0,013–0,018 artırır; yeni iskeletlere
+  genellemede ise bu kazanç kaybolur. İlk turda farkların yönü sekiz karşılaştırmanın altısında
+  pozitifti ve düzeltilmemiş <i>p</i> değerleri 0,016–0,053 aralığındaydı — yani kanıt yönü
+  baştan doğruydu, beş tohum onu ayırt etmeye yetmiyordu. Bu, Bölüm VI'daki bölme zorluğu
+  gözlemiyle birlikte okunmalıdır.
+</div>
+
+<h3>D. Tahlil başına başarı</h3>
+
+<p>Ortalama bir sayı, on iki tahlil arasındaki farkları gizler ve bu farklar büyüktür. Tablo VII, en iyi yapılandırmanın tahlil başına başarısını, Şekil 2 ise aynı veriyi pozitif oranına göre sıralanmış olarak vermektedir.</p>
+
+<div class="span">
+  <p class="tabcap"><b>Tablo VII</b><br>Tahlil başına test başarısı, en iyi tek model (rastgele orman, Morgan + 217 tanımlayıcı), on tohum. Pozitif oranı Tablo I ile aynı tanımdadır (tüm etiketli kayıtlar).</p>
+  <table>
+    <thead><tr>
+      <th>Tahlil</th><th>Pozitif %</th>
+      <th colspan="3" style="text-align:center;border-bottom:none">İskelet bölmesi</th>
+      <th colspan="3" style="text-align:center;border-bottom:none">Rastgele bölme</th>
+    </tr>
+    <tr>
+      <th style="border-top:none"></th><th style="border-top:none"></th>
+      <th style="border-top:none">ROC-AUC</th><th style="border-top:none">PR-AUC</th><th style="border-top:none">F1</th>
+      <th style="border-top:none">ROC-AUC</th><th style="border-top:none">PR-AUC</th><th style="border-top:none">F1</th>
+    </tr></thead>
+    <tbody id="t7"></tbody>
+  </table>
+</div>
+
+<div class="span">
+  <figure>
+    <div class="legend" id="lg2"></div>
+    <div id="f2"></div>
+    <figcaption><b>Şekil 2.</b> Tahlil başına ROC-AUC ve PR-AUC (iskelet bölmesi, en iyi tek model,
+    on tohum), pozitif örnek oranına göre sıralanmıştır. ROC-AUC tahliller arasında 0,740–0,862
+    bandında kalırken PR-AUC 0,198–0,597 arasında, yani üç kattan fazla değişmektedir. İki ölçütün
+    sıralaması da aynı değildir: NR-AR-LBD ROC-AUC'de ikinci ama PR-AUC'de dördüncüdür; SR-ARE ise
+    PR-AUC'de üçüncü, ROC-AUC'de yedincidir.</figcaption>
+  </figure>
+</div>
+
+<p>İskelet bölmesinde ROC-AUC 0,740 (NR-ER) ile 0,862 (SR-MMP) arasında değişir; bu 0,12 puanlık bir aralıktır ve karşılaştırılan modeller arasındaki farkların hepsinden büyüktür. PR-AUC'deki değişim ise çok daha çarpıcıdır: 0,198 (SR-ATAD5) ile 0,597 (SR-MMP) arasında, yani üç kattan fazla. Bu nedenle tek bir ortalama sayı bildirmek, modelin pratikte nasıl davrandığı hakkında yanıltıcı bir izlenim verir.</p>
+
+<p>İki ölçütün birlikte verilmesi zorunludur, çünkü aynı sıralamayı üretmezler. NR-PPAR-gamma, iskelet bölmesinde 0,783 ROC-AUC ile ortalamanın hemen altındadır ancak PR-AUC'si 0,245'tir — pozitif oranı %2,9 olduğu için rastgele bir tahmincinin PR-AUC tabanı yaklaşık 0,029'dur, yani model tabanın sekiz katı iyi ama mutlak değer düşüktür. SR-ATAD5 ise 0,755 ROC-AUC ile kabul edilebilir görünürken 0,198 PR-AUC ile pratikte neredeyse kullanılamazdır. Dengesiz veride ROC-AUC'nin iyimser davrandığı, çokça bilinen bu olgu burada sayısal olarak görülmektedir.</p>
+
+<p>Tohumlar arası standart sapma da tahlile göre değişir (0,016–0,045). En yüksek değişkenlik, en az pozitif örneğe sahip tahlillerde görülür; bu beklenen bir durumdur ve az veriye sahip tahlillerde bildirilen farklara daha az güvenilmesi gerektiği anlamına gelir.</p>
+
+<h3>E. Çok-görevli öğrenme az veriye sahip tahlillere yardım ediyor mu?</h3>
+
+<p>Önceki bölümdeki ortalama sıfır sonucu, bir ortalamanın içindeki yapıyı gizliyor olabilir. Çok-görevli öğrenmenin gerekçesi zaten tüm görevlere eşit fayda sağlamak değil, veri yoksunu görevlere ödünç bilgi taşımaktır. Bu nedenle iki ayrı çözümleme yapılmıştır.</p>
+
+<p>Birincisi, tahlil başına paylaşım kazancının (MLP-B − MLP-A, aynı bölmelerde, eşit bütçeyle) o tahlildeki pozitif örnek sayısıyla ilişkisidir. Şekil 3 bu ilişkiyi gösterir. İlişki anlamlıdır ve beklenen yöndedir:</p>
+
+<span class="eq">Spearman <i>ρ</i> = −0,685, <i>p</i> = 0,014 &nbsp;&nbsp;(<i>n</i> = 12 tahlil, 10 tohum)</span>
+
+<div class="span">
+  <figure>
+    <div id="f3"></div>
+    <figcaption><b>Şekil 3.</b> Paylaşım kazancı (çok-görevli eksi tek-görevli test ROC-AUC, iskelet
+    bölmesi) ile tahlildeki pozitif örnek sayısı arasındaki ilişki. Her nokta bir tahlil, <b>on tohum</b>
+    ortalamasıdır; dikey çubuklar tohumlar arası standart sapmadır. En az aktif bileşiğe sahip tahlil
+    (NR-PPAR-gamma, 179 pozitif) +0,044 kazanırken, en çok aktif bileşiğe sahip dört tahlilin üçü
+    kaybetmektedir. Yatay çizgi kazanç yokluğunu gösterir.</figcaption>
+  </figure>
+</div>
+
+<p>Uç noktalar bu ilişkiyi somutlaştırır. En az pozitif örneğe sahip NR-PPAR-gamma (179 pozitif) +0,044 ROC-AUC kazanır (10 tohumun 8'inde). En çok pozitif örneğe sahip dört tahlilden üçü kaybeder: NR-AhR −0,0113, NR-ER −0,0137, SR-MMP −0,0051. Düşük pozitifli altı tahlilin ortalama kazancı +0,0205, yüksek pozitifli altı tahlilin ise −0,0043'tür — altı kat fark.</p>
+
+<p>Buradan çıkan yorum, iskelet bölmesindeki ortalama sıfır sonucunu açıklar: <b>görev paylaşımı bilgi üretmiyor, bilgiyi yeniden dağıtıyor.</b> Veri açısından zengin tahlillerden alıp veri açısından yoksun tahlillere veriyor. İskelet bölmesinde toplam yaklaşık olarak korunuyor ve bu yüzden ortalama anlamsız çıkıyor; rastgele bölmede ise yeniden dağıtımın yanında net bir kazanç da oluşuyor (Bölüm VII-C). Tek bir ortalama sayı bu yapıyı tamamen gizler; tahlil başına raporlama isteğinin gerekçesi tam olarak budur.</p>
+
+<p>Üç çekince vardır. Birincisi, aynı desen PR-AUC'de görülmez (<i>ρ</i> = −0,091, <i>p</i> = 0,78) ve PR-AUC'de paylaşım neredeyse her tahlilde olumsuzdur; dört tahlilde bu olumsuzluk tek başına anlamlıdır (SR-MMP −0,0448 <i>p</i> = 0,0002; NR-Aromatase −0,0421 <i>p</i> = 0,0005; NR-ER −0,0228 <i>p</i> = 0,005; NR-PPAR-gamma −0,0452 <i>p</i> = 0,038). İkincisi, tek tek tahlillerin kazancı çoğunlukla kendi başına anlamlı değildir; anlamlı olan, iki grup arasındaki sıra ilişkisidir. Üçüncüsü, beş tohumlu ilk turda SR-MMP'nin kaybı "beş tohumun beşinde de aynı yönde ve Holm sonrası anlamlı" olarak bildirilmişti; on tohumla bu kayıp 10 tohumun 8'inde aynı yönde ve artık anlamlı değildir (<i>p</i> = 0,20). Sıra ilişkisi ayakta kalmıştır ama tek bir tahlile dayanan o iddia geri çekilmelidir. Dolayısıyla doğru ifade "az veriye sahip tahliller paylaşımdan daha çok fayda görme eğilimindedir" olup, "paylaşım az veriye sahip tahlilleri iyileştirir" değildir.</p>
+
+<p>İkinci çözümleme, eğitim kümesini %12,5'e kadar küçülterek paylaşım etkisinin veri miktarıyla nasıl değiştiğini ölçer. Her (tohum, oran) çifti için aynı moleküller her iki modele verilir, böylece karşılaştırma eşleştirilmiş kalır. Sonuç literatürdeki yaygın beklentinin tersidir:</p>
+
+<div class="span" style="margin:14px 0">
+  <table style="max-width:560px;margin:0 auto">
+    <thead><tr><th>Eğitim verisi</th><th>Molekül</th><th>ΔROC-AUC</th><th>ΔPR-AUC</th><th>Kazanan tohum</th></tr></thead>
+    <tbody>
+      <tr><td>%12,5</td><td>755</td><td class="neg">−0,0073</td><td class="neg">−0,0120</td><td>1/5</td></tr>
+      <tr><td>%25</td><td>1.510</td><td class="neg">−0,0090</td><td class="neg">−0,0216</td><td>0/5</td></tr>
+      <tr><td>%50</td><td>3.020</td><td>+0,0009</td><td class="neg">−0,0292</td><td>2/5</td></tr>
+      <tr><td>%100</td><td>6.040</td><td>+0,0049</td><td class="neg">−0,0160</td><td>3/5</td></tr>
+    </tbody>
+  </table>
+  <p class="tabcap" style="text-align:left;color:var(--ink-2);font-size:11.3px;margin-top:8px">
+    Eğitim kümesi küçültüldükçe paylaşım etkisi iyileşmiyor, kötüleşiyor. PR-AUC'de her düzeyde olumsuz
+    (%25 ve %50 düzeylerinde <i>p</i> &lt; 0,01). Bu alt deney beş tohumda koşulmuştur; %100 satırındaki
+    +0,0049 değeri, on tohumlu ana ölçümdeki +0,0082'nin beş tohumlu karşılığıdır.
+  </p>
+</div>
+
+<p>Veri azaldıkça paylaşım daha çok zarar verir. Makul bir açıklaması vardır: paylaşımlı ağın ortak gövdesi on iki görevin hepsine hizmet eden bir gösterim öğrenmek zorundadır ve bu, göreve özel bir gösterimden daha fazla veri ister. 755 molekülle bu ortak gösterimi öğrenecek sinyal yoktur, dolayısıyla paylaşım bir kısıt haline gelir. Bu, veri kümesinin küçük olduğu ve on iki görev içerdiği gözlemiyle birlikte okunduğunda, çok-görevli kurulumun bu ölçekte doğal bir avantajı olmadığını göstermektedir.</p>
+
+<h3>F. Paylaşımın yapısı: görev gruplaması ve rastgele gruplama kontrolü</h3>
+
+<p>Önceki bölümlerin sonucu, paylaşımın <i>varlığının</i> iskelet bölmesinde fayda sağlamadığıdır. Buradan doğal bir hipotez çıkar: belki sorun paylaşımın kendisi değil, on iki görevin <i>hepsini</i> tek bir gövdeye bağlamaktır. Tox21'in tahlilleri nükleer reseptör (NR, yedi tahlil) ve stres yanıtı (SR, beş tahlil) olmak üzere iki mekanizma grubuna ayrılır; grup içi ilişki grup arası ilişkiden güçlüyse, iki ayrı gövde yarışan gradyanları azaltabilir.</p>
+
+<p>Bu hipotez doğrudan test edilmiştir. <b>MLP-G</b>, on iki görevi iki ayrı gövdeye dağıtan bir modeldir; gövde boyutu ve tüm hiperparametreler MLP-B ile aynı tutulmuştur. Ancak böyle bir deney tek başına yorumlanamaz. Gruplama fayda sağlarsa, sebebi grupların kimyasal olarak <i>anlamlı</i> olması mı, yoksa yalnızca her gövdenin <i>daha az görev</i> taşıması mı olur? Bu iki açıklamayı ayırmak için ikinci bir değişken eğitilmiştir: <b>aynı boyutta (7+5) ama rastgele seçilmiş</b> bir bölümleme, tohum başına yeniden çekilerek. Bu, deneyin kontrolüdür.</p>
+
+<div class="span">
+  <p class="tabcap"><b>Tablo VIII</b><br>Görev gruplaması: test ROC-AUC ve PR-AUC (beş tohum). Her blok paylaşım miktarına göre artan sırada.</p>
+  <table style="max-width:660px;margin:0 auto">
+    <thead><tr>
+      <th>Paylaşım yapısı</th>
+      <th>İskelet ROC-AUC</th><th>İskelet PR-AUC</th>
+      <th>Rastgele ROC-AUC</th><th>Rastgele PR-AUC</th>
+    </tr></thead>
+    <tbody id="t12"></tbody>
+  </table>
+</div>
+
+<p>Kontrolün sonucu hipotezi çürütür. Kimyasal gruplama ile rastgele gruplama arasındaki fark dört hücrenin dördünde de sıfıra yakındır ve ikisinde yön terstir: iskelet/parmak izi +0,0022 (3/5 tohum), iskelet/tanımlayıcı −0,0016 (2/5), rastgele/parmak izi +0,0035 (3/5), rastgele/tanımlayıcı −0,0039 (1/5). Dördünde de <i>p</i><sub>Holm</sub> = 1,00. PR-AUC'de de aynı tablo geçerlidir (+0,0133, +0,0090, +0,0108, −0,0136; <i>p</i><sub>Holm</sub> ≥ 0,28). <b>Tahlilleri mekanizmaya göre gruplamak, rastgele gruplamaktan ölçülebilir hiçbir fark yaratmıyor.</b></p>
+
+<p>Gruplama, on iki görevli ortak gövdeyi de geçmez: MLP-G ile MLP-B arasındaki sekiz karşılaştırmanın yedisi anlamsızdır ve ROC-AUC'de çoğu negatiftir. Gruplamanın anlamlı biçimde kazandığı tek yer tamamen ayrı ağlara karşıdır (örneğin 217 tanımlayıcı, iskelet, PR-AUC: MLP-G − MLP-A = +0,0229, 5/5 tohum, <i>p</i><sub>Holm</sub> = 0,0045) — ama rastgele gruplama da aynı yönde kazanır (+0,0139). Yani buradaki kazanç "ilgili görevleri birleştirmek" değil, yalnızca "bir miktar paylaşım, hiç paylaşmamaktan iyidir" demektir.</p>
+
+<div class="note">
+  <span class="h">Kontrolün değeri</span>
+  Rastgele gruplama kontrolü olmadan bu deney yanlış okunurdu: bazı hücrelerde kimyasal gruplama
+  tek-görevli ağları anlamlı biçimde geçmektedir ve kontrolsüz bir rapor bunu "mekanizmaya göre
+  gruplamak işe yarıyor" diye bildirebilirdi. Kontrol, kazancın gruplamanın <i>içeriğinden</i>
+  değil yalnızca <i>biçiminden</i> geldiğini gösteriyor. Bu bölümün sonucu olumsuzdur, ancak
+  olumsuzluğu savunulabilir kılan şey tam olarak bu kontroldür.
+</div>
+
+<p>Bu bulgu, paylaşım ekseni hakkındaki tabloyu tamamlar. Dört ayrı paylaşım mimarisi denenmiştir — on iki görev tek gövde, iki gövde (anlamlı bölümleme), iki gövde (rastgele bölümleme) ve on iki ayrı ağ — ve bu dördü arasındaki farklar iki temsilde, iki protokolde ve iki ölçütte neredeyse tamamen anlamsızdır. Dolayısıyla Bölüm IX-A'da öne sürülen "yarışan gradyanlar" açıklaması bu veride desteklenmemektedir.</p>
+
+<p>Bir sınırlama belirtilmelidir: MLP-G, MLP-B için seçilmiş hiperparametreleri değiştirmeden kullanır. Daha küçük görev kümeleri için ayrı bir ayar taraması gruplamayı bir miktar iyileştirebilirdi. Bu bilinçli bir seçimdir — ayrı ayar, gruplamaya diğer kollarda bulunmayan bir avantaj verirdi — ancak gruplamanın bu kurulumda dezavantajlı kalmış olabileceği dışlanamaz.</p>
+
+<h3>G. Topluluk: farklı modellerin birleştirilmesi</h3>
+
+<p>Bölüm VII-A'da rastgele orman ile sinir ağlarının iki ölçütte farklı güçler göstermesi, ve grafik modelinin iki protokolde farklı sıralanması, bu modellerin <i>farklı hatalar</i> yaptığını düşündürür. Bu düşünce doğrudan ölçülebilir. Altı taban model seçilmiş (üç rastgele orman değişkeni, bir çok-görevli MLP, bir grafik ağı, bir lojistik regresyon) ve her model çifti için, tahlil ve tohum başına, hata kalıklarının |<i>y</i> − <i>p</i>| Spearman sıra ilişkisi hesaplanmıştır.</p>
+
+<div class="span" style="margin:14px 0">
+  <p class="tabcap"><b>Tablo IX</b><br>Hata kalıklarının diğer beş modelle ortalama Spearman ilişkisi (beş tohum × on iki tahlil)</p>
+  <table style="max-width:480px;margin:0 auto">
+    <thead><tr><th>Model</th><th>İskelet</th><th>Rastgele</th></tr></thead>
+    <tbody id="t11"></tbody>
+  </table>
+  <p class="tabcap" style="text-align:left;color:var(--ink-2);font-size:11.3px;margin-top:8px">
+    Düşük değer, modelin hatalarının diğerlerinden bağımsız olduğunu gösterir. İki rastgele orman
+    değişkeni arasındaki ilişki 0,916–0,924'e kadar çıkar — neredeyse aynı modeldirler.
+  </p>
+</div>
+
+<p>Tablonun en öğretici satırı en üsttekidir. <b>Tek başına en zayıf taban model olan lojistik regresyon, hataları en bağımsız olan modeldir</b> (0,419 / 0,453). En güçlü iki model — Morgan + tanımlayıcı ve yalnız tanımlayıcı üzerindeki rastgele ormanlar — ise birbirine neredeyse tamamen bağımlıdır (0,916 iskelet, 0,924 rastgele). Topluluk kurarken "en iyi modelleri topla" sezgisinin neden yanlış olduğunu bu iki satır birlikte açıklar: ikinci bir rastgele orman eklemek yeni bilgi getirmez, zayıf ama farklı bir model getirir.</p>
+
+<p>Dört birleştirme yöntemi karşılaştırılmıştır: olasılık ortalaması, logit ortalaması, sıra ortalaması ve görev başına lojistik <b>istifleme</b> (geçerleme kümesi içinde beş katlı çapraz geçerlemeyle eğitilen bir birleştirici). Sonuçlar Tablo X'da verilmiştir.</p>
+
+<div class="span">
+  <p class="tabcap"><b>Tablo X</b><br>Topluluk sonuçları: test başarısı (beş tohum). Koyu satırlar birleştiricilerdir.</p>
+  <table>
+    <thead><tr>
+      <th>Model</th><th>Tür</th>
+      <th>İskelet ROC-AUC</th><th>İskelet PR-AUC</th>
+      <th>Rastgele ROC-AUC</th><th>Rastgele PR-AUC</th>
+    </tr></thead>
+    <tbody id="t10"></tbody>
+  </table>
+</div>
+
+<p>Basit birleştirme açık biçimde kazanır. Sıra ortalaması iskelet bölmesinde 0,8057, rastgele bölmede 0,8651 ROC-AUC verir ve ana deneyin en iyi tek modelini (rastgele orman, Morgan + 217 tanımlayıcı) her iki protokolde ve her iki ölçütte geçer: iskelet ROC-AUC +0,0188 (5/5 tohum, <i>p</i><sub>Holm</sub> = 0,0052), iskelet PR-AUC +0,0182 (5/5, <i>p</i><sub>Holm</sub> = 0,011), rastgele ROC-AUC +0,0100 (5/5, <i>p</i><sub>Holm</sub> = 0,017). Bu, projede ölçülen en yüksek başarıdır ve <b>hiç yeni model eğitilmeden</b>, yalnızca var olan tahmin dosyaları birleştirilerek elde edilmiştir.</p>
+
+<p>İstifleme ise başarısız olur: 0,7928 ile üç basit birleştiricinin hepsinin altında kalır ve rastgele bölmede PR-AUC'yi en iyi tek modelin altına düşürür (−0,0221). Nedeni, birleştiricinin öğrenmek zorunda olduğu şeyin miktarıyla ilgilidir: görev başına ayrı bir lojistik regresyon, yalnızca 755 molekülün geçerleme tahminleriyle ve bazı tahlillerde yirmiden az pozitif örnekle altı ağırlık kestirmek durumundadır. Bu ölçekte öğrenilen ağırlıklar, eşit ağırlıktan daha gürültülüdür. Sıra ortalaması ise hiçbir parametre kestirmez ve ayrıca modellerin olasılık ölçeklerinin farklı kalibre olmasına karşı bağışıktır — üç basit birleştirici arasında en iyi olmasının nedeni budur.</p>
+
+<div class="note">
+  <span class="h">Geçerlemeyle model seçmenin yarattığı yanlılık</span>
+  Bu karşılaştırmayı kurarken bir tuzak fark edilmiştir. "En iyi tek model" geçerleme başarısına
+  göre seçilirse rastgele orman değil MLP-B çıkar (iskelet geçerleme: 0,788 ile 0,786 karşısında).
+  Bunun nedeni gerçek bir üstünlük değil, sinir ağlarının geçerleme ROC-AUC'si üzerinde erken
+  durdurmasıdır: MLP-B'nin geçerleme skoru bir seçim ölçütü olarak kullanıldığı için iyimser
+  yanlıdır, oysa rastgele ormanda böyle bir seçim yoktur. Bu yüzden topluluk <b>iki ayrı referansa
+  karşı</b> test edilmiştir: geçerlemeyle seçilen model (MLP-B) ve test başarısı en yüksek olan
+  model (rastgele orman). Topluluk ikisini de geçer; yukarıda daha zorlu olan ikinci referansın
+  sayıları bildirilmiştir.
+</div>
+
+<h3>H. Tanımlayıcıların fayda çözümlemesi</h3>
+
+<p>Tanımlayıcıların işe yaradığı belirlendikten sonra, hangi kısmının işe yaradığı ve kaç tanesinin gerektiği ayrı bir sorudur. Üç çözümleme yapılmıştır.</p>
+
+<h4>1) Aile ablasyonu</h4>
+
+<p>217 tanımlayıcı sekiz aileye bölünmüş ve her aile iki yönde incelenmiştir: yalnız başına verildiğinde ne kadar iyi (Tablo III) ve kümeden çıkarıldığında ne kaybedildiği (Şekil 4). İki yön birlikte gereklidir; tek başına iyi olup çıkarıldığında fark yaratmayan bir aile, bilgisi başka ailelerle örtüşüyor demektir.</p>
+
+<div class="span">
+  <figure>
+    <div class="legend" id="lg4"></div>
+    <div id="f4"></div>
+    <figcaption><b>Şekil 4.</b> Bir tanımlayıcı ailesi kümeden çıkarıldığında geçerleme başarısındaki
+    değişim (beş tohum, eşleştirilmiş). Negatif değer ailenin gerekli olduğunu gösterir. ROC-AUC'de
+    Holm düzeltmesi sonrası hiçbir aile vazgeçilmez değildir; PR-AUC'de üç aile gereklidir.
+    <code>topological</code> ailesinin çıkarılması PR-AUC'yi beş tohumun beşinde de <i>iyileştirir</i>.</figcaption>
+  </figure>
+</div>
+
+<p>ROC-AUC'de hiçbir ailenin çıkarılması Holm düzeltmesi sonrası anlamlı bir kayba yol açmaz; en büyük etki <code>charge</code> ailesinin çıkarılmasıdır (−0,0062, <i>p</i><sub>Holm</sub> = 0,57). Bu, kümenin büyük ölçüde <b>fazlalıklı</b> olduğunu gösterir: 12 tanımlayıcıyı atmak hiçbir şey değiştirmez, çünkü kalan 205 aynı bilgiyi başka yollardan taşır.</p>
+
+<p>PR-AUC'de ise yapı görünür hale gelir. Üç aile anlamlı biçimde gereklidir: <code>surface_vsa</code> (−0,0201, 5/5 tohum, <i>p</i><sub>Holm</sub> = 0,0019), <code>alerts</code> (−0,0101, 5/5 tohum, <i>p</i><sub>Holm</sub> = 0,023) ve <code>charge</code> (−0,0068, 5/5 tohum, <i>p</i><sub>Holm</sub> = 0,048). İki ölçüt arasındaki bu ayrışma, Bölüm VII-D'deki gözlemi pekiştirir: dengesiz veride PR-AUC daha ayırt edici bir ölçüttür.</p>
+
+<p>Ters yönde bir bulgu da vardır: <code>topological</code> ailesinin çıkarılması PR-AUC'yi +0,0050 <i>iyileştirir</i> ve beş tohumun beşinde de aynı yöndedir (düzeltilmemiş <i>p</i> = 0,017; Holm sonrası 0,084). Bu 21 tanımlayıcı, bu kurulumda sinyalden çok gürültü katkısı yapıyor görünmektedir.</p>
+
+<h4>2) Kaç tanımlayıcı gerekir?</h4>
+
+<p>Tanımlayıcılar, yalnızca eğitim bölümünden hesaplanan rastgele orman önemine göre sıralanmış ve ilk <i>k</i> tanesiyle başarı ölçülmüştür (Şekil 5). Sıralamanın eğitimden yapılması zorunludur; tüm veri üzerinden yapılsaydı seçim aşamasının kendisi bir sızıntı olurdu.</p>
+
+<div class="span">
+  <figure>
+    <div id="f5"></div>
+    <figcaption><b>Şekil 5.</b> Doyum eğrisi: en önemli <i>k</i> tanımlayıcıyla geçerleme ROC-AUC'si
+    (beş tohum, gölge bant standart sapma). Turuncu nokta, projenin önerisinde kullanılan altı
+    tanımlayıcının aynı kurulumdaki başarısıdır — veriden seçilmiş en iyi altı tanımlayıcıdan
+    0,023 puan geridedir (5/5 tohum, <i>p</i> = 0,043).</figcaption>
+  </figure>
+</div>
+
+<p>Eğri, kazancın büyük kısmının ilk yirmi tanımlayıcıda elde edildiğini gösterir. Eşleştirilmiş testlerle basamak basamak: 6→10 adımı +0,0347 (<i>p</i> = 0,003), 10→20 adımı +0,0151 (<i>p</i> = 0,009), 20→50 adımı +0,0116 (<i>p</i> = 0,001), 50→100 adımı +0,0038 (anlamsız), 100→214 adımı +0,0068 (<i>p</i> = 0,025). Maliyet-fayda açısından açık bir öneri çıkar: <b>elli tanımlayıcı, 214'ünün başarısının fiilen tamamını verir</b> ve kalan kazanç ölçülebilir olsa da küçüktür.</p>
+
+<p>Eğrinin başlangıç noktası ayrıca ilgi çekicidir. Projenin önerisinde kimyasal sezgiyle seçilmiş altı tanımlayıcı (moleküler ağırlık, logP, polar yüzey alanı, halka sayısı, hidrojen verici ve alıcı sayısı) 0,6874 ROC-AUC verirken, veriden seçilmiş en iyi altı tanımlayıcı 0,7102 verir: aynı sayıda özellik, +0,0228 fark, beş tohumun beşinde aynı yönde (<i>p</i> = 0,043). Yani orijinal seçim makul ama en iyisi değildi.</p>
+
+<h4>3) Hangi tanımlayıcılar?</h4>
+
+<p>Önem sıralamasının tepesinde yük dağılımı, yağda çözünürlük, moleküler boyut ve yapısal karmaşıklık ölçütleri yer alır: <code>BCUT2D_LOGPHI</code>, <code>MolLogP</code>, <code>BertzCT</code>, <code>HeavyAtomMolWt</code>, <code>SMR_VSA10</code>. İlk otuz tanımlayıcının aile dağılımı şöyledir: <code>charge</code> 9, <code>topological</code> 8, <code>constitutional</code> 5, <code>lipophilicity</code> 4, <code>surface_vsa</code> 4.</p>
+
+<p>Bu listede eksik olan şey dikkat çekicidir. <code>alerts</code> ailesindeki 85 tanımlayıcı, klasik toksikolojide merkezî yer tutan "yapısal uyarı" yaklaşımını temsil eder: nitro grubu, epoksit, anilin gibi bilinen şüpheli alt yapıların sayaçları. Bu 85 tanımlayıcıdan <b>ilk elli sırada hiçbiri, ilk yüz sırada yalnızca üçü</b> bulunmaktadır.</p>
+
+<p>Bu bulgu, aynı deneyin bir başka parçasıyla çelişiyor gibi görünür ama çelişmez. <code>alerts</code> ailesi tek başına 0,7163 ROC-AUC verir, yani sinyal içerir; ve kümeden çıkarıldığında PR-AUC anlamlı biçimde bozulur. Bu üç gözlemin birlikte tutarlı tek açıklaması, uyarı sinyalinin 85 seyrek sayaca <b>dağılmış</b> olmasıdır: hiçbiri tek başına güçlü değildir ama toplamı gereklidir. Bu, tek tek önem sıralamalarının neden yanıltıcı olabileceğinin iyi bir örneğidir ve bir ailenin değerinin yalnızca üyelerinin bireysel sıralarıyla değerlendirilemeyeceğini gösterir.</p>
+
+<h3>I. Hesaplama maliyeti</h3>
+
+<p>Tablo XI, model başına parametre sayısı ve ortalama eğitim süresini verir. Tek-görevli MLP, on iki ayrı ağ eğittiği için en çok parametreye sahiptir (13,4 milyon) ancak bu parametreler görevler arasında paylaşılmaz. Grafik sinir ağı en az parametreyle (0,34 milyon) iskelet bölmesinde en iyi sinir ağı sonucunu verir — parametre sayısının başarıyı belirlemediğini gösteren açık bir örnek. Topluluk ise ayrı bir maliyet kalemi gerektirmez: altı modelin tahminleri zaten mevcut olduğundan birleştirme saniyeler mertebesindedir ve projenin en yüksek başarısını ek eğitim maliyeti olmadan verir.</p>
+
+<div class="span">
+  <p class="tabcap"><b>Tablo XI</b><br>Hesaplama maliyeti (tek CPU; süreler koşu başına ortalama)</p>
+  <table style="max-width:640px;margin:0 auto">
+    <thead><tr><th>Model</th><th>Parametre</th><th>Eğitim süresi (s)</th><th>İskelet ROC-AUC</th></tr></thead>
+    <tbody id="t8"></tbody>
+  </table>
+  <p class="tabcap" style="text-align:left;color:var(--ink-2);font-size:11.3px;margin-top:8px">
+    Ayrıca temsil çıkarma maliyeti: 217 tanımlayıcının 7.551 molekül için hesaplanması 43 saniye sürerken
+    Morgan parmak izi saniyeler mertebesindedir. Tanımlayıcılar daha iyi sonuç verir ancak çıkarması
+    belirgin biçimde pahalıdır.
+  </p>
+</div>
+
+<h2>VIII. Yayımlanmış Sonuçlarla Karşılaştırma</h2>
+
+<p>Bu çalışmanın sonuçlarının literatürdeki hangi düzeye karşılık geldiği ayrıca değerlendirilmelidir. En uygun karşılaştırma noktası, aynı on iki tahlili ve iskelet bölmesini kullanan <code>ogbg-moltox21</code> kıyaslamasıdır [3]. Tablo XII karşılaştırmayı verir.</p>
+
+<div class="span">
+  <figure>
+    <div class="legend" id="lg6"></div>
+    <div id="f6"></div>
+    <figcaption><b>Şekil 6.</b> Bu çalışmanın en iyi yapılandırmaları ile <code>ogbg-moltox21</code>
+    kıyaslamasında yayımlanmış değerlerin karşılaştırılması [3]. Bölme örnekleri birebir aynı
+    olmadığı için bu bir baş-başa karşılaştırma değil, düzey karşılaştırmasıdır.</figcaption>
+  </figure>
+</div>
+
+<div class="span">
+  <p class="tabcap"><b>Tablo XII</b><br>Yayımlanmış Tox21 sonuçlarıyla karşılaştırma (test ROC-AUC)</p>
+  <table>
+    <thead><tr><th>Kaynak / model</th><th>Temsil</th><th>İskelet bölmesi</th><th>Rastgele bölme</th></tr></thead>
+    <tbody id="t9"></tbody>
+  </table>
+  <p class="tabcap" style="text-align:left;color:var(--ink-2);font-size:11.3px;margin-top:8px">
+    OGB değerleri 7.831 molekül ve standartlaştırılmış bir bölme üzerinde bildirilmiştir; bu çalışma
+    7.551 molekül ve kendi iskelet bölmesini kullanır. Molekül sayıları yakın olmakla birlikte bölmeler
+    aynı değildir, dolayısıyla farklar bölme varyansını da içerir.
+  </p>
+</div>
+
+<p>İskelet bölmesinde bu çalışmanın en iyi tek modeli 0,785 ± 0,014, topluluğu ise 0,806 ± 0,019 ROC-AUC elde etmektedir; OGB'de bildirilen en iyi değerler 0,775–0,776 bandındadır. Rastgele bölmede tek model 0,856 ± 0,015 ile en iyi yayımlanmış GIN değerinin (0,860 ± 0,014) hemen altında, topluluk ise 0,865 ± 0,018 ile hemen üstündedir.</p>
+
+<p>Bu karşılaştırmanın sınırları açıkça belirtilmelidir. Bölme örnekleri birebir aynı değildir; molekül sayıları yakın (7.551'e karşı 7.831) ancak temizleme hattı farklıdır ve iskelet bölmesi farklı bir uygulamayla üretilmiştir. Bölüm VI'da ölçülen bölme zorluğu değişkenliği (tohumlar arası 0,041–0,045 ROC-AUC bandı) bu belirsizliğin büyüklüğünü somutlaştırır. Bu nedenle tek bir modelin 0,785'i ile OGB'nin 0,776'sı arasındaki 0,009 puanlık fark <b>yorumlanamaz</b>; bu düzeyde doğru ifade "düzey olarak karşılaştırılabilir" olmaktır.</p>
+
+<p>Topluluğun 0,806'sı ise farklı bir durumdur: OGB'nin en iyi değerinden 0,030 puan yukarıdadır, yani bölme belirsizliğinin kabaca iki katı. Bu, ihtiyatlı bir dille bile <b>kıyaslama düzeyinin üzerinde</b> sayılabilir. Yine de bunun bir sıralama tablosu iddiası olarak okunmaması gerekir: aynı bölme dosyaları üzerinde koşulmuş bir karşılaştırma değildir ve OGB değerleri tek bir mimariyi, buradaki değer ise altı modelin birleşimini temsil eder.</p>
+
+<p>Karşılaştırma ayrıca içerik bakımından önemli bir noktayı aydınlatır: 0,785 değerini veren model bir grafik sinir ağı değil, iyi seçilmiş bir temsil üzerinde çalışan bir rastgele ormandır; 0,806 değerini veren topluluğun en bağımsız bileşeni ise bir lojistik regresyondur. Bu, Bölüm II'de aktarılan ve geleneksel yöntemlerin moleküler tanımlayıcılarla beslendiğinde grafik tabanlı yaklaşımları geçebildiğini bildiren çalışmalarla [4], [13] aynı yöndedir.</p>
+
+<h2>IX. Tartışma</h2>
+
+<h3>A. Paylaşım neden yalnızca rastgele bölmede işe yarıyor?</h3>
+
+<p>Sonuçların en açıklanması gereken yanı, paylaşımın rastgele bölmede 0,013–0,018 ROC-AUC kazandırırken iskelet bölmesinde hiçbir şey kazandırmamasıdır. Çok-görevli öğrenmenin mekanizması, bir tahlilin etiketlerinin diğer tahliller için yararlı bir ortak gösterim öğrenmeye yardım etmesidir. Bu ortak gösterim, moleküllerin <i>paylaştığı yapısal düzenliliklere</i> dayanır. Rastgele bölmede test molekülleri eğitim kümesindekilerle aynı iskelet ailelerinden gelir — eğitim ve test arasında 144–193 ortak iskelet vardır — dolayısıyla on iki tahlilden toplanan sinyal test molekülleri için doğrudan geçerlidir. İskelet bölmesinde ise test molekülleri eğitimde hiç görülmemiş çekirdek yapılara sahiptir; ortak gövdenin öğrendiği yapısal düzenlilikler bu moleküllere taşınmaz ve paylaşımın katkısı kaybolur.</p>
+
+<p>Bölüm VII-E'deki bulgu bu yoruma ek bir katman getirir: iskelet bölmesinde etki görevler arasında homojen değildir, veri bütçesiyle sistematik olarak değişir (<i>ρ</i> = −0,685) ve toplamı yaklaşık korunur. Yani iskelet bölmesinde paylaşımın yaptığı şey bir kazanç üretmek değil, var olan sinyali veri açısından zengin tahlillerden yoksun olanlara yeniden dağıtmaktır. Veri azaltma deneyinin sonucu da aynı yönü işaret eder: ortak gövdenin öğrenmesi gereken gösterim, göreve özel bir gösterimden daha fazla veri gerektirir ve bu ölçekte o veri yoktur.</p>
+
+<p>Bu çalışmanın ilk turunda farklı bir açıklama önerilmişti: on iki görevi tek bir gövdeye bağlamanın yarışan gradyanlar ürettiği ve mekanizmaya göre (NR / SR) gruplamanın bunu gidereceği. <b>Bu açıklama test edilmiş ve desteklenmemiştir.</b> Bölüm VII-F'deki deney, kimyasal olarak anlamlı gruplamanın aynı boyutta rastgele bir gruplamadan ölçülebilir hiçbir fark yaratmadığını göstermektedir (dört hücrede de <i>p</i><sub>Holm</sub> = 1,00). Gradyan yarışması bir açıklama olsaydı, görev sayısını yarıya indirmenin hangi görevlerin birlikte olduğundan bağımsız fayda sağlaması beklenirdi; oysa gruplama on iki görevli ortak gövdeyi de geçmemektedir. Dolayısıyla paylaşımın iskelet bölmesinde işe yaramamasının nedeni görevler arasındaki girişim değil, <b>öğrenilen ortak gösterimin yeni iskeletlere taşınamaması</b> görünmektedir — ve bu, protokole bağlı ayrışmayı da doğrudan açıklar.</p>
+
+<h3>B. Neden tanımlayıcılar parmak izini geçiyor?</h3>
+
+<p>Parmak izi "bu alt yapı var mı?" sorusunu sorar ve 2048 seyrek ikili bit üretir. Tanımlayıcı ise "bu molekül ne kadar büyük, ne kadar yağda çözünür, yük dağılımı nasıl?" sorusunu sorar ve 217 yoğun sürekli değer üretir. 6.040 eğitim örneğiyle, seyrek ve yüksek boyutlu bir ikili uzayda genelleme yapmak, yoğun ve düşük boyutlu bir sürekli uzayda genelleme yapmaktan zordur.</p>
+
+<p>Önem sıralaması bu yorumu destekler: en bilgilendirici tanımlayıcılar boyut, yağda çözünürlük ve yük ile ilgilidir. Bunlar bir bileşiğin hücre zarından geçme ve bir reseptöre bağlanma eğilimini belirleyen temel fiziksel niceliklerdir; belirli bir alt yapının varlığından daha genel bir bilgi taşırlar. İskelet bölmesinde test edilen moleküller eğitimde görülmemiş çekirdek yapılara sahip olduğundan, alt yapı temelli bir temsilin aktaracağı bilgi yapısal olarak sınırlıdır — oysa boyut ve çözünürlük gibi nicelikler iskeletten bağımsız olarak taşınır. Bu, tanımlayıcı üstünlüğünün neden özellikle iskelet bölmesinde belirgin olduğunu açıklar.</p>
+
+<h3>C. Neden basit topluluk, öğrenilmiş birleştirmeyi geçiyor?</h3>
+
+<p>Topluluk sonucu iki ayrı şey söylüyor. Birincisi, altı modelin birleşimi en iyi tek modeli geçiyor; bu beklenen bir sonuçtur ve Tablo IX'daki hata ilişkileri bunun kaynağını gösteriyor: modeller farklı moleküllerde yanılıyor, dolayısıyla ortalama alındığında hatalar kısmen birbirini götürüyor. İkincisi ve daha öğretici olanı, birleştiriciyi <i>öğrenmenin</i> eşit ağırlıktan daha kötü sonuç vermesidir.</p>
+
+<p>Bunun nedeni veri bütçesidir. İstifleyici, görev başına altı ağırlık kestirmek için yalnızca geçerleme kümesini kullanabilir: 755 molekül, ve bazı tahlillerde yirmiden az pozitif örnek. Bu ölçekte kestirilen ağırlıklar, eşit ağırlığın taşıdığı sıfır varyanstan daha fazla varyans taşır; yani öğrenmenin getirdiği esneklik, getirdiği gürültüden daha az değerlidir. Aynı mantık projenin başka bir sonucuyla da örtüşür: paylaşımlı gövdenin öğrenmesi gereken gösterim de bu ölçekte yeterli veri bulamamaktadır. İki durumda da sorun yöntemin yanlışlığı değil, parametre başına düşen örnek sayısıdır.</p>
+
+<p>Sıra ortalamasının üç basit birleştirici arasında en iyi olması ayrıca bir ayrıntıyı ortaya koyar: modellerin olasılık çıktıları aynı ölçekte kalibre değildir. Rastgele orman yaprak oranları, sinir ağı sigmoid çıktıları ve lojistik regresyon olasılıkları farklı dağılımlara sahiptir; sıralamaya çevirmek bu farkı ortadan kaldırır. Bu gözlem, Bölüm XI'de kalibrasyonun bir gelecek çalışma olarak önerilmesinin gerekçesidir.</p>
+
+<h3>D. Sonuçların yorumuna ilişkin sınır</h3>
+
+<p>Bölüm I'de belirtildiği gibi, bu modellerin tahmin ettiği şey laboratuvar tahlil sonuçlarıdır. Bir molekül için yüksek bir NR-AR skoru, o molekülün hücre kültüründe androjen reseptörüyle etkileşme olasılığının yüksek olduğunu söyler; insanda endokrin bozulmaya yol açacağını söylemez. Aradaki boşluk teknik değil biyolojiktir: doz–yanıt ilişkisi, metabolik dönüşüm, biyoyararlanım ve maruz kalma senaryosu bu modelin girdisinde hiç bulunmaz.</p>
+
+<p>Bu sınırın pratik bir sonucu vardır. Tablo VII'deki PR-AUC değerleri, en iyi yapılandırmanın bazı tahlillerde (SR-ATAD5, 0,183) pratik kullanım için zayıf olduğunu göstermektedir. Böyle bir modelin uygun kullanımı, deneysel olarak test edilecek bileşikleri önceliklendirmek, yani laboratuvar kaynağını yönlendirmektir — bir bileşiğin güvenli olduğuna karar vermek değil. Negatif bir tahmin, deneysel bir güvenlik kanıtı olarak kullanılamaz.</p>
+
+<p>Eksikliğin rastgele olmaması da yoruma girer. Tablo I'de görüldüğü üzere, eksik etiket oranı yüksek olan tahliller genellikle pozitif oranı da yüksek olanlardır. Bu, hangi bileşiğin hangi tahlilde test edildiğinin bir seçim süreci sonucu olduğunu düşündürür. Maskelenmiş kayıp, eksik etiketleri doğru biçimde yok sayar ancak bu seçimin kendisini modellemez; dolayısıyla bildirilen başarı, "test edilmiş bileşikler" dağılımına koşulludur.</p>
+
+<h2>X. Sınırlamalar</h2>
+
+<p>Bu çalışmanın sonuçları aşağıdaki sınırlar içinde okunmalıdır.</p>
+
+<p><b>İlişkili tohumlar.</b> Bu çalışmadaki eşli testler, tohumları bağımsız tekrarlar sayar. Bu varsayım <b>yanlıştır</b>: tekrarlanan bölmelerin test kümeleri molekül paylaşır. Ölçüldüğünde (<code>analyze_seed_dependence.py</code>) rastgele bölmede tohum çiftleri test moleküllerinin %9,9'unu paylaşır — bu, rastgele yeniden örneklemenin beklediği %10'a tam oturur. İskelet bölmesinde ise paylaşılan oran <b>%44'tür</b>, yani beklenenin 4,4 katı; çünkü iskelet grupları boyuta göre yerleştirildiğinden bölmenin büyük kısmı tohumdan bağımsızdır ve tohum yalnızca eşitlikleri karıştırır. Bu bağımlılık varyansı olduğundan küçük gösterir ve <i>p</i> değerlerini iyimser kılar. Nadeau–Bengio (2003) düzeltmesi — ortalamanın varyansını <i>s</i>²/<i>n</i> yerine <i>s</i>²(1/<i>n</i> + <i>n</i><sub>test</sub>/<i>n</i><sub>eğitim</sub>) ile tahmin eder, bu kurulumda standart hataları 1,50 katına çıkarır — uygulandığında tohum düzeyinde Holm sonrası anlamlı bulunan 45 sonuçtan <b>35'i ayakta kalır, 10'u işaret düzeyine iner</b> (<code>results/seeds10_nadeau_bengio.csv</code>). Üç ana sonucun üçü de korunur: tanımlayıcıların parmak izini geçmesi (<i>p</i> &lt; 0,0001), rastgele bölmede paylaşımın işe yaraması (dört temsilin dördünde), ve en iyi tek modelin bir sinir ağı olmaması. Düşen on sonuç ikincildir ve metinde buna göre ifade edilmiştir. İki uyarı gereklidir: Nadeau–Bengio rastgele yeniden örnekleme varsayar, dolayısıyla ölçülen %44'lük örtüşme nedeniyle <b>iskelet kolu için bu düzeltme hâlâ iyimserdir</b> ve bir alt sınır olarak okunmalıdır; ayrıca düzeltme nokta tahminlerini değiştirmez, yalnızca belirsizliği genişletir.</p>
+
+<p><b>Tohum sayısı.</b> Ana karşılaştırmalar on tohuma dayanır; yardımcı deneyler (grafik sinir ağları, tanımlayıcı ablasyonları, veri azaltma, görev gruplaması, topluluk) beş tohumda kalmıştır. Bu çalışmanın kendi deneyimi, beş tohumun 0,01 mertebesindeki gerçek etkileri saptamaya yetmediğini göstermiştir: beş tohumla anlamsız bulunan iki bulgu (rastgele bölmede paylaşım etkisi ve tanımlayıcı üzerine parmak izi eklemenin katkısı) on tohumla anlamlı çıkmıştır. Dolayısıyla beş tohumda kalan deneylerin olumsuz sonuçları da aynı uyarıyla okunmalıdır — özellikle Bölüm VII-F'deki gruplama kontrolü. O deneyde kimyasal ve rastgele gruplama arasındaki farkın güven aralığı yaklaşık ±0,012 genişliktedir; bundan küçük gerçek bir fark bu kurulumda saptanamazdı. İskelet bölmesindeki paylaşım etkisi için on tohumlu güven aralığı üst sınırı 0,017–0,020 bandındadır, yani bundan büyük bir kazanç dışlanmaktadır.</p>
+
+<p><b>Topluluk deneyinin kapsamı.</b> Topluluk, var olan tahmin dosyaları üzerinde ve beş tohumda kurulmuştur; taban modeller yeniden eğitilmemiştir. Taban model kümesi de elde bulunanlarla sınırlıdır ve kendisi bir arama sonucu değildir — altı modelden hangilerinin bırakılmasının sonucu iyileştireceği taranmamıştır. Ayrıca istifleyici için tek bir birleştirici ailesi (görev başına lojistik regresyon) denenmiştir; daha güçlü düzenlileştirme ya da görevler arasında ağırlık paylaşan bir birleştirici farklı sonuç verebilirdi.</p>
+
+<p><b>Gruplama deneyinin hiperparametreleri.</b> Bölüm VII-F'de MLP-G, MLP-B için seçilmiş hiperparametreleri değiştirmeden kullanır. Daha az görev taşıyan gövdeler için ayrı bir ayar taraması yapılmamıştır.</p>
+
+<p><b>Ayar bütçesi.</b> Yeni temsiller için hiperparametre taraması CPU bütçesi nedeniyle daraltılmıştır: çok-görevli ağ için altı yapılandırma, tek-görevli ağ için üç, rastgele orman için iki. Tek-görevli ağın gridi en çok daraltılan olmuştur, çünkü bir koşuda on iki ayrı ağ eğitilmektedir. Dolayısıyla tek-görevli kolun bir miktar dezavantajlı kalmış olabileceği dışlanamaz; ancak bu, paylaşım etkisinin olumsuz bulunmasını açıklamaz, çünkü dezavantaj ters yönde çalışır.</p>
+
+<p><b>Sayım parmak izlerinde lojistik regresyon.</b> Taramada sayım temelli parmak izlerinin lojistik regresyonda ROC-AUC'yi düşürdüğü (−0,022) gözlenmiştir. Olası neden, z-skorlanmış sayım değerlerinin ölçeğinin ikili bitlerden farklı olması ve aranan düzenlileştirme aralığının bu ölçek için artık uygun olmamasıdır. Bu, lojistik regresyon için ayrı bir aralık taranmadığından doğrulanmamış bir açıklamadır.</p>
+
+<p><b>İskelet bölmesinin yapısı.</b> Bemis–Murcko iskeleti, halka içermeyen moleküller için boş dizgi üretir. Bu durumdaki 1.695 molekül (kümenin %22'si) tek bir "iskelet" grubunda toplanır ve bölmede bütün olarak bir kümeye gider. Bu, iskelet bölmesini olduğundan daha zor gösterebilir. Bu etkinin ayrıştırılması yapılmamıştır.</p>
+
+<p><b>Tekilleştirmenin stereokimyaya duyarlılığı.</b> Yinelenen kayıtlar, kiralite <i>taşıyan</i> kanonik SMILES üzerinden birleştirilmiştir. Dolayısıyla yalnızca stereokimyada ayrışan moleküller ayrı kayıtlar olarak kalır: 7.551 molekül, stereokimya çıkarıldığında 7.426 farklı düz yapıya iner, yani <b>125 stereo-ikiz</b> vardır. Bunlar bölmede birlikte tutulmaz; rastgele bölmede 49 düz yapı birden fazla bölüme yayılır (109 molekül) ve <b>23 düz yapı hem eğitimde hem testte görünür</b> (755 molekülük test kümesinin ~%3'ü). İskelet bölmesi bundan etkilenmez — ölçüldüğünde sıfır çakışma vardır (<code>results/stereo_audit.csv</code>) — çünkü Murcko iskeletleri kiraliteyi yoksayar ve stereoizomerler aynı iskeleti paylaşarak birlikte hareket eder. Bu nedenle ana protokolün sayıları etkilenmez; etkilenen, iyimserlik açığının referansı olan rastgele bölmedir ve açık bu oranda bir miktar abartılmış olabilir. Tautomer standardizasyonu da yapılmamıştır.</p>
+
+<p><b>Tek bir veri kümesi.</b> Tüm bulgular Tox21 üzerindedir. Özellikle "tanımlayıcılar parmak izini geçer" ve "paylaşım yardım etmez" sonuçlarının başka toksisite kümelerine (ToxCast, ClinTox, SIDER) aktarılabilirliği test edilmemiştir.</p>
+
+<p><b>Kıyaslama karşılaştırması.</b> Bölüm VIII'deki karşılaştırma aynı bölme örnekleri üzerinde yapılmamıştır ve bu nedenle ±0,02 mertebesinde bir belirsizlik taşır.</p>
+
+<h2>XI. Sonuç ve Gelecek Çalışmalar</h2>
+
+<p>Bu çalışma, Tox21 üzerinde çok-görevli öğrenmenin faydasını kontrollü bir tasarımla ölçmüş ve dört ana sonuca ulaşmıştır.</p>
+
+<p><b>Birinci sonuç: paylaşımın faydası koşulludur ve koşul bölme protokolüdür.</b> On tohumla ölçüldüğünde görev paylaşımı rastgele bölmede dört temsilin dördünde de ROC-AUC'yi anlamlı biçimde artırır (+0,013 ile +0,018), iskelet bölmesinde ise hiçbirinde anlamlı bir kazanç sağlamaz ve parmak izi üzerinde PR-AUC'yi bozar. İskelet bölmesindeki bu sıfır, tahliller arasında birbirini götüren iki zıt etkiyi gizlemektedir: az aktif bileşiğe sahip tahliller ortalama +0,021 kazanırken çok aktif bileşiğe sahip tahliller −0,004 kaybetmektedir (Spearman <i>ρ</i> = −0,685). Paylaşımın <i>yapısı</i> ise önemsizdir — görevleri kimyasal mekanizmaya göre gruplamak, aynı boyutta rastgele gruplamaktan ayırt edilemez.</p>
+
+<p><b>İkinci sonuç: temsil seçimi model seçiminden daha büyük etkiye sahiptir.</b> 217 RDKit tanımlayıcısı, 2048 bitlik Morgan parmak izini on kat daha az özellikle ve +0,042 ile +0,045 ROC-AUC farkla geçer; on tohumun onunda ve her model ailesinde. Bu, projede ölçülen en büyük tek kazançtır. İki temsil tam örtüşmez: parmak izini tanımlayıcıların üzerine eklemek bir kazanç daha getirir, ancak bu kazanç ilişkili tohum düzeltmesinden sonra yalnızca PR-AUC'de ayakta kalır (+0,017…+0,030); ROC-AUC'deki ~0,005'lik fark işaret düzeyindedir.</p>
+
+<p><b>Üçüncü sonuç: en iyi tek model bir sinir ağı değildir, ve fark ölçüte göre büyür.</b> Rastgele orman, ROC-AUC'de çok-görevli ağla fiilen eşittir ancak PR-AUC'de onu dört karşılaştırmanın dördünde, on tohumun onunda ve on iki tahlilin on ikisinde geçer. Bu veri ölçeğinde sinir ağlarının zayıflığı sıralamada değil, nadir pozitif sınıfı yukarı taşımadadır.</p>
+
+<p><b>Dördüncü sonuç: en yüksek başarı birleştirmeden gelir ve maliyeti yoktur.</b> Altı modelin sıra ortalaması iskelet bölmesinde 0,806, rastgele bölmede 0,865 ROC-AUC verir; ikisi de yayımlanmış kıyaslama değerlerinin üzerindedir ve hiç yeni model eğitilmeden elde edilmiştir. Birleştiriciyi öğrenmek ise eşit ağırlıktan daha kötüdür, çünkü geçerleme kümesi altı ağırlığı güvenilir kestirmeye yetmez.</p>
+
+<p>Bu bulgular üzerine inşa edilebilecek doğal yönler şunlardır. Projenin ilk turunda önerilen iki yön — görev gruplaması ve topluluk birleştirme — bu turda uygulanmış olduğundan burada tekrar edilmemiştir; birincisi olumsuz, ikincisi olumlu sonuç vermiştir.</p>
+
+<p><b>Dengesizliğe odaklı kayıp.</b> PR-AUC'nin her yerde ROC-AUC'den daha az iyi olması, pozitif ağırlık üst sınırının on iki tahlilin sekizinde bağlayıcı olması ve rastgele ormanın tam bu ölçütte sinir ağlarını geçmesi, kayıp fonksiyonunun iyileştirilebileceğine işaret eder. Odak kaybı (focal loss) ve doğrudan PR-AUC vekili eniyileme bu yönde iki aday yöntemdir. Bu, projenin en net açıklanmış boşluğudur.</p>
+
+<p><b>Taban model kümesinin aranması.</b> Topluluk sonucu, en zayıf taban modelin (lojistik regresyon) hataları en bağımsız olan model olduğunu göstermiştir. Bu, "hangi modeller topluluğa girmeli?" sorusunun başarıya göre değil hata bağımsızlığına göre yanıtlanması gerektiğini düşündürür. Taban kümesinin bu ölçüte göre aranması denenmemiştir.</p>
+
+<p><b>Ön eğitim.</b> OGB sonuçları, ön eğitimin iskelet bölmesinde grafik modellerine belirgin katkı sağladığını göstermektedir [3], [12]. Etiketsiz molekül kümeleri üzerinde kendi kendine gözetimli ön eğitim, bu projenin altı binlik eğitim kümesinin dar olduğu düşünüldüğünde en yüksek beklenen getiriye sahip yönlerden biridir.</p>
+
+<p><b>Uygulanabilirlik alanı.</b> Tahminlerin, test molekülünün eğitim kümesine Tanimoto benzerliğine göre bantlara ayrılarak değerlendirilmesi, modelin nerede güvenilir olduğunu belirler. Bu, Bölüm IX-D'deki "önceliklendirme aracı" kullanımını somut bir eşiğe bağlamak için gereklidir.</p>
+
+<p><b>Kalibrasyon.</b> Bildirilen tüm ölçütler sıralama temellidir. Bir önceliklendirme aracının çıktısının olasılık olarak okunabilmesi için kalibrasyon (Platt ölçekleme veya izotonik regresyon) ve kalibrasyon hatası ölçümü gerekir.</p>
+
+</div><!-- /body -->
+
+<div class="span" style="margin-top:28px;border-top:1px solid var(--rule);padding-top:20px">
+<h2 style="margin-top:0">Kaynaklar</h2>
+<div class="refs">
+  <div>[1] R. Huang <i>et al.</i>, "Tox21Challenge to build predictive models of nuclear receptor and stress response pathways as mediated by exposure to environmental chemicals and drugs," <i>Front. Environ. Sci.</i>, vol. 3, 2016.</div>
+  <div>[2] Z. Wu, B. Ramsundar, E. N. Feinberg, J. Gomes, C. Geniesse, A. S. Pappu, K. Leswing, and V. Pande, "MoleculeNet: a benchmark for molecular machine learning," <i>Chem. Sci.</i>, vol. 9, no. 2, pp. 513–530, 2018.</div>
+  <div>[3] W. Hu, M. Fey, M. Zitnik, Y. Dong, H. Ren, B. Liu, M. Catasta, and J. Leskovec, "Open Graph Benchmark: Datasets for machine learning on graphs," in <i>Advances in Neural Information Processing Systems</i>, vol. 33, 2020. [Çevrimiçi]. Erişim: <a href="https://arxiv.org/pdf/2005.00687">arxiv.org/pdf/2005.00687</a></div>
+  <div>[4] D. Jiang, Z. Wu, C.-Y. Hsieh, G. Chen, B. Liao, Z. Wang, C. Shen, D. Cao, J. Wu, and T. Hou, "Could graph neural networks learn better molecular representation for drug discovery? A comparison study of descriptor-based and graph-based models," <i>J. Cheminform.</i>, vol. 13, no. 12, 2021. [Çevrimiçi]. Erişim: <a href="https://link.springer.com/article/10.1186/s13321-020-00479-8">doi.org/10.1186/s13321-020-00479-8</a></div>
+  <div>[5] S. Kearnes, K. McCloskey, M. Berndl, V. Pande, and P. Riley, "Molecular graph convolutions: moving beyond fingerprints," <i>J. Comput. Aided Mol. Des.</i>, vol. 30, pp. 595–608, 2016. [Çevrimiçi]. Erişim: <a href="https://arxiv.org/pdf/1603.00856v1">arxiv.org/pdf/1603.00856</a></div>
+  <div>[6] A. Mayr, G. Klambauer, T. Unterthiner, and S. Hochreiter, "DeepTox: Toxicity prediction using deep learning," <i>Front. Environ. Sci.</i>, vol. 3, 2016.</div>
+  <div>[7] G. W. Bemis and M. A. Murcko, "The properties of known drugs. 1. Molecular frameworks," <i>J. Med. Chem.</i>, vol. 39, no. 15, pp. 2887–2893, 1996.</div>
+  <div>[8] D. Rogers and M. Hahn, "Extended-connectivity fingerprints," <i>J. Chem. Inf. Model.</i>, vol. 50, no. 5, pp. 742–754, 2010.</div>
+  <div>[9] K. Xu, W. Hu, J. Leskovec, and S. Jegelka, "How powerful are graph neural networks?," in <i>Int. Conf. Learning Representations (ICLR)</i>, 2019.</div>
+  <div>[10] G. Landrum, "RDKit: Open-source cheminformatics." [Çevrimiçi]. Erişim: <a href="https://www.rdkit.org">rdkit.org</a></div>
+  <div>[11] S. Holm, "A simple sequentially rejective multiple test procedure," <i>Scand. J. Stat.</i>, vol. 6, no. 2, pp. 65–70, 1979.</div>
+  <div>[12] S. Chithrananda, G. Grand, and B. Ramsundar, "ChemBERTa: Large-scale self-supervised pretraining for molecular property prediction," <i>arXiv:2010.09885</i>, 2020. [Çevrimiçi]. Erişim: <a href="https://arxiv.org/pdf/2010.09885">arxiv.org/pdf/2010.09885</a></div>
+  <div>[13] "Measuring AI progress in drug discovery: A reproducible leaderboard for the Tox21 Challenge," <i>J. Chem. Inf. Model.</i>, vol. 66, no. 18, pp. 11547, 2026. [Çevrimiçi]. Erişim: <a href="https://pubs.acs.org/jcisd8/article/66/18/11547/5431168/Measuring-AI-Progress-in-Drug-Discovery-A">pubs.acs.org</a></div>
+  <div>[14] M. Li <i>et al.</i>, "DGL-LifeSci: An open-source toolkit for deep learning on graphs in life science," <i>ACS Omega</i>, 2021. [Çevrimiçi]. Erişim: <a href="https://arxiv.org/pdf/2106.14232">arxiv.org/pdf/2106.14232</a></div>
+</div>
+</div>
+
+<div class="span" style="margin-top:22px;border-top:1px solid var(--rule);padding-top:16px;font-size:11.4px;color:var(--ink-2);line-height:1.56">
+  <p style="margin:0 0 6px"><b style="color:var(--ink)">Yinelenebilirlik.</b>
+  Tüm sonuçlar tek bir CPU üzerinde, sabitlenmiş paket sürümleriyle ve kayıtlı bölme dosyalarıyla
+  üretilmiştir. Hiperparametre seçim kayıtları, tohum başına tahmin dosyaları, sızıntı sayaçları ve
+  eşleştirilmiş test çıktıları projenin <code>results/</code> dizininde saklanmaktadır.
+  Bu raporda bildirilen her sayı o dizindeki bir dosyadan gelir.</p>
+  <p style="margin:0"><b style="color:var(--ink)">Kullanım uyarısı.</b>
+  Bu çalışmadaki modeller <i>in vitro</i> tahlil sonuçlarını tahmin eder. Çıktıları, insan sağlığı veya
+  çevresel toksisite hakkında doğrudan kanıt değildir ve güvenlik kararlarında deneysel doğrulamanın
+  yerine kullanılamaz.</p>
+</div>
+
+</div><!-- /sheet -->
+
+<div class="tip" id="tip"></div>
+
+<script>
+/* ============ VERİ ============ */
+const D = {
+  t1:[
+    ["NR-AR",6992,299,4.28,7.40,22.4],["NR-AR-LBD",6508,233,3.58,13.81,26.9],
+    ["NR-AhR",6302,750,11.90,16.54,7.4],["NR-Aromatase",5580,279,5.00,26.10,19.0],
+    ["NR-ER",5972,763,12.78,20.91,6.8],["NR-ER-LBD",6706,339,5.06,11.19,18.8],
+    ["NR-PPAR-gamma",6217,179,2.88,17.67,33.7],["SR-ARE",5625,904,16.07,25.51,5.2],
+    ["SR-ATAD5",6812,260,3.82,9.79,25.2],["SR-HSE",6238,359,5.76,17.39,16.4],
+    ["SR-MMP",5600,889,15.88,25.84,5.3],["SR-p53",6530,414,6.34,13.52,14.8]
+  ],
+  t2:[
+    ["NR-PPAR-gamma",5105,125,2.45,39.84,10.00,39.84,20.42,1],
+    ["SR-ATAD5",5527,193,3.49,27.64,10.00,27.64,14.32,1],
+    ["NR-AR-LBD",5304,189,3.56,27.06,10.00,27.06,14.03,1],
+    ["NR-Aromatase",4593,193,4.20,22.80,10.00,22.80,11.90,1],
+    ["NR-AR",5616,241,4.29,22.30,10.00,22.30,11.65,1],
+    ["SR-p53",5308,274,5.16,18.37,10.00,18.37,9.69,1],
+    ["SR-HSE",5138,272,5.29,17.89,10.00,17.89,9.44,1],
+    ["NR-ER-LBD",5437,288,5.30,17.88,10.00,17.88,9.44,1],
+    ["NR-AhR",5112,574,11.23,7.91,7.91,7.91,4.45,0],
+    ["NR-ER",4902,618,12.61,6.93,6.93,6.93,3.97,0],
+    ["SR-ARE",4707,680,14.45,5.92,5.92,5.92,3.46,0],
+    ["SR-MMP",4605,685,14.88,5.72,5.72,5.72,3.36,0]
+  ],
+  fam:[
+    ["alerts",85,"Yapısal uyarılar: nitro, epoksit, anilin vb. 85 işlevsel grup sayacı",0.7163,0.3099],
+    ["surface_vsa",57,"Yüzey alanının kısmi yük / kırılma indisi bantlarına dağılımı",0.7623,0.3769],
+    ["constitutional",28,"Atom ve bağ sayıları, ağırlık, halka sayısı, sp³ oranı",0.7239,0.3085],
+    ["topological",21,"Bağlantı ve dallanma indeksleri (Chi, Kappa, Bertz)",0.6696,0.2461],
+    ["charge",12,"Kısmi yük uç değerleri ve BCUT2D yük/ağırlık özdeğerleri",0.7323,0.3147],
+    ["lipophilicity",5,"logP, molar kırılma, ilaç-benzerliği (QED)",0.6826,0.2230],
+    ["other",5,"Sınıflandırılamayan kalan tanımlayıcılar",0.5675,0.1393],
+    ["estate",4,"Elektrotopolojik durum indeksi toplamları",0.5908,0.1558]
+  ],
+  /* model, temsil, boyut, sc_roc, sc_sd, sc_pr, sc_f1, rd_roc, rd_sd, rd_pr, rd_f1, grup */
+  t4:[
+    ["g","Taban çizgileri"],
+    ["Çoğunluk sınıfı †","—","—",0.5000,0.0000,0.1031,0.1028,0.5000,0.0000,0.0799,0.0819],
+    ["Lojistik regresyon","Morgan-2048","2048",0.7281,0.0170,0.3327,0.3631,0.8013,0.0193,0.4150,0.4170],
+    ["Rastgele orman","Morgan-2048","2048",0.7346,0.0083,0.3645,0.3684,0.8251,0.0114,0.4681,0.4606],
+    ["g","Sinir ağları — parmak izi"],
+    ["MLP-A † (tek, 150 dönem)","Morgan-2048","2048",0.7211,0.0233,0.3290,0.3542,0.7986,0.0159,0.4382,0.4461],
+    ["MLP-A-eq (tek-görevli)","Morgan-2048","2048",0.7192,0.0159,0.3321,0.3565,0.8046,0.0133,0.4465,0.4496],
+    ["MLP-B (çok-görevli)","Morgan-2048","2048",0.7273,0.0127,0.3128,0.3423,0.8223,0.0175,0.4330,0.4380],
+    ["g","Sinir ağları — parmak izi + 6 tanımlayıcı"],
+    ["MLP-D (tek-görevli)","Morgan + 6 tanım.","2054",0.7615,0.0139,0.3228,0.3747,0.8299,0.0152,0.4538,0.4553],
+    ["MLP-C (çok-görevli)","Morgan + 6 tanım.","2054",0.7600,0.0186,0.3167,0.3625,0.8430,0.0167,0.4565,0.4589],
+    ["g","Grafik sinir ağları — öğrenilmiş temsil"],
+    ["GNN (GIN) †","molekül grafı","—",0.7589,0.0170,0.3641,0.3808,0.8441,0.0160,0.4544,0.4624],
+    ["GNN-B (GIN) †","molekül grafı","—",0.7800,0.0126,0.3307,0.3800,0.8421,0.0132,0.4276,0.4370],
+    ["g","Yeni temsiller — tam deney"],
+    ["MLP-A","217 tanımlayıcı","214",0.7608,0.0140,0.3372,0.3777,0.8373,0.0137,0.4368,0.4614],
+    ["MLP-B","217 tanımlayıcı","214",0.7705,0.0110,0.3501,0.3809,0.8515,0.0166,0.4609,0.4608],
+    ["Rastgele orman","217 tanımlayıcı","214",0.7794,0.0166,0.4018,0.3872,0.8532,0.0163,0.5198,0.4922],
+    ["MLP-A","Morgan + 217 tanım.","2262",0.7668,0.0124,0.3589,0.3851,0.8427,0.0163,0.4671,0.4752],
+    ["MLP-B","Morgan + 217 tanım.","2262",0.7730,0.0124,0.3583,0.3897,0.8560,0.0166,0.4862,0.4842],
+    ["Rastgele orman","Morgan + 217 tanım.","2262",0.7849,0.0141,0.4186,0.4122,0.8560,0.0153,0.5346,0.5055],
+    ["MLP-B †","atom-çifti","2015–2021",0.7476,0.0140,0.3626,0.3824,0.8306,0.0160,0.4560,0.4435],
+    ["Rastgele orman †","atom-çifti","2015–2021",0.7637,0.0148,0.3849,0.3966,0.8301,0.0188,0.4640,0.4559],
+    ["Rastgele orman †","atom-çifti (sayım)","2001–2012",0.7772,0.0172,0.4036,0.4219,0.8364,0.0163,0.4801,0.4746],
+    ["g","Topluluk — altı taban modelin birleştirilmesi"],
+    ["Sıra ortalaması †","6 taban model","—",0.8057,0.0191,0.4333,0.4321,0.8651,0.0181,0.5435,0.5243,"best"]
+  ],
+  /* Topluluk: etiket, sc_roc, sc_sd, sc_pr, rd_roc, rd_sd, rd_pr, tip */
+  ens:[
+    ["Lojistik regresyon / Morgan",0.7305,0.0241,0.3316,0.7995,0.0235,0.4154,"taban"],
+    ["MLP-B / Morgan + 217 tanım.",0.7736,0.0156,0.3612,0.8504,0.0147,0.4697,"taban"],
+    ["GNN-B (GIN)",0.7800,0.0126,0.3307,0.8421,0.0132,0.4276,"taban"],
+    ["Rastgele orman / atom-çifti (sayım)",0.7772,0.0172,0.4036,0.8364,0.0163,0.4801,"taban"],
+    ["Rastgele orman / 217 tanımlayıcı",0.7837,0.0193,0.3992,0.8518,0.0184,0.5185,"taban"],
+    ["Rastgele orman / Morgan + 217 tanım.",0.7869,0.0189,0.4151,0.8551,0.0168,0.5311,"taban"],
+    ["İstifleme (görev başına lojistik)",0.7928,0.0167,0.4014,0.8588,0.0198,0.5090,"topluluk"],
+    ["Olasılık ortalaması",0.8022,0.0196,0.4337,0.8647,0.0179,0.5493,"topluluk"],
+    ["Logit ortalaması",0.8041,0.0200,0.4270,0.8647,0.0173,0.5474,"topluluk"],
+    ["Sıra ortalaması",0.8057,0.0191,0.4333,0.8651,0.0181,0.5435,"topluluk"]
+  ],
+  /* Hata ilişkisi: model, iskelet ort., rastgele ort. */
+  corr:[
+    ["Lojistik regresyon / Morgan",0.419,0.453],
+    ["GNN-B",0.529,0.610],
+    ["MLP-B / Morgan + 217 tanım.",0.549,0.636],
+    ["RO / atom-çifti (sayım)",0.573,0.645],
+    ["RO / 217 tanımlayıcı",0.618,0.676],
+    ["RO / Morgan + 217 tanım.",0.643,0.694]
+  ],
+  /* Görev gruplama: temsil, model, sc_roc, sc_sd, sc_pr, rd_roc, rd_sd, rd_pr */
+  grp:[
+    ["Morgan-2048","MLP-A-eq — 12 ayrı ağ",0.7214,0.0229,0.3301,0.8033,0.0127,0.4445],
+    ["Morgan-2048","MLP-G — rastgele 7+5",0.7230,0.0164,0.3154,0.8193,0.0127,0.4423],
+    ["Morgan-2048","MLP-G — NR | SR",0.7252,0.0122,0.3287,0.8228,0.0140,0.4531],
+    ["Morgan-2048","MLP-B — 12 görev ortak",0.7263,0.0144,0.3141,0.8150,0.0161,0.4193],
+    ["217 tanımlayıcı","MLP-A — 12 ayrı ağ",0.7600,0.0194,0.3399,0.8325,0.0110,0.4228],
+    ["217 tanımlayıcı","MLP-G — NR | SR",0.7663,0.0190,0.3628,0.8413,0.0120,0.4423],
+    ["217 tanımlayıcı","MLP-G — rastgele 7+5",0.7679,0.0104,0.3538,0.8452,0.0181,0.4559],
+    ["217 tanımlayıcı","MLP-B — 12 görev ortak",0.7713,0.0124,0.3530,0.8463,0.0142,0.4467]
+  ],
+  t5:[
+    ["Morgan + 217 tanımlayıcı","birleşim",2262,0.7992,0.4376],
+    ["217 tanımlayıcı","tanımlayıcı",214,0.7989,0.4217],
+    ["atom-çifti (sayım)","topolojik mesafe",2006,0.7842,0.4214],
+    ["Morgan (sayım)","alt yapı",2048,0.7816,0.4181],
+    ["Morgan + atom-çifti","birleşim",4068,0.7806,0.4084],
+    ["atom-çifti","topolojik mesafe",2020,0.7806,0.3883],
+    ["RDKit yol parmak izi","alt yapı",2048,0.7749,0.3679],
+    ["Morgan r=1","alt yapı",1576,0.7725,0.3974],
+    ["Morgan + FCFP","birleşim",4019,0.7724,0.4260],
+    ["Morgan 4096 bit","alt yapı",4054,0.7661,0.3966],
+    ["Avalon","alt yapı",1024,0.7598,0.3861],
+    ["MACCS (167 anahtar)","alt yapı",162,0.7578,0.3390],
+    ["FCFP r=2","alt yapı (farmakofor)",1971,0.7539,0.3927],
+    ["Morgan r=2, 2048 bit <span class='sub'>(proje taban çizgisi)</span>","alt yapı",2048,0.7467,0.3948],
+    ["burulma","topolojik mesafe",1527,0.7433,0.3784],
+    ["Morgan 1024 bit","alt yapı",1024,0.7413,0.4025],
+    ["Morgan r=3","alt yapı",2048,0.7322,0.3861]
+  ],
+  t7:[
+    ["NR-PPAR-gamma",2.88,0.783,0.245,0.296,0.865,0.409,0.426],
+    ["NR-AR-LBD",3.58,0.851,0.502,0.530,0.881,0.661,0.610],
+    ["SR-ATAD5",3.82,0.755,0.198,0.213,0.894,0.430,0.407],
+    ["NR-AR",4.28,0.755,0.490,0.492,0.806,0.542,0.557],
+    ["NR-Aromatase",5.00,0.743,0.410,0.335,0.851,0.442,0.403],
+    ["NR-ER-LBD",5.06,0.749,0.326,0.307,0.831,0.555,0.540],
+    ["SR-HSE",5.76,0.781,0.338,0.315,0.822,0.387,0.363],
+    ["SR-p53",6.34,0.790,0.385,0.399,0.885,0.485,0.434],
+    ["NR-AhR",11.90,0.841,0.551,0.526,0.914,0.677,0.622],
+    ["NR-ER",12.78,0.740,0.433,0.387,0.747,0.499,0.465],
+    ["SR-MMP",15.88,0.862,0.597,0.622,0.931,0.768,0.686],
+    ["SR-ARE",16.07,0.768,0.549,0.525,0.844,0.562,0.554]
+  ],
+  t8:[
+    ["Lojistik regresyon","—",0.6,0.7281],
+    ["Rastgele orman","—",89.6,0.7346],
+    ["MLP-A-eq (12 ayrı ağ)","13.378.572",115.5,0.7192],
+    ["MLP-B","2.629.132",42.6,0.7273],
+    ["MLP-C","2.635.276",36.8,0.7600],
+    ["GNN","343.184",142.3,0.7589],
+    ["GNN-B","344.720",130.3,0.7800]
+  ],
+  /* F3: tahlil, pozitif, dRoc, sd, kazanan (10 tohum) */
+  f3:[
+    ["NR-PPAR-gamma",179,0.0441,0.0650,8],["NR-AR-LBD",233,0.0269,0.0538,6],
+    ["SR-ATAD5",260,0.0033,0.0365,6],["NR-Aromatase",279,0.0110,0.0239,6],
+    ["NR-AR",299,0.0308,0.0375,9],["NR-ER-LBD",339,0.0074,0.0285,7],
+    ["SR-HSE",359,-0.0139,0.0341,2],["SR-p53",414,0.0167,0.0313,5],
+    ["NR-AhR",750,-0.0113,0.0153,2],["NR-ER",763,-0.0137,0.0218,3],
+    ["SR-MMP",889,-0.0051,0.0116,2],["SR-ARE",904,0.0018,0.0279,5]
+  ],
+  /* aile ablasyonu: aile, dRoc, dRocCi, dPr, dPrCi, sigRoc, sigPr */
+  f4:[
+    ["surface_vsa",-0.0058,0.0109,-0.0201,0.0045,0,1],
+    ["alerts",-0.0046,0.0082,-0.0101,0.0044,0,1],
+    ["charge",-0.0062,0.0071,-0.0068,0.0038,0,1],
+    ["lipophilicity",-0.0038,0.0093,-0.0073,0.0072,0,0],
+    ["other",-0.0011,0.0071,-0.0036,0.0044,0,0],
+    ["estate",0.0010,0.0055,-0.0009,0.0039,0,0],
+    ["constitutional",0.0007,0.0036,0.0009,0.0014,0,0],
+    ["topological",0.0043,0.0055,0.0050,0.0035,0,0]
+  ],
+  /* doyum: k, roc, sd */
+  sat:[[6,0.7102,0.0193],[10,0.7450,0.0241],[20,0.7601,0.0223],
+       [50,0.7717,0.0232],[100,0.7754,0.0246],[214,0.7822,0.0218]],
+  satRef:[6,0.6874,0.0129],
+  /* literatür: etiket, iskelet, sd, rastgele, sd, bizim mi */
+  t9:[
+    ["Bu çalışma — topluluk (sıra ortalaması, 6 model)",0.8057,0.0191,0.8651,0.0181,1],
+    ["Bu çalışma — rastgele orman, Morgan + 217 tanımlayıcı",0.7849,0.0141,0.8560,0.0153,1],
+    ["Bu çalışma — rastgele orman, 217 tanımlayıcı",0.7794,0.0166,0.8532,0.0163,1],
+    ["Bu çalışma — GNN-B (GIN)",0.7800,0.0126,0.8421,0.0132,1],
+    ["OGB [3] — en iyi bildirilen (HyperDrop + GMT)",0.7758,null,null,null,0],
+    ["OGB [3] — GIN + sanal düğüm",0.7757,0.0062,0.8603,0.0137,0],
+    ["OGB [3] — GCN + sanal düğüm",0.7746,null,null,null,0],
+    ["Bu çalışma — MLP-B, Morgan + 217 tanımlayıcı",0.7730,0.0124,0.8560,0.0166,1],
+    ["OGB [3] — GCN (sanal düğüm yok)",0.7529,null,null,null,0],
+    ["OGB [3] — GIN (sanal düğüm yok)",0.7491,null,null,null,0],
+    ["Bu çalışma — proje taban çizgisi (MLP-B, Morgan)",0.7273,0.0127,0.8223,0.0175,1]
+  ]
+};
+const C1='var(--s1)',C2='var(--s2)',C3='var(--s3)';
+const fmt=(x,n=4)=>x==null?'—':x.toFixed(n).replace('.',',');
+const fmt1=(x,n=1)=>x.toFixed(n).replace('.',',');
+const thou=x=>x.toLocaleString('tr-TR');
+
+/* ============ TABLOLAR ============ */
+const el=id=>document.getElementById(id);
+el('t1').innerHTML=D.t1.map(r=>`<tr><td>${r[0]}</td><td>${thou(r[1])}</td><td>${r[2]}</td>
+  <td>${fmt1(r[3],2)}%</td><td>${fmt1(r[4],1)}%</td><td>${fmt1(r[5],1)}</td></tr>`).join('');
+
+el('t2').innerHTML=D.t2.map(r=>`<tr><td>${r[0]}</td><td>${thou(r[1])}</td><td>${r[2]}</td>
+  <td>${fmt1(r[3],2)}</td><td>${fmt1(r[4],2)}</td><td>${fmt1(r[5],2)}</td><td>${fmt1(r[6],2)}</td>
+  <td>${fmt1(r[7],2)}</td><td>${r[8]?'<b>evet</b>':'hayır'}</td></tr>`).join('');
+
+el('t3').innerHTML=D.fam.map(r=>`<tr><td><code>${r[0]}</code></td><td>${r[1]}</td>
+  <td style="text-align:left;font-size:11.2px;color:var(--ink-2)">${r[2]}</td>
+  <td>${fmt(r[3],3)}</td><td>${fmt(r[4],3)}</td></tr>`).join('')
+  +`<tr style="font-weight:600"><td>TÜMÜ</td><td>217</td>
+    <td style="text-align:left;font-size:11.2px;color:var(--ink-2)">Tam RDKit tanımlayıcı kümesi</td>
+    <td>0,781</td><td>0,399</td></tr>`;
+
+el('t4').innerHTML=D.t4.map(r=>{
+  if(r[0]==='g')return `<tr class="grp"><td colspan="9">${r[1]}</td></tr>`;
+  const b=r[12]==='best'?' class="best"':'';
+  return `<tr${b}><td>${r[0]}</td><td class="sub" style="font-size:11.2px">${r[1]}</td><td class="sub">${r[2]}</td>
+   <td>${fmt(r[3])} <span class="sub">±${fmt(r[4],3)}</span></td><td>${fmt(r[5])}</td><td>${fmt(r[6],3)}</td>
+   <td>${fmt(r[7])} <span class="sub">±${fmt(r[8],3)}</span></td><td>${fmt(r[9])}</td><td>${fmt(r[10],3)}</td></tr>`;
+}).join('');
+
+el('t5').innerHTML=D.t5.map((r,i)=>`<tr${i<4?' style="font-weight:600"':''}>
+  <td>${r[0]}</td><td class="sub" style="font-size:11.2px">${r[1]}</td><td>${thou(r[2])}</td>
+  <td>${fmt(r[3])}</td><td>${fmt(r[4])}</td></tr>`).join('');
+
+el('t7').innerHTML=D.t7.map(r=>`<tr><td>${r[0]}</td><td>${fmt1(r[1],2)}%</td>
+  <td>${fmt(r[2],3)}</td><td>${fmt(r[3],3)}</td><td>${fmt(r[4],3)}</td>
+  <td>${fmt(r[5],3)}</td><td>${fmt(r[6],3)}</td><td>${fmt(r[7],3)}</td></tr>`).join('')
+  +`<tr style="font-weight:600"><td>Ortalama</td><td>—</td><td>0,785</td><td>0,419</td><td>0,412</td>
+    <td>0,856</td><td>0,535</td><td>0,506</td></tr>`;
+
+el('t10').innerHTML=D.ens.map(r=>{
+  const b=r[7]==='topluluk';
+  return `<tr${b?' style="font-weight:600"':''}><td>${r[0]}</td>
+   <td class="sub" style="font-size:11.2px">${r[7]}</td>
+   <td>${fmt(r[1])} <span class="sub">±${fmt(r[2],3)}</span></td><td>${fmt(r[3])}</td>
+   <td>${fmt(r[4])} <span class="sub">±${fmt(r[5],3)}</span></td><td>${fmt(r[6])}</td></tr>`;
+}).join('');
+
+el('t11').innerHTML=D.corr.map(r=>`<tr><td>${r[0]}</td>
+  <td>${fmt(r[1],3)}</td><td>${fmt(r[2],3)}</td></tr>`).join('');
+
+el('t12').innerHTML=D.grp.map((r,i)=>{
+  const first=i===0||D.grp[i-1][0]!==r[0];
+  const g=first?`<tr class="grp"><td colspan="5">${r[0]}</td></tr>`:'';
+  return g+`<tr><td>${r[1]}</td>
+   <td>${fmt(r[2])} <span class="sub">±${fmt(r[3],3)}</span></td><td>${fmt(r[4])}</td>
+   <td>${fmt(r[5])} <span class="sub">±${fmt(r[6],3)}</span></td><td>${fmt(r[7])}</td></tr>`;
+}).join('');
+
+el('t8').innerHTML=D.t8.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td>
+  <td>${fmt1(r[2],1)}</td><td>${fmt(r[3])}</td></tr>`).join('');
+
+el('t9').innerHTML=D.t9.map(r=>`<tr${r[5]?' style="font-weight:600"':''}>
+  <td>${r[0]}</td><td class="sub" style="font-size:11.2px">${r[5]?'bu çalışma':'yayımlanmış'}</td>
+  <td>${fmt(r[1])}${r[2]!=null?` <span class="sub">±${fmt(r[2],3)}</span>`:''}</td>
+  <td>${r[3]!=null?fmt(r[3])+(r[4]!=null?` <span class="sub">±${fmt(r[4],3)}</span>`:''):'—'}</td></tr>`).join('');
+
+/* ============ GRAFİK ALTYAPISI ============ */
+const tip=el('tip');
+function hover(node,html){
+  node.addEventListener('pointerenter',e=>{tip.innerHTML=html;tip.style.opacity=1;mv(e)});
+  node.addEventListener('pointermove',mv);
+  node.addEventListener('pointerleave',()=>tip.style.opacity=0);
+  function mv(e){
+    const w=tip.offsetWidth,h=tip.offsetHeight;
+    let x=e.clientX+14,y=e.clientY-h-10;
+    if(x+w>innerWidth-8)x=e.clientX-w-14;
+    if(y<8)y=e.clientY+16;
+    tip.style.left=x+'px';tip.style.top=y+'px';
+  }
+}
+function svg(w,h){
+  const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.setAttribute('class','chart');
+  s.setAttribute('role','img');return s;
+}
+function mk(t,a={}){
+  const e=document.createElementNS('http://www.w3.org/2000/svg',t);
+  for(const k in a)e.setAttribute(k,a[k]);return e;
+}
+function legend(box,items){
+  box.innerHTML=items.map(([c,l])=>
+    `<span><i class="sw" style="background:${c}"></i>${l}</span>`).join('');
+}
+
+/* ---- Şekil 1: yatay çubuk, 2 seri ---- */
+(function(){
+  legend(el('lg1'),[[C1,'İskelet bölmesi'],[C2,'Rastgele bölme']]);
+  const rows=D.t4.filter(r=>r[0]!=='g');
+  const W=1000,rh=26,M={t:26,r:58,b:8,l:270};
+  const H=M.t+rows.length*rh+M.b;
+  const x0=0.48,x1=0.90, sx=v=>M.l+(v-x0)/(x1-x0)*(W-M.l-M.r);
+  const s=svg(W,H);
+  for(let v=0.50;v<=0.90001;v+=0.05){
+    s.appendChild(mk('line',{x1:sx(v),x2:sx(v),y1:M.t-8,y2:H-M.b,class:'gl'}));
+    const t=mk('text',{x:sx(v),y:M.t-13,'text-anchor':'middle',class:'ax'});
+    t.textContent=fmt1(v,2).replace('.',',');s.appendChild(t);
+  }
+  s.appendChild(mk('line',{x1:M.l,x2:M.l,y1:M.t-8,y2:H-M.b,class:'bl'}));
+  rows.forEach((r,i)=>{
+    const y=M.t+i*rh;
+    const lab=mk('text',{x:M.l-10,y:y+rh/2+4,'text-anchor':'end',class:'axt'});
+    lab.textContent=r[0].length>30?r[0].slice(0,29)+'…':r[0];
+    s.appendChild(lab);
+    const sub=mk('text',{x:M.l-10,y:y+rh/2+4,'text-anchor':'end',class:'ax'});
+    [[r[3],r[4],C1,0],[r[7],r[8],C2,1]].forEach(([v,sd,c,k])=>{
+      const bh=8, by=y+5+k*10;
+      const wd=Math.max(2,sx(v)-M.l);
+      s.appendChild(mk('rect',{x:M.l,y:by,width:wd,height:bh,rx:3,fill:c}));
+      if(sd>0){
+        s.appendChild(mk('line',{x1:sx(v-sd),x2:sx(v+sd),y1:by+bh/2,y2:by+bh/2,
+          stroke:'var(--ink)','stroke-width':1.2,opacity:.55}));
+      }
+      const vl=mk('text',{x:sx(v)+8,y:by+bh-0.5,class:'vlab','font-size':'10px'});
+      vl.textContent=fmt(v,3);s.appendChild(vl);
+    });
+    const hz=mk('rect',{x:0,y:y,width:W,height:rh,class:'hitz'});
+    hover(hz,`<b>${r[0]}</b><br>${r[1]} · ${r[2]} boyut<br>
+      İskelet: ROC ${fmt(r[3])} ±${fmt(r[4],3)} · PR ${fmt(r[5])} · F1 ${fmt(r[6],3)}<br>
+      Rastgele: ROC ${fmt(r[7])} ±${fmt(r[8],3)} · PR ${fmt(r[9])} · F1 ${fmt(r[10],3)}`);
+    s.appendChild(hz);
+  });
+  const ti=mk('text',{x:(M.l+W-M.r)/2,y:H-M.b+6,'text-anchor':'middle',class:'ax'});
+  el('f1').appendChild(s);
+})();
+
+/* ---- Şekil 2: tahlil başına, 2 seri gruplu ---- */
+(function(){
+  legend(el('lg2'),[[C1,'ROC-AUC'],[C2,'PR-AUC']]);
+  const rows=[...D.t7].sort((a,b)=>a[1]-b[1]);
+  const W=1000,cw=78,M={t:30,r:16,b:66,l:46};
+  const H=340;
+  const sy=v=>H-M.b-v*(H-M.t-M.b);
+  const s=svg(W,H);
+  for(let v=0;v<=1.0001;v+=0.2){
+    s.appendChild(mk('line',{x1:M.l,x2:W-M.r,y1:sy(v),y2:sy(v),class:'gl'}));
+    const t=mk('text',{x:M.l-9,y:sy(v)+4,'text-anchor':'end',class:'ax'});
+    t.textContent=fmt1(v,1).replace('.',',');s.appendChild(t);
+  }
+  s.appendChild(mk('line',{x1:M.l,x2:W-M.r,y1:sy(0),y2:sy(0),class:'bl'}));
+  const bw=(W-M.l-M.r)/rows.length;
+  rows.forEach((r,i)=>{
+    const cx=M.l+i*bw+bw/2;
+    [[r[2],C1,-1],[r[3],C2,1]].forEach(([v,c,k])=>{
+      const w=16, x=cx+k*2-(k<0?w:0)+(k<0?-1:1);
+      s.appendChild(mk('rect',{x:x,y:sy(v),width:w,height:sy(0)-sy(v),rx:3,fill:c}));
+    });
+    const l1=mk('text',{x:cx,y:H-M.b+15,'text-anchor':'end',class:'ax',
+      transform:`rotate(-38 ${cx} ${H-M.b+15})`});
+    l1.textContent=r[0];s.appendChild(l1);
+    const l2=mk('text',{x:cx,y:M.t-12,'text-anchor':'middle',class:'ax','font-size':'9.5px'});
+    l2.textContent=fmt1(r[1],1)+'%';s.appendChild(l2);
+    const hz=mk('rect',{x:M.l+i*bw,y:M.t-22,width:bw,height:H-M.t-M.b+24,class:'hitz'});
+    hover(hz,`<b>${r[0]}</b><br>Pozitif oranı ${fmt1(r[1],2)}%<br>
+      İskelet: ROC ${fmt(r[2],3)} · PR ${fmt(r[3],3)} · F1 ${fmt(r[4],3)}<br>
+      Rastgele: ROC ${fmt(r[5],3)} · PR ${fmt(r[6],3)} · F1 ${fmt(r[7],3)}`);
+    s.appendChild(hz);
+  });
+  const ax=mk('text',{x:M.l,y:M.t-26,class:'ax','font-size':'9.5px'});
+  ax.textContent='↑ pozitif oranı';s.appendChild(ax);
+  el('f2').appendChild(s);
+})();
+
+/* ---- Şekil 3: F3 dağılım ---- */
+(function(){
+  const W=1000,H=330,M={t:24,r:120,b:52,l:62};
+  const xs=D.f3.map(r=>r[1]), ys=D.f3.map(r=>r[2]), sds=D.f3.map(r=>r[3]);
+  const xmin=100,xmax=1000;
+  const lo=Math.min(...D.f3.map((r,i)=>r[2]-r[3]))-0.01;
+  const hi=Math.max(...D.f3.map((r,i)=>r[2]+r[3]))+0.01;
+  const sx=v=>M.l+(v-xmin)/(xmax-xmin)*(W-M.l-M.r);
+  const sy=v=>H-M.b-(v-lo)/(hi-lo)*(H-M.t-M.b);
+  const s=svg(W,H);
+  [-0.05,0,0.05,0.10].forEach(v=>{
+    if(v<lo||v>hi)return;
+    const zero=v===0;
+    s.appendChild(mk('line',{x1:M.l,x2:W-M.r,y1:sy(v),y2:sy(v),
+      class:zero?'bl':'gl','stroke-dasharray':zero?'':'',
+      'stroke-width':zero?1.4:1}));
+    const t=mk('text',{x:M.l-9,y:sy(v)+4,'text-anchor':'end',class:'ax'});
+    t.textContent=(v>0?'+':'')+fmt1(v,2).replace('.',',');s.appendChild(t);
+  });
+  [100,200,300,400,500,600,700,800,900,1000].forEach(v=>{
+    s.appendChild(mk('line',{x1:sx(v),x2:sx(v),y1:M.t,y2:H-M.b,class:'gl'}));
+    const t=mk('text',{x:sx(v),y:H-M.b+17,'text-anchor':'middle',class:'ax'});
+    t.textContent=v;s.appendChild(t);
+  });
+  const xt=mk('text',{x:(M.l+W-M.r)/2,y:H-M.b+38,'text-anchor':'middle',class:'ax'});
+  xt.textContent='Tahlildeki pozitif (aktif) bileşik sayısı';s.appendChild(xt);
+  const yt=mk('text',{x:16,y:(M.t+H-M.b)/2,class:'ax','text-anchor':'middle',
+    transform:`rotate(-90 16 ${(M.t+H-M.b)/2})`});
+  yt.textContent='Paylaşım kazancı (ΔROC-AUC)';s.appendChild(yt);
+  const zl=mk('text',{x:W-M.r+8,y:sy(0)+4,class:'ax','font-size':'10px'});
+  zl.textContent='kazanç yok';s.appendChild(zl);
+  D.f3.forEach(r=>{
+    const cx=sx(r[1]),cy=sy(r[2]);
+    s.appendChild(mk('line',{x1:cx,x2:cx,y1:sy(r[2]-r[3]),y2:sy(r[2]+r[3]),
+      stroke:'var(--axis)','stroke-width':1.2}));
+    s.appendChild(mk('circle',{cx:cx,cy:cy,r:5.5,fill:r[2]>0?C1:C2,
+      stroke:'var(--surface-1)','stroke-width':2}));
+    if(['NR-PPAR-gamma','SR-MMP','NR-ER','SR-HSE','SR-p53'].includes(r[0])){
+      const t=mk('text',{x:cx+(r[0]==='SR-MMP'?-10:10),y:cy+(r[0]==='SR-HSE'?14:-9),
+        class:'vlab','font-size':'10px','text-anchor':r[0]==='SR-MMP'?'end':'start'});
+      t.textContent=r[0];s.appendChild(t);
+    }
+    const hz=mk('circle',{cx:cx,cy:cy,r:16,class:'hitz'});
+    hover(hz,`<b>${r[0]}</b><br>Pozitif örnek: ${r[1]}<br>
+      ΔROC-AUC: ${(r[2]>0?'+':'')}${fmt(r[2])} ± ${fmt(r[3],4)}<br>
+      Kazanan tohum: ${r[4]}/5`);
+    s.appendChild(hz);
+  });
+  const an=mk('text',{x:W-M.r-6,y:M.t+14,'text-anchor':'end',class:'ax','font-size':'10.5px'});
+  an.textContent='Spearman ρ = −0,685 (p = 0,014)';s.appendChild(an);
+  el('f3').appendChild(s);
+})();
+
+/* ---- Şekil 4: aile ablasyonu, ıraksayan ---- */
+(function(){
+  legend(el('lg4'),[[C1,'ROC-AUC etkisi'],[C2,'PR-AUC etkisi']]);
+  const rows=[...D.f4].sort((a,b)=>a[3]-b[3]);
+  const W=1000,rh=34,M={t:30,r:200,b:34,l:140};
+  const H=M.t+rows.length*rh+M.b;
+  const lim=0.026;
+  const sx=v=>M.l+(v+lim)/(2*lim)*(W-M.l-M.r);
+  const s=svg(W,H);
+  [-0.02,-0.01,0,0.01,0.02].forEach(v=>{
+    const zero=v===0;
+    s.appendChild(mk('line',{x1:sx(v),x2:sx(v),y1:M.t-10,y2:H-M.b,
+      class:zero?'bl':'gl','stroke-width':zero?1.4:1}));
+    const t=mk('text',{x:sx(v),y:M.t-16,'text-anchor':'middle',class:'ax'});
+    t.textContent=(v>0?'+':v<0?'−':'')+fmt1(Math.abs(v),2).replace('.',',');s.appendChild(t);
+  });
+  const hdr=mk('text',{x:sx(0),y:H-M.b+22,'text-anchor':'middle',class:'ax'});
+  hdr.textContent='← aile gerekli        aile gereksiz →';s.appendChild(hdr);
+  rows.forEach((r,i)=>{
+    const y=M.t+i*rh;
+    const lab=mk('text',{x:M.l-12,y:y+rh/2+4,'text-anchor':'end',class:'axt'});
+    lab.textContent=r[0];s.appendChild(lab);
+    const n=mk('text',{x:M.l-12,y:y+rh/2+15,'text-anchor':'end',class:'ax','font-size':'9.5px'});
+    n.textContent=D.fam.find(f=>f[0]===r[0])[1]+' tanımlayıcı';s.appendChild(n);
+    [[r[1],r[2],C1,0,r[5]],[r[3],r[4],C2,1,r[6]]].forEach(([v,ci,c,k,sig])=>{
+      const bh=9, by=y+4+k*11;
+      const a=Math.min(sx(0),sx(v)), w=Math.max(2,Math.abs(sx(v)-sx(0)));
+      s.appendChild(mk('rect',{x:a,y:by,width:w,height:bh,rx:3,fill:c,
+        opacity:sig?1:0.5}));
+      s.appendChild(mk('line',{x1:sx(v-ci),x2:sx(v+ci),y1:by+bh/2,y2:by+bh/2,
+        stroke:'var(--ink)','stroke-width':1.1,opacity:.5}));
+      const vl=mk('text',{x:v<0?a-7:a+w+7,y:by+bh-0.5,class:'vlab','font-size':'10px',
+        'text-anchor':v<0?'end':'start'});
+      vl.textContent=(v>0?'+':'−')+fmt(Math.abs(v),4)+(sig?' *':'');
+      s.appendChild(vl);
+    });
+    const hz=mk('rect',{x:0,y:y,width:W,height:rh,class:'hitz'});
+    const fm=D.fam.find(f=>f[0]===r[0]);
+    hover(hz,`<b>${r[0]}</b> — ${fm[1]} tanımlayıcı<br>${fm[2]}<br><br>
+      Çıkarınca ROC-AUC: ${(r[1]>0?'+':'')}${fmt(r[1])}${r[5]?' (anlamlı)':''}<br>
+      Çıkarınca PR-AUC: ${(r[3]>0?'+':'')}${fmt(r[3])}${r[6]?' (anlamlı)':''}<br>
+      Tek başına: ROC ${fmt(fm[3],3)} · PR ${fmt(fm[4],3)}`);
+    s.appendChild(hz);
+  });
+  const nt=mk('text',{x:W-M.r+10,y:M.t+6,class:'ax','font-size':'10px'});
+  nt.textContent='* Holm sonrası anlamlı';s.appendChild(nt);
+  const nt2=mk('text',{x:W-M.r+10,y:M.t+21,class:'ax','font-size':'10px'});
+  nt2.textContent='soluk çubuk: anlamsız';s.appendChild(nt2);
+  el('f4').appendChild(s);
+})();
+
+/* ---- Şekil 5: doyum eğrisi ---- */
+(function(){
+  const W=1000,H=300,M={t:26,r:150,b:56,l:62};
+  const sx=i=>M.l+i/(D.sat.length-1)*(W-M.l-M.r);
+  const lo=0.670,hi=0.795;
+  const sy=v=>H-M.b-(v-lo)/(hi-lo)*(H-M.t-M.b);
+  const s=svg(W,H);
+  for(let v=0.68;v<=0.7901;v+=0.02){
+    s.appendChild(mk('line',{x1:M.l,x2:W-M.r,y1:sy(v),y2:sy(v),class:'gl'}));
+    const t=mk('text',{x:M.l-9,y:sy(v)+4,'text-anchor':'end',class:'ax'});
+    t.textContent=fmt1(v,2).replace('.',',');s.appendChild(t);
+  }
+  s.appendChild(mk('line',{x1:M.l,x2:M.l,y1:M.t,y2:H-M.b,class:'bl'}));
+  // gölge bant
+  let up='',dn='';
+  D.sat.forEach((r,i)=>{up+=`${i?'L':'M'}${sx(i)},${sy(r[1]+r[2])}`});
+  [...D.sat].reverse().forEach((r,i)=>{const j=D.sat.length-1-i;dn+=`L${sx(j)},${sy(r[1]-r[2])}`});
+  s.appendChild(mk('path',{d:up+dn+'Z',fill:C1,opacity:.13}));
+  let p='';D.sat.forEach((r,i)=>{p+=`${i?'L':'M'}${sx(i)},${sy(r[1])}`});
+  s.appendChild(mk('path',{d:p,fill:'none',stroke:C1,'stroke-width':2,
+    'stroke-linejoin':'round'}));
+  D.sat.forEach((r,i)=>{
+    s.appendChild(mk('circle',{cx:sx(i),cy:sy(r[1]),r:5,fill:C1,
+      stroke:'var(--surface-1)','stroke-width':2}));
+    const t=mk('text',{x:sx(i),y:H-M.b+18,'text-anchor':'middle',class:'ax'});
+    t.textContent=r[0];s.appendChild(t);
+    const v=mk('text',{x:sx(i),y:sy(r[1])-13,'text-anchor':'middle',class:'vlab','font-size':'10px'});
+    v.textContent=fmt(r[1],3);s.appendChild(v);
+    const hz=mk('circle',{cx:sx(i),cy:sy(r[1]),r:18,class:'hitz'});
+    hover(hz,`<b>En iyi ${r[0]} tanımlayıcı</b><br>ROC-AUC ${fmt(r[1])} ± ${fmt(r[2],4)}`);
+    s.appendChild(hz);
+  });
+  // referans: orijinal 6
+  const rx=sx(0),ry=sy(D.satRef[1]);
+  s.appendChild(mk('circle',{cx:rx,cy:ry,r:5,fill:C2,
+    stroke:'var(--surface-1)','stroke-width':2}));
+  s.appendChild(mk('line',{x1:rx,x2:rx,y1:ry,y2:sy(D.sat[0][1]),
+    stroke:C2,'stroke-width':1.3,'stroke-dasharray':'3 3'}));
+  const rl=mk('text',{x:rx+12,y:ry+4,class:'vlab','font-size':'10.5px',fill:'var(--ink)'});
+  rl.textContent=`projenin orijinal 6 tanımlayıcısı: ${fmt(D.satRef[1],3)}`;s.appendChild(rl);
+  const hzr=mk('circle',{cx:rx,cy:ry,r:16,class:'hitz'});
+  hover(hzr,`<b>Projenin orijinal 6 tanımlayıcısı</b><br>
+    MolWt, MolLogP, TPSA, RingCount, NumHDonors, NumHAcceptors<br>
+    ROC-AUC ${fmt(D.satRef[1])} ± ${fmt(D.satRef[2],4)}<br>
+    Veriden seçilmiş en iyi 6'dan +0,0228 geride (p = 0,043)`);
+  s.appendChild(hzr);
+  const xt=mk('text',{x:(M.l+W-M.r)/2,y:H-M.b+40,'text-anchor':'middle',class:'ax'});
+  xt.textContent='Kullanılan tanımlayıcı sayısı (önem sırasına göre, yalnızca eğitimden)';
+  s.appendChild(xt);
+  const yl=mk('text',{x:16,y:(M.t+H-M.b)/2,class:'ax','text-anchor':'middle',
+    transform:`rotate(-90 16 ${(M.t+H-M.b)/2})`});
+  yl.textContent='Geçerleme ROC-AUC';s.appendChild(yl);
+  el('f5').appendChild(s);
+})();
+
+/* ---- Şekil 6: literatür karşılaştırması ---- */
+(function(){
+  legend(el('lg6'),[[C1,'İskelet bölmesi'],[C2,'Rastgele bölme']]);
+  const rows=D.t9;
+  const W=1000,rh=27,M={t:26,r:58,b:8,l:330};
+  const H=M.t+rows.length*rh+M.b;
+  const x0=0.70,x1=0.88, sx=v=>M.l+(v-x0)/(x1-x0)*(W-M.l-M.r);
+  const s=svg(W,H);
+  for(let v=0.70;v<=0.88001;v+=0.02){
+    s.appendChild(mk('line',{x1:sx(v),x2:sx(v),y1:M.t-8,y2:H-M.b,class:'gl'}));
+    const t=mk('text',{x:sx(v),y:M.t-13,'text-anchor':'middle',class:'ax'});
+    t.textContent=fmt1(v,2).replace('.',',');s.appendChild(t);
+  }
+  s.appendChild(mk('line',{x1:M.l,x2:M.l,y1:M.t-8,y2:H-M.b,class:'bl'}));
+  rows.forEach((r,i)=>{
+    const y=M.t+i*rh;
+    const lab=mk('text',{x:M.l-10,y:y+rh/2+4,'text-anchor':'end',
+      class:'axt','font-weight':r[5]?600:400,
+      fill:r[5]?'var(--ink)':'var(--ink-2)'});
+    lab.textContent=r[0];s.appendChild(lab);
+    [[r[1],r[2],C1,0],[r[3],r[4],C2,1]].forEach(([v,sd,c,k])=>{
+      if(v==null)return;
+      const bh=8,by=y+5+k*10;
+      s.appendChild(mk('rect',{x:M.l,y:by,width:Math.max(2,sx(v)-M.l),height:bh,rx:3,
+        fill:c,opacity:r[5]?1:0.55}));
+      if(sd)s.appendChild(mk('line',{x1:sx(v-sd),x2:sx(v+sd),y1:by+bh/2,y2:by+bh/2,
+        stroke:'var(--ink)','stroke-width':1.2,opacity:.55}));
+      const vl=mk('text',{x:sx(v)+8,y:by+bh-0.5,class:'vlab','font-size':'10px'});
+      vl.textContent=fmt(v,3);s.appendChild(vl);
+    });
+    const hz=mk('rect',{x:0,y:y,width:W,height:rh,class:'hitz'});
+    hover(hz,`<b>${r[0]}</b><br>${r[5]?'Bu çalışma (5 tohum)':'Yayımlanmış değer'}<br>
+      İskelet: ${fmt(r[1])}${r[2]?' ± '+fmt(r[2],4):''}<br>
+      Rastgele: ${r[3]!=null?fmt(r[3])+(r[4]?' ± '+fmt(r[4],4):''):'bildirilmemiş'}`);
+    s.appendChild(hz);
+  });
+  el('f6').appendChild(s);
+})();
+
+/* ============ TEMA + TABLO GÖRÜNÜMÜ ============ */
+el('thBtn').addEventListener('click',()=>{
+  const cur=document.documentElement.getAttribute('data-theme');
+  const dark=cur?cur==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+  document.documentElement.setAttribute('data-theme',dark?'light':'dark');
+});
+
+/* Şekillerin tablo karşılığı — erişilebilirlik gereği */
+const TBL={
+  f3:()=>`<table><thead><tr><th>Tahlil</th><th>Pozitif örnek</th><th>ΔROC-AUC</th>
+    <th>Std. sapma</th><th>Kazanan tohum</th></tr></thead><tbody>`+
+    D.f3.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td>
+    <td class="${r[2]>0?'pos':'neg'}">${(r[2]>0?'+':'')}${fmt(r[2])}</td>
+    <td>${fmt(r[3],4)}</td><td>${r[4]}/10</td></tr>`).join('')+`</tbody></table>`,
+  f4:()=>`<table><thead><tr><th>Aile</th><th>Tanımlayıcı</th><th>Çıkarınca ΔROC</th>
+    <th>Çıkarınca ΔPR</th><th>Tek başına ROC</th><th>Tek başına PR</th></tr></thead><tbody>`+
+    D.f4.map(r=>{const f=D.fam.find(x=>x[0]===r[0]);
+    return `<tr><td><code>${r[0]}</code></td><td>${f[1]}</td>
+    <td class="${r[1]<0?'neg':''}">${(r[1]>0?'+':'')}${fmt(r[1])}${r[5]?' *':''}</td>
+    <td class="${r[3]<0?'neg':''}">${(r[3]>0?'+':'')}${fmt(r[3])}${r[6]?' *':''}</td>
+    <td>${fmt(f[3],3)}</td><td>${fmt(f[4],3)}</td></tr>`}).join('')+`</tbody></table>`,
+  f5:()=>`<table><thead><tr><th>Tanımlayıcı sayısı</th><th>ROC-AUC</th><th>Std. sapma</th>
+    </tr></thead><tbody>`+
+    `<tr><td>6 <span class="sub">(projenin orijinal seçimi)</span></td>
+      <td>${fmt(D.satRef[1])}</td><td>${fmt(D.satRef[2],4)}</td></tr>`+
+    D.sat.map(r=>`<tr><td>${r[0]} <span class="sub">(en önemli)</span></td>
+    <td>${fmt(r[1])}</td><td>${fmt(r[2],4)}</td></tr>`).join('')+`</tbody></table>`
+};
+let tblOn=false;
+el('tblBtn').addEventListener('click',e=>{
+  tblOn=!tblOn;
+  e.target.setAttribute('aria-pressed',tblOn);
+  e.target.textContent=tblOn?'Şekillere dön':'Şekilleri tablo olarak göster';
+  ['f3','f4','f5'].forEach(id=>{
+    const n=el(id);
+    if(tblOn){n.dataset.svg=n.innerHTML;n.innerHTML=TBL[id]();}
+    else if(n.dataset.svg){n.innerHTML=n.dataset.svg;}
+  });
+  // Şekil 1, 2 ve 6 zaten Tablo IV, VII ve XII olarak sayfada mevcut
+  ['f1','f2','f6'].forEach(id=>{
+    const n=el(id);
+    if(tblOn){n.dataset.svg=n.innerHTML;
+      n.innerHTML=`<p style="font-size:12px;color:var(--ink-2);text-align:center;padding:14px">
+        Bu şeklin tablo karşılığı sayfada zaten mevcuttur
+        (${id==='f1'?'Tablo IV':id==='f2'?'Tablo VII':'Tablo XII'}).</p>`;}
+    else if(n.dataset.svg){n.innerHTML=n.dataset.svg;}
+  });
+});
+</script>
+</body>
+</html>

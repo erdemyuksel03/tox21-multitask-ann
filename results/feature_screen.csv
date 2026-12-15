@@ -1,0 +1,120 @@
+representation,dim,kind,model,config,valid_roc_auc,valid_pr_auc,sec,note
+morgan_r1_2048,1576,fp_binary,LogReg,C=0.003,0.7235190880072951,0.33302913564659786,0.4,"Morgan yaricap 1, 2048 bit, ikili"
+morgan_r1_2048,1576,fp_binary,LogReg,C=0.01,0.7365829066873174,0.3428765433892085,0.4,"Morgan yaricap 1, 2048 bit, ikili"
+morgan_r1_2048,1576,fp_binary,LogReg,C=0.03,0.7424134032009643,0.3406496492083917,0.4,"Morgan yaricap 1, 2048 bit, ikili"
+morgan_r1_2048,1576,fp_binary,LogReg,C=0.1,0.7420721549412853,0.32705446353480194,0.4,"Morgan yaricap 1, 2048 bit, ikili"
+morgan_r1_2048,1576,fp_binary,RF,max_features=sqrt,0.7496999735339869,0.3974028868544744,8.7,"Morgan yaricap 1, 2048 bit, ikili"
+morgan_r1_2048,1576,fp_binary,RF,max_features=0.1,0.7412352547570237,0.3926275184763463,18.4,"Morgan yaricap 1, 2048 bit, ikili"
+morgan_r1_2048,1576,fp_binary,MLP-B,MLP_B varsayilan,0.7725088847193077,0.34339336744730303,44.6,"Morgan yaricap 1, 2048 bit, ikili"
+morgan_r2_2048,2048,fp_binary,LogReg,C=0.003,0.7270066381336248,0.34607396541488805,0.5,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL)"
+morgan_r2_2048,2048,fp_binary,LogReg,C=0.01,0.7358771925804809,0.3475290078748193,0.5,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL)"
+morgan_r2_2048,2048,fp_binary,LogReg,C=0.03,0.7339252585834392,0.3406159597210127,0.5,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL)"
+morgan_r2_2048,2048,fp_binary,LogReg,C=0.1,0.7229452264926199,0.31878833551921737,0.6,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL)"
+morgan_r2_2048,2048,fp_binary,RF,max_features=sqrt,0.7312895012262396,0.39476598034811744,12.7,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL)"
+morgan_r2_2048,2048,fp_binary,RF,max_features=0.1,0.7412571538820715,0.38876613411661803,38.0,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL)"
+morgan_r2_2048,2048,fp_binary,MLP-B,MLP_B varsayilan,0.7466868276512589,0.2996918802954502,36.0,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL)"
+morgan_r3_2048,2048,fp_binary,LogReg,C=0.003,0.7267991672094611,0.34706204603078405,0.5,"Morgan yaricap 3, 2048 bit, ikili"
+morgan_r3_2048,2048,fp_binary,LogReg,C=0.01,0.7305860290918048,0.33871386268313786,0.6,"Morgan yaricap 3, 2048 bit, ikili"
+morgan_r3_2048,2048,fp_binary,LogReg,C=0.03,0.7215344625300544,0.3145584109782564,0.6,"Morgan yaricap 3, 2048 bit, ikili"
+morgan_r3_2048,2048,fp_binary,LogReg,C=0.1,0.7030466961146083,0.29028757878993067,0.7,"Morgan yaricap 3, 2048 bit, ikili"
+morgan_r3_2048,2048,fp_binary,RF,max_features=sqrt,0.7265068217770775,0.37676403730752567,14.3,"Morgan yaricap 3, 2048 bit, ikili"
+morgan_r3_2048,2048,fp_binary,RF,max_features=0.1,0.7322332032805955,0.3860665551192839,40.9,"Morgan yaricap 3, 2048 bit, ikili"
+morgan_r3_2048,2048,fp_binary,MLP-B,MLP_B varsayilan,0.7232510269214845,0.2875869611352353,31.4,"Morgan yaricap 3, 2048 bit, ikili"
+morgan_r2_1024,1024,fp_binary,LogReg,C=0.003,0.7178603322368673,0.33753516211587775,0.3,"Morgan yaricap 2, 1024 bit, ikili (hash cakismasi etkisi)"
+morgan_r2_1024,1024,fp_binary,LogReg,C=0.01,0.7239092996280959,0.33110686617159046,0.3,"Morgan yaricap 2, 1024 bit, ikili (hash cakismasi etkisi)"
+morgan_r2_1024,1024,fp_binary,LogReg,C=0.03,0.7193282137411884,0.3127264176241398,0.4,"Morgan yaricap 2, 1024 bit, ikili (hash cakismasi etkisi)"
+morgan_r2_1024,1024,fp_binary,LogReg,C=0.1,0.7057990911390911,0.28159770235774306,0.4,"Morgan yaricap 2, 1024 bit, ikili (hash cakismasi etkisi)"
+morgan_r2_1024,1024,fp_binary,RF,max_features=sqrt,0.7379138254232874,0.4024899872129368,6.5,"Morgan yaricap 2, 1024 bit, ikili (hash cakismasi etkisi)"
+morgan_r2_1024,1024,fp_binary,RF,max_features=0.1,0.7413096693035016,0.39379469670782014,12.8,"Morgan yaricap 2, 1024 bit, ikili (hash cakismasi etkisi)"
+morgan_r2_1024,1024,fp_binary,MLP-B,MLP_B varsayilan,0.7385706019201264,0.3013810896579457,39.5,"Morgan yaricap 2, 1024 bit, ikili (hash cakismasi etkisi)"
+morgan_r2_4096,4054,fp_binary,LogReg,C=0.003,0.736137173220463,0.3594624132122737,0.8,"Morgan yaricap 2, 4096 bit, ikili (hash cakismasi etkisi)"
+morgan_r2_4096,4054,fp_binary,LogReg,C=0.01,0.7486631333706342,0.3689934735919898,0.8,"Morgan yaricap 2, 4096 bit, ikili (hash cakismasi etkisi)"
+morgan_r2_4096,4054,fp_binary,LogReg,C=0.03,0.750067012526013,0.3715066574799744,0.8,"Morgan yaricap 2, 4096 bit, ikili (hash cakismasi etkisi)"
+morgan_r2_4096,4054,fp_binary,LogReg,C=0.1,0.7427595684591483,0.3621632641001528,0.9,"Morgan yaricap 2, 4096 bit, ikili (hash cakismasi etkisi)"
+morgan_r2_4096,4054,fp_binary,RF,max_features=sqrt,0.7526748099684711,0.3966384394094044,30.0,"Morgan yaricap 2, 4096 bit, ikili (hash cakismasi etkisi)"
+morgan_r2_4096,4054,fp_binary,RF,max_features=0.1,0.755438205151847,0.38320425697199695,119.8,"Morgan yaricap 2, 4096 bit, ikili (hash cakismasi etkisi)"
+morgan_r2_4096,4054,fp_binary,MLP-B,MLP_B varsayilan,0.7660737118799351,0.35174030257678335,77.1,"Morgan yaricap 2, 4096 bit, ikili (hash cakismasi etkisi)"
+morgan_r2_2048_count,2048,fp_count,LogReg,C=0.003,0.7144085652738587,0.289031358134685,14.5,"Morgan r2 2048, SAYIM: alt-yapi kac kez geciyor (var/yok degil)"
+morgan_r2_2048_count,2048,fp_count,LogReg,C=0.01,0.6975562776686567,0.270966653908707,20.0,"Morgan r2 2048, SAYIM: alt-yapi kac kez geciyor (var/yok degil)"
+morgan_r2_2048_count,2048,fp_count,LogReg,C=0.03,0.6842497596290964,0.2519598016681764,29.4,"Morgan r2 2048, SAYIM: alt-yapi kac kez geciyor (var/yok degil)"
+morgan_r2_2048_count,2048,fp_count,LogReg,C=0.1,0.6725125869787907,0.2359105378858265,42.1,"Morgan r2 2048, SAYIM: alt-yapi kac kez geciyor (var/yok degil)"
+morgan_r2_2048_count,2048,fp_count,RF,max_features=sqrt,0.7717736629983941,0.41807528115767917,13.5,"Morgan r2 2048, SAYIM: alt-yapi kac kez geciyor (var/yok degil)"
+morgan_r2_2048_count,2048,fp_count,RF,max_features=0.1,0.781614097120639,0.4126616724938789,37.5,"Morgan r2 2048, SAYIM: alt-yapi kac kez geciyor (var/yok degil)"
+morgan_r2_2048_count,2048,fp_count,MLP-B,MLP_B varsayilan,0.7499258678420557,0.33289594569317155,37.5,"Morgan r2 2048, SAYIM: alt-yapi kac kez geciyor (var/yok degil)"
+fcfp_r2_2048,1971,fp_binary,LogReg,C=0.003,0.7376581267340107,0.3394745363972818,0.4,Feature-Morgan (FCFP) r2 2048: atom kimligi yerine farmakofor tipi
+fcfp_r2_2048,1971,fp_binary,LogReg,C=0.01,0.7474700498380429,0.3493150335609276,0.4,Feature-Morgan (FCFP) r2 2048: atom kimligi yerine farmakofor tipi
+fcfp_r2_2048,1971,fp_binary,LogReg,C=0.03,0.7494106887534678,0.3613818252339469,0.5,Feature-Morgan (FCFP) r2 2048: atom kimligi yerine farmakofor tipi
+fcfp_r2_2048,1971,fp_binary,LogReg,C=0.1,0.7439664764881804,0.36060443949019566,0.5,Feature-Morgan (FCFP) r2 2048: atom kimligi yerine farmakofor tipi
+fcfp_r2_2048,1971,fp_binary,RF,max_features=sqrt,0.736080531965693,0.39199805909499036,10.6,Feature-Morgan (FCFP) r2 2048: atom kimligi yerine farmakofor tipi
+fcfp_r2_2048,1971,fp_binary,RF,max_features=0.1,0.7384393147547218,0.39266933373480906,29.8,Feature-Morgan (FCFP) r2 2048: atom kimligi yerine farmakofor tipi
+fcfp_r2_2048,1971,fp_binary,MLP-B,MLP_B varsayilan,0.7539397254437369,0.35283816861840406,42.2,Feature-Morgan (FCFP) r2 2048: atom kimligi yerine farmakofor tipi
+atompair_2048,2020,fp_binary,LogReg,C=0.003,0.7499979320670049,0.33093280901453553,0.9,Atom-pair: atom cifti + aralarindaki topolojik mesafe (kayip topoloji testi)
+atompair_2048,2020,fp_binary,LogReg,C=0.01,0.7464731639839468,0.33210769210467433,1.0,Atom-pair: atom cifti + aralarindaki topolojik mesafe (kayip topoloji testi)
+atompair_2048,2020,fp_binary,LogReg,C=0.03,0.735194671541551,0.32140176431009587,1.3,Atom-pair: atom cifti + aralarindaki topolojik mesafe (kayip topoloji testi)
+atompair_2048,2020,fp_binary,LogReg,C=0.1,0.7185813200481722,0.3043162226200543,1.6,Atom-pair: atom cifti + aralarindaki topolojik mesafe (kayip topoloji testi)
+atompair_2048,2020,fp_binary,RF,max_features=sqrt,0.7681594472821018,0.3882815597020304,7.5,Atom-pair: atom cifti + aralarindaki topolojik mesafe (kayip topoloji testi)
+atompair_2048,2020,fp_binary,RF,max_features=0.1,0.7668763586238844,0.38170187809709993,21.2,Atom-pair: atom cifti + aralarindaki topolojik mesafe (kayip topoloji testi)
+atompair_2048,2020,fp_binary,MLP-B,MLP_B varsayilan,0.7805817156159821,0.36598014280266855,49.8,Atom-pair: atom cifti + aralarindaki topolojik mesafe (kayip topoloji testi)
+atompair_2048_count,2006,fp_count,LogReg,C=0.003,0.7398486497774236,0.2804459049035873,20.7,"Atom-pair, sayim tabanli"
+atompair_2048_count,2006,fp_count,LogReg,C=0.01,0.7192076562432269,0.2575643303367176,30.1,"Atom-pair, sayim tabanli"
+atompair_2048_count,2006,fp_count,LogReg,C=0.03,0.7018982657211175,0.23446541563966272,41.9,"Atom-pair, sayim tabanli"
+atompair_2048_count,2006,fp_count,LogReg,C=0.1,0.6848840982538557,0.211854897824629,57.2,"Atom-pair, sayim tabanli"
+atompair_2048_count,2006,fp_count,RF,max_features=sqrt,0.7841712550037127,0.4214175286892247,8.8,"Atom-pair, sayim tabanli"
+atompair_2048_count,2006,fp_count,RF,max_features=0.1,0.7781580302939709,0.4129044767208427,28.2,"Atom-pair, sayim tabanli"
+atompair_2048_count,2006,fp_count,MLP-B,MLP_B varsayilan,0.7753127189178927,0.35953145401893866,19.1,"Atom-pair, sayim tabanli"
+torsion_2048,1527,fp_binary,LogReg,C=0.003,0.7173873818649815,0.2966296440984068,0.4,Topological torsion: 4 atomluk yollar (yerel bukulme/dizilim)
+torsion_2048,1527,fp_binary,LogReg,C=0.01,0.7245942016306017,0.30462684779951704,0.4,Topological torsion: 4 atomluk yollar (yerel bukulme/dizilim)
+torsion_2048,1527,fp_binary,LogReg,C=0.03,0.7215263898186381,0.3074397554819214,0.4,Topological torsion: 4 atomluk yollar (yerel bukulme/dizilim)
+torsion_2048,1527,fp_binary,LogReg,C=0.1,0.7082936583977496,0.2973906486879487,0.5,Topological torsion: 4 atomluk yollar (yerel bukulme/dizilim)
+torsion_2048,1527,fp_binary,RF,max_features=sqrt,0.7355510414611487,0.3783660297830671,9.5,Topological torsion: 4 atomluk yollar (yerel bukulme/dizilim)
+torsion_2048,1527,fp_binary,RF,max_features=0.1,0.7270392904080804,0.36248863251789204,26.2,Topological torsion: 4 atomluk yollar (yerel bukulme/dizilim)
+torsion_2048,1527,fp_binary,MLP-B,MLP_B varsayilan,0.7433325145222199,0.3460458805196675,33.4,Topological torsion: 4 atomluk yollar (yerel bukulme/dizilim)
+rdkitfp_2048,2048,fp_binary,LogReg,C=0.003,0.7308749205692187,0.33303685700281405,2.8,RDKit yol tabanli parmak izi (alternatif hash semasi)
+rdkitfp_2048,2048,fp_binary,LogReg,C=0.01,0.7273061369642795,0.3410290594950345,3.6,RDKit yol tabanli parmak izi (alternatif hash semasi)
+rdkitfp_2048,2048,fp_binary,LogReg,C=0.03,0.7173589731449003,0.329618839712063,4.5,RDKit yol tabanli parmak izi (alternatif hash semasi)
+rdkitfp_2048,2048,fp_binary,LogReg,C=0.1,0.7024404399696066,0.30595165970342686,6.0,RDKit yol tabanli parmak izi (alternatif hash semasi)
+rdkitfp_2048,2048,fp_binary,RF,max_features=sqrt,0.7185199433380652,0.326481099899155,7.8,RDKit yol tabanli parmak izi (alternatif hash semasi)
+rdkitfp_2048,2048,fp_binary,RF,max_features=0.1,0.7214731198029432,0.3397237447054105,21.6,RDKit yol tabanli parmak izi (alternatif hash semasi)
+rdkitfp_2048,2048,fp_binary,MLP-B,MLP_B varsayilan,0.7749459908410404,0.3679288947753161,55.7,RDKit yol tabanli parmak izi (alternatif hash semasi)
+maccs_167,162,special,LogReg,C=0.003,0.7110094679585383,0.28151693120910676,0.2,"MACCS: 167 elle tanimlanmis yapisal anahtar (yorumlanabilir, kucuk)"
+maccs_167,162,special,LogReg,C=0.01,0.7112040903441085,0.27845521669511336,0.2,"MACCS: 167 elle tanimlanmis yapisal anahtar (yorumlanabilir, kucuk)"
+maccs_167,162,special,LogReg,C=0.03,0.7085711733870063,0.2692366759740093,0.3,"MACCS: 167 elle tanimlanmis yapisal anahtar (yorumlanabilir, kucuk)"
+maccs_167,162,special,LogReg,C=0.1,0.7046528380936053,0.2580925741322772,0.3,"MACCS: 167 elle tanimlanmis yapisal anahtar (yorumlanabilir, kucuk)"
+maccs_167,162,special,RF,max_features=sqrt,0.7315418148366373,0.337227212026936,3.4,"MACCS: 167 elle tanimlanmis yapisal anahtar (yorumlanabilir, kucuk)"
+maccs_167,162,special,RF,max_features=0.1,0.7346383400191406,0.33899689880598577,3.5,"MACCS: 167 elle tanimlanmis yapisal anahtar (yorumlanabilir, kucuk)"
+maccs_167,162,special,MLP-B,MLP_B varsayilan,0.7577628192740985,0.32187777485424984,18.5,"MACCS: 167 elle tanimlanmis yapisal anahtar (yorumlanabilir, kucuk)"
+avalon_1024,1024,special,LogReg,C=0.003,0.7302342378401084,0.33643830853279705,0.6,Avalon parmak izi 1024 bit (bagimsiz kiyas)
+avalon_1024,1024,special,LogReg,C=0.01,0.7283347434055268,0.32662530698464504,0.7,Avalon parmak izi 1024 bit (bagimsiz kiyas)
+avalon_1024,1024,special,LogReg,C=0.03,0.7208836641173209,0.307422736472805,0.9,Avalon parmak izi 1024 bit (bagimsiz kiyas)
+avalon_1024,1024,special,LogReg,C=0.1,0.7087036126338967,0.277952967907267,1.2,Avalon parmak izi 1024 bit (bagimsiz kiyas)
+avalon_1024,1024,special,RF,max_features=sqrt,0.7492426599869956,0.3861225105184111,5.3,Avalon parmak izi 1024 bit (bagimsiz kiyas)
+avalon_1024,1024,special,RF,max_features=0.1,0.7595574041531216,0.3855874447289563,10.1,Avalon parmak izi 1024 bit (bagimsiz kiyas)
+avalon_1024,1024,special,MLP-B,MLP_B varsayilan,0.7598378615269583,0.3525354468479535,88.4,Avalon parmak izi 1024 bit (bagimsiz kiyas)
+desc_full,214,descriptor,LogReg,C=0.003,0.7589328237232823,0.276609889970727,1.3,"Tam RDKit tanimlayici seti (217 adet), parmak izi yok"
+desc_full,214,descriptor,LogReg,C=0.01,0.7602535674536554,0.28432087874361484,1.9,"Tam RDKit tanimlayici seti (217 adet), parmak izi yok"
+desc_full,214,descriptor,LogReg,C=0.03,0.7547348030147586,0.2829029157229449,2.6,"Tam RDKit tanimlayici seti (217 adet), parmak izi yok"
+desc_full,214,descriptor,LogReg,C=0.1,0.7458503696667657,0.2757689047840423,3.5,"Tam RDKit tanimlayici seti (217 adet), parmak izi yok"
+desc_full,214,descriptor,RF,max_features=sqrt,0.7857838651709566,0.4217322199382551,6.3,"Tam RDKit tanimlayici seti (217 adet), parmak izi yok"
+desc_full,214,descriptor,RF,max_features=0.1,0.7895711628290272,0.4211568923111251,7.8,"Tam RDKit tanimlayici seti (217 adet), parmak izi yok"
+desc_full,214,descriptor,MLP-B,MLP_B varsayilan,0.7988605334348368,0.36570569592578983,9.0,"Tam RDKit tanimlayici seti (217 adet), parmak izi yok"
+morgan_r2_2048+desc_full,2262,fp_binary+descriptor,LogReg,C=0.003,0.7657643113734821,0.2936413683968289,1.8,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL) + Tam RDKit tanimlayici seti (217 adet), parmak izi yok"
+morgan_r2_2048+desc_full,2262,fp_binary+descriptor,LogReg,C=0.01,0.7673785732777337,0.3046653525814796,2.5,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL) + Tam RDKit tanimlayici seti (217 adet), parmak izi yok"
+morgan_r2_2048+desc_full,2262,fp_binary+descriptor,LogReg,C=0.03,0.760423544021941,0.3052028245932476,3.3,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL) + Tam RDKit tanimlayici seti (217 adet), parmak izi yok"
+morgan_r2_2048+desc_full,2262,fp_binary+descriptor,LogReg,C=0.1,0.7487626299104887,0.3044482802508491,4.5,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL) + Tam RDKit tanimlayici seti (217 adet), parmak izi yok"
+morgan_r2_2048+desc_full,2262,fp_binary+descriptor,RF,max_features=sqrt,0.7888812490498541,0.4376374208010569,7.2,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL) + Tam RDKit tanimlayici seti (217 adet), parmak izi yok"
+morgan_r2_2048+desc_full,2262,fp_binary+descriptor,RF,max_features=0.1,0.7947889750452332,0.42796848789880565,23.4,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL) + Tam RDKit tanimlayici seti (217 adet), parmak izi yok"
+morgan_r2_2048+desc_full,2262,fp_binary+descriptor,MLP-B,MLP_B varsayilan,0.7992167026682836,0.36993094588727565,31.6,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL) + Tam RDKit tanimlayici seti (217 adet), parmak izi yok"
+morgan_r2_2048+atompair_2048,4068,fp_binary+fp_binary,LogReg,C=0.003,0.760235633134454,0.3561466462582495,1.3,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL) + Atom-pair: atom cifti + aralarindaki topolojik mesafe (kayip topoloji testi)"
+morgan_r2_2048+atompair_2048,4068,fp_binary+fp_binary,LogReg,C=0.01,0.7557609163903701,0.3583699346515736,1.5,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL) + Atom-pair: atom cifti + aralarindaki topolojik mesafe (kayip topoloji testi)"
+morgan_r2_2048+atompair_2048,4068,fp_binary+fp_binary,LogReg,C=0.03,0.7454700721974782,0.3494157272732288,1.8,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL) + Atom-pair: atom cifti + aralarindaki topolojik mesafe (kayip topoloji testi)"
+morgan_r2_2048+atompair_2048,4068,fp_binary+fp_binary,LogReg,C=0.1,0.7314864652876092,0.33544740427815434,2.1,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL) + Atom-pair: atom cifti + aralarindaki topolojik mesafe (kayip topoloji testi)"
+morgan_r2_2048+atompair_2048,4068,fp_binary+fp_binary,RF,max_features=sqrt,0.7753080009616794,0.4083959890508664,15.3,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL) + Atom-pair: atom cifti + aralarindaki topolojik mesafe (kayip topoloji testi)"
+morgan_r2_2048+atompair_2048,4068,fp_binary+fp_binary,RF,max_features=0.1,0.7806471472853836,0.39058804511424133,76.8,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL) + Atom-pair: atom cifti + aralarindaki topolojik mesafe (kayip topoloji testi)"
+morgan_r2_2048+atompair_2048,4068,fp_binary+fp_binary,MLP-B,MLP_B varsayilan,0.7802254037473633,0.3799921104993591,58.2,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL) + Atom-pair: atom cifti + aralarindaki topolojik mesafe (kayip topoloji testi)"
+morgan_r2_2048+fcfp_r2_2048,4019,fp_binary+fp_binary,LogReg,C=0.003,0.7512154322237884,0.3665331201898576,0.8,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL) + Feature-Morgan (FCFP) r2 2048: atom kimligi yerine farmakofor tipi"
+morgan_r2_2048+fcfp_r2_2048,4019,fp_binary+fp_binary,LogReg,C=0.01,0.7561150810869396,0.38109558489828693,0.9,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL) + Feature-Morgan (FCFP) r2 2048: atom kimligi yerine farmakofor tipi"
+morgan_r2_2048+fcfp_r2_2048,4019,fp_binary+fp_binary,LogReg,C=0.03,0.7532282017142906,0.3803381152545908,0.9,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL) + Feature-Morgan (FCFP) r2 2048: atom kimligi yerine farmakofor tipi"
+morgan_r2_2048+fcfp_r2_2048,4019,fp_binary+fp_binary,LogReg,C=0.1,0.7436974516050547,0.36118585747795,1.0,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL) + Feature-Morgan (FCFP) r2 2048: atom kimligi yerine farmakofor tipi"
+morgan_r2_2048+fcfp_r2_2048,4019,fp_binary+fp_binary,RF,max_features=sqrt,0.7590804682695974,0.42604328587436013,23.0,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL) + Feature-Morgan (FCFP) r2 2048: atom kimligi yerine farmakofor tipi"
+morgan_r2_2048+fcfp_r2_2048,4019,fp_binary+fp_binary,RF,max_features=0.1,0.7622989947835569,0.4156809158998182,99.9,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL) + Feature-Morgan (FCFP) r2 2048: atom kimligi yerine farmakofor tipi"
+morgan_r2_2048+fcfp_r2_2048,4019,fp_binary+fp_binary,MLP-B,MLP_B varsayilan,0.772425012702485,0.33627551439140274,32.5,"Morgan yaricap 2, 2048 bit, ikili (MEVCUT TEMEL) + Feature-Morgan (FCFP) r2 2048: atom kimligi yerine farmakofor tipi"

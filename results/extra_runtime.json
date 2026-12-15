@@ -1,0 +1,23 @@
+{
+  "scaffold_seed0/MLP-D": 102.6,
+  "scaffold_seed0/MLP-A-eq": 116.0,
+  "scaffold_seed1/MLP-D": 95.9,
+  "scaffold_seed1/MLP-A-eq": 97.5,
+  "scaffold_seed2/MLP-D": 126.6,
+  "scaffold_seed2/MLP-A-eq": 134.2,
+  "scaffold_seed3/MLP-D": 115.9,
+  "scaffold_seed3/MLP-A-eq": 98.2,
+  "scaffold_seed4/MLP-D": 119.9,
+  "scaffold_seed4/MLP-A-eq": 140.4,
+  "random_seed0/MLP-D": 117.1,
+  "random_seed0/MLP-A-eq": 119.8,
+  "random_seed1/MLP-D": 148.2,
+  "random_seed1/MLP-A-eq": 209.0,
+  "random_seed2/MLP-D": 121.5,
+  "random_seed2/MLP-A-eq": 125.4,
+  "random_seed3/MLP-D": 154.4,
+  "random_seed3/MLP-A-eq": 142.0,
+  "random_seed4/MLP-D": 138.4,
+  "random_seed4/MLP-A-eq": 127.2,
+  "TOTAL_sec": 2605.7
+}

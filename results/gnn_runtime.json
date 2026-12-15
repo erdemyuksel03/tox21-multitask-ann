@@ -1,0 +1,23 @@
+{
+  "scaffold_seed0/GNN": 133.0,
+  "scaffold_seed0/GNN-B": 112.9,
+  "scaffold_seed1/GNN": 124.3,
+  "scaffold_seed1/GNN-B": 103.5,
+  "scaffold_seed2/GNN": 82.8,
+  "scaffold_seed2/GNN-B": 109.6,
+  "scaffold_seed3/GNN": 180.8,
+  "scaffold_seed3/GNN-B": 117.5,
+  "scaffold_seed4/GNN": 103.0,
+  "scaffold_seed4/GNN-B": 102.3,
+  "random_seed0/GNN": 196.4,
+  "random_seed0/GNN-B": 64.5,
+  "random_seed1/GNN": 123.1,
+  "random_seed1/GNN-B": 150.5,
+  "random_seed2/GNN": 151.5,
+  "random_seed2/GNN-B": 183.0,
+  "random_seed3/GNN": 160.2,
+  "random_seed3/GNN-B": 169.8,
+  "random_seed4/GNN": 167.9,
+  "random_seed4/GNN-B": 189.6,
+  "TOTAL_sec": 2818.6
+}
