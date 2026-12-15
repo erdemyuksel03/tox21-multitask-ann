@@ -63,9 +63,11 @@ ortalaması ± standart sapma** olarak ROC-AUC'dir. Tüm sayılar
    (+0,013…+0,018). İskelet bölmesinde bu kazanç **kaybolur**. Yani cevap "evet"
    ya da "hayır" değil, "neye genellediğine bağlı"dır.
 2. **Temsil seçimi, model seçiminden daha önemlidir.** 217 RDKit tanımlayıcısı,
-   2048 bitlik Morgan parmak izini **on kat daha az özellikle** ve +0,042…+0,045
-   ROC-AUC farkla geçer. Bu, projede ölçülen en büyük tek kazançtır — paylaşım
-   etkisinin yaklaşık **on katı**.
+   2048 bitlik Morgan parmak izini **on kat daha az özellikle** (217'ye karşı
+   2048) ve iskelet bölmesinde +0,042…+0,045 ROC-AUC farkla geçer; on tohumun
+   onunda ve her model ailesinde. Bu, projede ölçülen en büyük tek kazançtır.
+   Karşılaştırma için: aynı bölmede paylaşım etkisi +0,006 dolayındadır ve
+   anlamlı değildir.
 3. **En iyi tek model bir sinir ağı değildir.** Rastgele orman, ROC-AUC'de
    çok-görevli ağla fiilen eşittir ama PR-AUC'de onu dört karşılaştırmanın
    dördünde de, on tohumun onunda da geçer. Bu bir sinir ağı dersi projesi için
