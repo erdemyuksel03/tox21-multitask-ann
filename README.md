@@ -228,7 +228,9 @@ Hızlı kontrol için çoğu betik `--seeds 0` kabul eder.
 ├── notebooks/
 │   └── tox21_multitask.ipynb         adım adım gösterim (Colab uyumlu)
 ├── splits/                           kaydedilmiş bölme dosyaları (10 tohum x 2 protokol)
-├── results/                          tüm metrikler (CSV/JSON)
+├── results/
+│   ├── README.md                     ★ hangi dosya hangi tura ait — ÖNCE BUNU OKUYUN
+│   └── ...                           tüm metrikler (CSV/JSON/NPZ)
 ├── figures/                          PNG, 300 dpi  (ESKİ TUR — yukarıdaki nota bakın)
 ├── reports/
 │   ├── paper/index.html              ★ GÜNCEL RAPOR
@@ -250,6 +252,13 @@ Hızlı kontrol için çoğu betik `--seeds 0` kabul eder.
 | `.venv/` | Ortam `requirements.txt` ile kurulur |
 
 Raporlardaki **her sayı**, depoda bulunan CSV/JSON dosyalarından üretilebilir.
+
+> ⚠️ `results/` klasöründe üç ayrı küme bir arada durur: güncel 10 tohumlu
+> manşet sonuçlar, hâlâ geçerli 5 tohumlu yan deneyler, ve yerini yenisine
+> bırakmış eski tur. Dosya adlarından ayırt edilmeleri zordur — bir sayıyı
+> kontrol etmeden önce **[`results/README.md`](results/README.md)** dosyasına
+> bakın. Eski tur, raporda belgelenen düzeltmelerin kanıt kaydı olduğu için
+> silinmemiştir.
 
 ## Modeller
 
