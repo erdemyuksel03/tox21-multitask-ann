@@ -16,6 +16,12 @@ data/tox21.csv.gz
 data/*.csv
 data/*.gz
 
+# Yazili raporlar ve uretilmis sekiller depoya dahil degildir.
+# Depo kod ve sayisal sonuclardan olusur; sekiller make_figures.py,
+# error_analysis.py ve analyze_gnn.py tarafindan yeniden uretilir.
+reports/
+figures/
+
 # Isletim sistemi / editor
 .DS_Store
 Thumbs.db

@@ -1,80 +1,97 @@
-# `results/` — hangi dosya hangi tura ait?
+# `results/` — dosya indeksi
 
-Bu klasörde **üç ayrı küme** var ve dosya adlarından ayırt edilmeleri zor.
-Bir sayıyı kontrol etmeden önce buraya bakın.
+Bu klasördeki her dosya bir betik tarafından üretilir. Aşağıda deney bazında
+gruplanmıştır.
 
-> **Kısa kural:** Raporun manşet sayıları için **yalnızca** `seeds10_merged_*`
-> dosyalarını kullanın. `summary_by_model.csv` gibi adı "özet" olan dosyalar
-> **eski tura** aittir.
+> **Ana karşılaştırma tablosu, güven aralıkları ve eşli testler için
+> `seeds10_merged_*` dosyalarını kullanın.** Bunlar 10 tohumun tamamını kapsar.
 
 ---
 
-## 1. Güncel — 10 tohum (manşet sonuçlar)
+## Ana karşılaştırma — 10 tohum
 
-Raporun ana karşılaştırma tablosu, güven aralıkları ve eşli testleri bunlardan gelir.
+Üreten: `analyze_seeds10.py` (girdi: `per_seed_means.csv`,
+`extra_per_seed_means.csv`, `feature_full_per_seed_means.csv`,
+`seeds10_per_seed_means.csv`)
 
 | Dosya | İçerik |
 |---|---|
-| `seeds10_merged_summary.csv` | **Ana özet tablo.** Model × temsil × protokol, 10 tohum ortalaması ± std ve %95 GA |
-| `seeds10_merged_per_seed_means.csv` | Her tohum için ham ortalamalar (eşli testlerin girdisi) |
+| `seeds10_merged_summary.csv` | Model × temsil × protokol; 10 tohum ortalaması ± std ve %95 GA |
+| `seeds10_merged_per_seed_means.csv` | Tohum başına ortalamalar (eşli testlerin girdisi) |
 | `seeds10_merged_paired_tests.csv` | Eşli t-testi, Wilcoxon, Holm düzeltmesi, Cohen d_z |
-| `seeds10_nadeau_bengio.csv` | Yukarıdakinin **ilişkili tohum düzeltmesi** uygulanmış hâli |
+| `seeds10_nadeau_bengio.csv` | Aynı testlerin ilişkili tohum düzeltmeli hâli |
 | `seed_overlap.csv` | Tohum çiftleri arasında paylaşılan test molekülü oranı |
 | `stereo_audit.csv` | Stereoizomer tekilleştirme denetimi |
-| `seeds10_leakage.csv` | Tohum 5–9 için sızıntı denetimi |
 
-Üretenler: `analyze_seeds10.py`, `analyze_seed_dependence.py`
+## Ana deneyler — tohum 0–4 ve 5–9
 
-## 2. Hâlâ geçerli yan deneyler — 5 tohum
+Üreten: `run_all.py`, `run_more_seeds.py`, `run_extra_models.py`, `make_figures.py`
 
-Bunlar 10 tohuma **çıkarılmadı**, ama yerlerini alan bir dosya da yok; raporda
-5 tohumlu olarak bildirilirler. Kanıt ağırlıkları manşet kollardan düşüktür.
+`per_seed_means.csv`, `per_task_results.csv`, `summary_by_model.csv`,
+`paired_tests.csv`, `combined_summary.csv`, `combined_per_task.csv`,
+`extra_*.csv`, `seeds10_per_seed_means.csv`, `seeds10_per_task.csv`,
+`seeds10_summary.csv`, `per_task_{roc_auc,pr_auc,f1}_{random,scaffold}.csv`,
+`per_task_metrics_numeric.csv`, `per_task_variability.csv`,
+`table_main_comparison.csv`, `table_main_with_gnn.csv`,
+`table_per_task_scaffold.csv`, `histories.json`, `extra_histories.json`,
+`runtime.json`, `seeds10_runtime.json`, `extra_runtime.json`
 
-| Dosya ailesi | Deney |
+> `per_seed_means.csv`, `extra_per_seed_means.csv` ve `seeds10_per_seed_means.csv`
+> yalnızca çıktı değil, `analyze_seeds10.py`'ın **girdisidir**; silinirse 10
+> tohumlu birleştirme çalışmaz.
+
+## Öznitelik ve temsil çalışması — 5 tohum
+
+Üreten: `run_feature_screen.py`, `run_feature_tuning.py`, `run_feature_full.py`,
+`run_descriptor_ablation.py`
+
+`feature_screen.csv`, `feature_tuning.csv`, `feature_selected_configs.json`,
+`feature_full_summary.csv`, `feature_full_per_seed_means.csv`,
+`feature_full_per_task.csv`, `feature_paired_tests.csv`,
+`feature_full_runtime.json`, `ablation_families.csv`,
+`ablation_family_tests.csv`, `ablation_permutation_importance.csv`,
+`ablation_saturation.csv`, `ablation_cost.csv`, `factorial_paired_tests.csv`
+
+## Grafik sinir ağı — 5 tohum
+
+Üreten: `run_gnn_tuning.py`, `run_gnn.py`, `analyze_gnn.py`,
+`analyze_bands_multiseed.py`
+
+`gnn_summary.csv`, `gnn_per_seed_means.csv`, `gnn_per_task_results.csv`,
+`gnn_paired_diffs.csv`, `gnn_band_paired_diffs.csv`,
+`gnn_similarity_bands.csv`, `gnn_similarity_bands_allseeds.csv`,
+`gnn_graph_stats.json`, `gnn_histories.json`, `gnn_runtime.json`, `tuning_gnn.csv`
+
+## Ek deneyler — 5 tohum
+
+| Deney | Dosyalar | Üreten |
+|---|---|---|
+| Veri azaltma (%12,5–100) | `lowdata_*.csv`, `lowdata_runtime.json` | `run_lowdata.py` |
+| Görev gruplaması + rastgele kontrol | `groups_*.csv`, `groups_runtime.json` | `run_task_groups.py` |
+| Topluluk (6 taban, 4 birleştirici) | `ensemble_*.csv` | `run_ensemble.py` |
+| Hata çözümlemesi | `worst_errors.csv`, `similarity_vs_error.csv` | `error_analysis.py` |
+
+## Veri kümesi ve denetimler
+
+| Dosya | İçerik |
 |---|---|
-| `ensemble_*` | Topluluk: 6 taban model, 4 birleştirici, hata ilişkileri |
-| `groups_*` | Görev gruplaması (NR/SR) + rastgele gruplama kontrolü |
-| `lowdata_*` | %12,5–100 veri azaltma eğrileri |
-| `ablation_*` | 217 tanımlayıcı, 8 aile, permütasyon önemi |
-| `gnn_*` | Grafik sinir ağı (GIN) sonuçları ve benzerlik bantları |
-| `feature_full_*`, `feature_screen.csv`, `feature_tuning.csv` | 7 parmak izi türü ve temsil taraması |
-| `feasibility_*` | Aşama 0 fizibilite (tek tohum) |
-| `consistency_masking.csv` | Maskeleme tutarlılığı denetimi (240 hücre × 8 model) |
-| `tuning_*.csv` | Hiperparametre taramaları (**yalnızca validation**) |
-| `class_imbalance_per_task.csv`, `task_stats.csv` | Veri kümesi istatistikleri (tohumdan bağımsız) |
-| `clean_dataset.csv` | Temizlenmiş veri (7.551 molekül, iskelet sütunu dahil) |
-| `model_cost.csv`, `*runtime*.json` | Parametre sayısı ve ölçülen süreler |
+| `clean_dataset.csv` | Temizlenmiş veri — 7.551 molekül, iskelet sütunu dahil |
+| `task_stats.csv` | Tahlil başına etiket/pozitif sayısı ve eksik oranı |
+| `class_imbalance_per_task.csv` | Tahlil başına `pos_weight` ve tavanın devrede olup olmadığı |
+| `seeds10_leakage.csv`, `leakage_checks.csv` | Bölme sızıntı denetimi (ortak SMILES / ortak iskelet) |
+| `consistency_masking.csv` | Maskeleme tutarlılığı: 240 hücre × 8 model |
+| `model_cost.csv` | Parametre sayısı ve koşu başına ölçülen süre |
+| `tuning_*.csv` | Hiperparametre taramaları — **yalnızca validation** |
+| `feasibility_*.csv`, `feasibility_meta.json` | Aşama 0 fizibilite (tek tohum) |
 
-## 3. ⚠️ Eski tur — 5 tohum, yerine yenisi geçti
-
-Bu dosyalar `seeds10_merged_*` tarafından **geçersiz kılınmıştır**. Silinmediler,
-çünkü raporda belgelenen iki düzeltmenin ve bir geri çekmenin kanıt kaydıdırlar:
-5 tohumla varılan sonuçların neden değiştiğini bu dosyalardan doğrulayabilirsiniz.
-
-| Dosya | Yerine bakılacak |
-|---|---|
-| `summary_by_model.csv` | `seeds10_merged_summary.csv` |
-| `per_seed_means.csv` | `seeds10_merged_per_seed_means.csv` |
-| `paired_tests.csv` | `seeds10_merged_paired_tests.csv` |
-| `per_task_results.csv`, `combined_per_task.csv` | `seeds10_merged_*` |
-| `combined_summary.csv`, `extra_summary.csv` | `seeds10_merged_summary.csv` |
-| `table_main_comparison.csv`, `table_main_with_gnn.csv` | `seeds10_merged_summary.csv` |
-| `per_task_roc_auc_*.csv`, `per_task_pr_auc_*.csv`, `per_task_f1_*.csv` | `seeds10_merged_*` |
-| `leakage_checks.csv` | `seeds10_leakage.csv` (tohum 0–4 için hâlâ geçerli) |
-| `seeds10_summary.csv`, `seeds10_per_task.csv`, `seeds10_per_seed_means.csv` | Bunlar **yalnızca tohum 5–9**'dur; tek başına kullanmayın, `seeds10_merged_*` ikisini birleştirir |
-
-> `figures/` klasöründeki 12 PNG de bu eski turdan üretilmiştir ve raporun güncel
-> manşet sonucunu göstermez. Güncel raporun şekilleri `reports/paper/index.html`
-> içinde SVG olarak çizilir.
-
-## 4. Tahmin dosyaları (`*.npz`)
+## Tahmin dosyaları (`*.npz`)
 
 140 dosya, ~24 MB. Her biri bir (deney, protokol, tohum) üçlüsü için ham tahmin
 olasılıklarını, gerçek etiketleri ve maskeyi tutar. Bunlar sayesinde **yeniden
-eğitim yapmadan** yeni bir metrik hesaplayabilirsiniz — örneğin zenginleştirme
-faktörü veya kalibrasyon eğrisi.
+eğitim yapmadan** yeni bir metrik hesaplanabilir — örneğin zenginleştirme faktörü
+veya kalibrasyon eğrisi.
 
-Satır sırası uyarısı: `random` protokolünde bölme indeksleri karıştırılmış
-sırada üretilir, kaydedilmiş bölme dosyalarından okunduğunda ise sıralıdır. Aynı
+**Satır sırası uyarısı.** `random` protokolünde bölme indeksleri karıştırılmış
+sırada üretilir; kaydedilmiş bölme dosyalarından okunduğunda ise sıralıdır. Aynı
 molekül kümesi, farklı satır sırası. Birden fazla dosyayı birleştirmeden önce
 `run_ensemble.py` içindeki hizalama mantığına bakın (satır 63–102).
