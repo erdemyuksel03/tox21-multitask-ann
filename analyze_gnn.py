@@ -43,6 +43,7 @@ plt.rcParams.update({
     "savefig.dpi": 300, "savefig.bbox": "tight",
 })
 os.makedirs("figures", exist_ok=True)
+os.makedirs("reports", exist_ok=True)   # taze klonda reports/ yoktur
 
 # ----------------------------------------------------------------------
 # 1. Sonuclari birlestir

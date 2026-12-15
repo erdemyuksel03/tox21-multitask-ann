@@ -62,6 +62,7 @@ plt.rcParams.update({
 })
 
 os.makedirs("figures", exist_ok=True)
+os.makedirs("reports", exist_ok=True)   # taze klonda reports/ yoktur
 res = pd.read_csv("results/per_task_results.csv")
 summary = pd.read_csv("results/summary_by_model.csv")
 stats = pd.read_csv("results/task_stats.csv")

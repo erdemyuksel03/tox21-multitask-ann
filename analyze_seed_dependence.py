@@ -45,6 +45,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SPLITS = os.path.join(ROOT, "splits")
 RESULTS = os.path.join(ROOT, "results")
 REPORTS = os.path.join(ROOT, "reports")
+os.makedirs(REPORTS, exist_ok=True)     # taze klonda reports/ yoktur
 
 PROTOCOLS = ["scaffold", "random"]
 SPLIT_COL_CANDIDATES = ("split", "fold", "set")

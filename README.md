@@ -41,19 +41,23 @@ bir değerlendirme altında da geçerli midir?**
 
 ## Sonuçlar
 
-İskelet bölmesinde, test setinde, **10 tohum** ortalaması ± standart sapma.
-Kaynak: [`results/seeds10_merged_summary.csv`](results/seeds10_merged_summary.csv)
+İskelet bölmesinde, test setinde, ortalama ± standart sapma. **† işaretli iki
+satır beş tohumdur**, diğerleri on tohum.
+
+Kaynak: [`results/seeds10_merged_summary.csv`](results/seeds10_merged_summary.csv);
+† satırlar [`results/gnn_summary.csv`](results/gnn_summary.csv) ve
+[`results/ensemble_summary.csv`](results/ensemble_summary.csv)
 
 | Model | Temsil | ROC-AUC | PR-AUC |
 |---|---|---|---|
 | Lojistik regresyon | Morgan-2048 | 0,728 ± 0,017 | 0,333 ± 0,016 |
 | Rastgele orman | Morgan-2048 | 0,735 ± 0,008 | 0,365 ± 0,020 |
-| MLP-A (tek-görevli) | Morgan-2048 | 0,719 ± 0,016 | 0,332 ± 0,019 |
+| MLP-A-eq (tek-görevli) | Morgan-2048 | 0,719 ± 0,016 | 0,332 ± 0,019 |
 | MLP-B (çok-görevli) | Morgan-2048 | 0,727 ± 0,013 | 0,313 ± 0,018 |
 | MLP-B (çok-görevli) | Morgan + 217 tanımlayıcı | 0,773 ± 0,012 | 0,358 ± 0,028 |
 | **Rastgele orman** | **Morgan + 217 tanımlayıcı** | **0,785 ± 0,014** | **0,419 ± 0,032** |
-| GNN-B (GIN + tanımlayıcı) | moleküler grafik | 0,780 ± 0,013 | 0,331 |
-| **Topluluk** (6 model, sıra ort.) | — | **0,806 ± 0,019** | **0,433** |
+| GNN-B (GIN + tanımlayıcı) † | moleküler grafik | 0,780 ± 0,013 | 0,331 ± 0,045 |
+| **Topluluk** (6 model, sıra ort.) † | — | **0,806 ± 0,019** | **0,433 ± 0,033** |
 
 **Bulgular**
 
@@ -107,49 +111,65 @@ Kaynak: MoleculeNet / DeepChem dağıtımı, orijinali Tox21 Data Challenge 2014
 
 ## Kullanım
 
-Betikler birbirine bağımlıdır; sıra önemlidir. Süreler 16 çekirdek CPU içindir ve
-`results/*runtime*.json` dosyalarına kaydedilmiştir. Tamamı yaklaşık **12 saat**.
+Betikler birbirine bağımlıdır; **sıra önemlidir** — aşağıdaki sıra, her betiğin
+girdisinin kendisinden önce üretilmesini sağlar.
 
-Hızlı deneme için çoğu betik `--seeds 0` kabul eder.
+Süreler 16 çekirdek CPU'da ölçülmüştür ve `results/*runtime*.json` dosyalarından
+okunur. Ölçülen toplam **≈ 7 saat**; buna hiperparametre ayarı dahil değildir
+(ayar betikleri süre kaydı tutmaz, kabaca +1,5 saat).
+
+24 betiğin 8'i `--seeds` argümanı kabul eder: `run_all`, `run_more_seeds`,
+`run_extra_models`, `run_feature_full`, `run_descriptor_ablation`, `run_gnn`,
+`run_lowdata`, `run_task_groups`. Diğerlerinde argüman yoktur.
+
+> ⚠️ `run_more_seeds.py --seeds 0` **kullanmayın**: tohum 0'ı `seeds10_*`
+> dosyalarına yazar, `analyze_seeds10.py` de onu `per_seed_means.csv` ile
+> birleştirir ve aynı tohum iki kez sayılır.
 
 ```bash
 # 0 — fizibilite
 python run_feasibility.py                   #   3 dk
 
 # 1 — hiperparametre ayari (YALNIZCA validation okunur)
-python run_tuning.py                        #  35 dk
-python run_tuning_extra.py                  #   6 dk
-python run_tuning_mlpd.py                   #   8 dk
+python run_tuning.py                        #  ~35 dk  (sure kaydi yok)
+python run_tuning_extra.py                  #   ~6 dk
+python run_tuning_mlpd.py                   #   ~8 dk
 
 # 2 — ana deneyler
-python run_all.py                           #  97 dk
-python run_more_seeds.py                    # 104 dk   tohum 5-9
-python run_extra_models.py                  #  86 dk   MLP-A-eq, MLP-D
+python run_all.py                           #  49 dk
+python run_extra_models.py                  #  43 dk   MLP-A-eq, MLP-D
 
 # 3 — oznitelik ve temsil calismasi
-python run_feature_screen.py                #  25 dk
-python run_feature_tuning.py                #  40 dk
-python run_feature_full.py                  # 227 dk
-python run_descriptor_ablation.py           #  55 dk
+#     (run_more_seeds.py, feature_selected_configs.json'a ihtiyac duydugu icin
+#      run_feature_tuning.py'den SONRA gelmelidir)
+python run_feature_screen.py                #  ~25 dk  (sure kaydi yok)
+python run_feature_tuning.py                #  ~40 dk
+python run_more_seeds.py                    # 104 dk   tohum 5-9
+python run_feature_full.py                  # 116 dk
+python run_descriptor_ablation.py           #  ~55 dk  (sure kaydi yok)
 
-# 4 — ek deneyler
-python run_lowdata.py                       #  49 dk
+# 4 — GNN eklentisi (torch_geometric gerekir)
+#     run_ensemble.py GNN tahminlerini taban model olarak kullandigi icin
+#     GNN bu asamada, topluluktan ONCE calisir
+python run_gnn_tuning.py                    #  ~30 dk  (sure kaydi yok)
+python run_gnn_tuning_extra.py              #  ~15 dk
+python run_gnn.py                           #  47 dk
+
+# 5 — ek deneyler
+python run_lowdata.py                       #  26 dk
 python run_task_groups.py                   #  39 dk
-python run_ensemble.py                      #   4 dk
-
-# 5 — GNN eklentisi (torch_geometric gerekir)
-python run_gnn_tuning.py                    #  30 dk
-python run_gnn_tuning_extra.py              #  15 dk
-python run_gnn.py                           #  92 dk
+python run_ensemble.py                      #   4 dk   6 taban model (GNN dahil)
 
 # 6 — cozumleme ve sekiller
+#     analyze_gnn.py, combined_per_task.csv'yi uretir; analyze_feedback.py onu
+#     okudugu icin analyze_gnn.py ONCE calismalidir
 python analyze_seeds10.py                   #   1 dk   10 tohum birlestirme + esli testler
 python analyze_seed_dependence.py           #   1 dk   tohum ortusmesi + Nadeau-Bengio
-python analyze_feedback.py                  #   2 dk
 python make_figures.py                      #   1 dk   -> figures/
 python error_analysis.py                    #   2 dk   -> figures/
 python analyze_gnn.py                       #   3 dk   -> figures/
 python analyze_bands_multiseed.py           #   2 dk   -> figures/
+python analyze_feedback.py                  #   2 dk   (analyze_gnn.py'den sonra)
 ```
 
 Ayar betikleri seçtikleri değerleri ekrana basar; bu değerler `src/config.py`
@@ -227,8 +247,12 @@ L = Σ (M ⊙ BCE(ŷ, y)) / Σ M
 
 Eksik etiketler maske ile **tam olarak sıfır gradyan** alır; payda, gözlenen
 etiket sayısıdır (`batch × 12` değil). Dengesizlik için görev başına
-`pos_weight = min(neg/pos, 10)`; bu tavan 12 tahlilin 8'inde devrededir
-([`results/class_imbalance_per_task.csv`](results/class_imbalance_per_task.csv)).
+`pos_weight = min(neg/pos, cap)` kullanılır. **Tavan kola göre değişir:**
+çok-görevli MLP-B ve MLP-C için `cap = 10`, tek-görevli MLP-A ve MLP-D için
+`cap = 50`. Veride en büyük `neg/pos` 39,84 olduğundan tavan çok-görevli kolda
+12 tahlilin 8'inde devreye girer, tek-görevli kolda ise **hiç girmez**
+([`results/class_imbalance_per_task.csv`](results/class_imbalance_per_task.csv),
+`src/config.py`).
 
 ### Değerlendirme protokolü
 
@@ -252,9 +276,14 @@ büyüktür.
 
 ## Tekrarlanabilirlik
 
-- Sabit tohumlar: `src/config.py` → `SEEDS`
-- Tüm bölmeler `splits/split_<protokol>_seed<tohum>.csv` olarak kayıtlıdır ve
-  betikler bunları **yeniden üretmez, okur**
+- Sabit tohumlar: ana deneyler `src/config.py` → `SEEDS = [0,1,2,3,4]`, ek beş
+  tohum `run_more_seeds.py` → `NEW_SEEDS = [5,...,9]`. 10 tohumlu sonuçlar
+  ikisinin `analyze_seeds10.py` ile birleştirilmesiyle elde edilir.
+- Bölmeler tohum verildiğinde **belirlenimcidir**. `run_all.py`,
+  `run_more_seeds.py` ve `run_feasibility.py` bölmeleri yeniden üretir ve
+  `splits/` altına **yazar**; GNN, öznitelik, veri azaltma, gruplama ve ablasyon
+  kolları ise `load_existing_split` ile kaydedilmiş CSV'leri **okur**, böylece
+  tam olarak aynı molekülleri görürler
 - Kütüphane sürümleri `requirements.txt` içinde sabitlenmiştir
 - Sızıntı denetimi her tohum için otomatiktir: iskelet protokolünde **0 ortak
   SMILES ve 0 ortak iskelet**
@@ -302,8 +331,12 @@ Yeniden eğitim gerektirenler:
 
 - [ ] **Gradient boosting** (XGBoost / LightGBM) — tabular tanımlayıcılarda
       rastgele ormanı geçmesi beklenir ve en iyi tek model şu an odur
-- [ ] **Focal loss veya PR-AUC vekil amacı** — `pos_weight` tavanı 12 tahlilin
-      8'inde devrede; sinir ağlarının PR-AUC açığının en olası nedeni budur
+- [ ] **Focal loss veya PR-AUC vekil amacı** — sinir ağlarının PR-AUC açığını
+      kapatmaya yönelik. **Not:** bu açığın `pos_weight` tavanından kaynaklandığı
+      hipotezi veriyle test edilmiş ve **desteklenmemiştir**: tavanın devrede
+      olduğu 8 tahlilde RF−MLP-B PR-AUC farkı 0,059, devrede olmadığı 4 tahlilde
+      0,063'tür. Dolayısıyla bu madde, nedeni bilinen bir sorunun çözümü değil,
+      açık uçlu bir denemedir
 - [ ] Yardımcı kolların 10 tohuma çıkarılması (sınırlama 4)
 - [ ] Halkasız molekülleri dağıtan bir iskelet bölme çeşidi
 - [ ] Kendi kendine denetimli ön eğitim; ToxCast/ClinTox/SIDER'a aktarım
