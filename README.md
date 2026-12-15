@@ -406,6 +406,10 @@ Tam liste raporun X. bölümündedir. Öne çıkanlar:
 
 ## Lisans ve kullanım
 
-Kod, ders projesi kapsamında eğitim amaçlı paylaşılmıştır. Tox21 verisi NIH/NCATS
-tarafından kamuya açık olarak dağıtılmaktadır ve bu depoda **yeniden
-dağıtılmamaktadır**.
+Depodaki **kod** [MIT lisansı](LICENSE) ile paylaşılmıştır; ders projesi
+kapsamında eğitim amaçlıdır.
+
+Lisans **yalnızca koda** uygulanır. **Tox21 veri kümesi** NIH/NCATS tarafından
+kamuya açık olarak dağıtılmaktadır, kendi koşulları geçerlidir ve bu depoda
+**yeniden dağıtılmamaktadır** — indirme komutu için [Veri](#veri) bölümüne bakın.
+Kaynak: <https://tripod.nih.gov/tox21/challenge/>
