@@ -17,6 +17,7 @@ Ankara Üniversitesi — COM4573 Yapay Sinir Ağları — Dönem Projesi
 
 - [Problem](#problem)
 - [Sonuçlar](#sonuçlar)
+- [Şekiller](#şekiller)
 - [Kurulum](#kurulum)
 - [Kullanım](#kullanım)
 - [Depo yapısı](#depo-yapısı)
@@ -60,6 +61,12 @@ Kaynak: [`results/seeds10_merged_summary.csv`](results/seeds10_merged_summary.cs
 | GNN-B (GIN + tanımlayıcı) † | moleküler grafik | 0,780 ± 0,013 | 0,331 ± 0,045 |
 | **Topluluk** (6 model, sıra ort.) † | — | **0,806 ± 0,019** | **0,433 ± 0,033** |
 
+![Test başarısı — 10 tohum](guncel%20resimler/s01_ana_karsilastirma.png)
+
+*Mavi noktalar iskelet bölmesini, turuncu halkalar rastgele bölmeyi gösterir;
+aradaki gri çizgi iyimserlik açığıdır. Tüm şekiller için aşağıdaki
+[Şekiller](#şekiller) bölümüne bakın.*
+
 **Bulgular**
 
 1. **Paylaşımın faydası koşulludur; koşul bölme protokolüdür.** Rastgele bölmede
@@ -79,6 +86,26 @@ Kaynak: [`results/seeds10_merged_summary.csv`](results/seeds10_merged_summary.cs
 
 **İyimserlik açığı 0,071:** aynı model rastgele bölmede 0,856 alır. Rastgele
 bölme, gerçek genelleme başarısını yaklaşık onda bir abartmaktadır.
+
+## Şekiller
+
+`make_figures_v2.py` tarafından 10 tohumlu sonuçlardan üretilir; hepsi
+[`guncel resimler/`](guncel%20resimler/) altındadır. Yeniden eğitim gerektirmez.
+
+| Şekil | Ne gösterir |
+|---|---|
+| [`s01`](guncel%20resimler/s01_ana_karsilastirma.png) | Ana karşılaştırma: 12 model × 2 protokol, ROC ve PR-AUC, %95 güven aralığı |
+| [`s02`](guncel%20resimler/s02_paylasim_kazanci_vs_pozitif.png) | Paylaşım kazancı, tahlildeki pozitif sayısına karşı (ρ = −0,685) |
+| [`s03`](guncel%20resimler/s03_2x2_faktoriyel.png) | 2×2 tasarım: paylaşım × temsil, ana etkileriyle |
+| [`s04`](guncel%20resimler/s04_tahlil_basina_guven_araligi.png) | Tahlil başına ROC/PR-AUC ve bootstrap güven aralıkları |
+| [`s05`](guncel%20resimler/s05_taban_oran_normalize_siralama.png) | Taban orana göre normalize edilince tahlil sıralamasının tersine dönüşü |
+| [`s06`](guncel%20resimler/s06_tarama_zenginlestirme.png) | Tarama bütçesi eğrisi ve zenginleştirme faktörü |
+| [`s07`](guncel%20resimler/s07_kalibrasyon.png) | Olasılık kalibrasyonu; Platt öncesi ve sonrası |
+| [`s08`](guncel%20resimler/s08_uygulanabilirlik_alani.png) | Başarının eğitim kümesine Tanimoto benzerliğiyle değişimi |
+| [`s09`](guncel%20resimler/s09_maliyet_fayda.png) | Eğitim süresine karşı başarı |
+
+> `figures/` klasöründeki 12 PNG **eski tura** (5 tohum, yalnızca Morgan) aittir,
+> güncel manşet sonucu yansıtmaz ve depoya dahil değildir.
 
 ## Kurulum
 
@@ -357,8 +384,9 @@ tahminler üzerinden hesaplanmıştır.
 
 Yeniden eğitim gerektirmeyenler:
 
-- [ ] `figures/` altındaki 12 eski PNG'nin yerini `guncel resimler/` aldı;
-      `make_figures.py`'ın da 10 tohumlu veriye taşınması
+- [ ] `make_figures.py`'ın 10 tohumlu veriye taşınması. Güncel şekiller
+      `make_figures_v2.py` ile üretiliyor; eski betik hâlâ 5 tohumlu turdan
+      çizdiği için `figures/` klasörü geride kalmış durumda
 - [ ] Notebook çıktılarının kaydedilmesi (`notebooks/tox21_multitask.ipynb`
       şu anda çıktısızdır ve eski tek-görevli bütçeyi gösterir)
 - [ ] Uygulanabilirlik alanı eşikleri — Tanimoto bantları hesaplıdır
