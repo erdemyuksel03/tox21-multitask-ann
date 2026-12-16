@@ -84,6 +84,25 @@ gruplanmıştır.
 | `tuning_*.csv` | Hiperparametre taramaları — **yalnızca validation** |
 | `feasibility_*.csv`, `feasibility_meta.json` | Aşama 0 fizibilite (tek tohum) |
 
+## Ek çözümlemeler — yeniden eğitim yok
+
+Üreten: `analyze_sharing_gain.py`, `analyze_screening.py`,
+`analyze_pertask_uncertainty.py`, `analyze_calibration.py`, `analyze_acyclic.py`,
+`analyze_rho_robustness.py`, `probe_boosting.py`
+
+| Dosya | İçerik |
+|---|---|
+| `sharing_gain_per_task.csv` | Tahlil başına paylaşım kazancı; her temsil ve model çifti için ayrı |
+| `sharing_gain_rho_summary.csv` | Aynısının Spearman ρ özeti — 144 kombinasyon. **Şekil 3'ün kaynağı ilk satırdadır** |
+| `screening_enrichment.csv` | precision@top-k, enrichment factor, maksimumun yüzdesi |
+| `screening_budget_curve.csv` | Bütçeye karşı bulunan pozitif oranı |
+| `pertask_lift.csv` | PR-AUC ÷ pozitif oranı — taban orana göre normalize başarı |
+| `pertask_bootstrap_ci.csv` | Tahlil başına ROC/PR için %95 bootstrap güven aralığı |
+| `calibration_metrics.csv` | Brier, ECE, Platt ve isotonic sonrası değerler |
+| `acyclic_decomposition.csv` | Halkasız moleküllerin bölme dağılımı, başarısı ve tanımlayıcı kayması |
+| `rho_robustness.csv` | ρ için jackknife, bootstrap, kısmi korelasyon |
+| `boosting_probe.csv` | HistGradientBoosting vs rastgele orman — **yalnızca validation** |
+
 ## Tahmin dosyaları (`*.npz`)
 
 140 dosya, ~24 MB. Her biri bir (deney, protokol, tohum) üçlüsü için ham tahmin

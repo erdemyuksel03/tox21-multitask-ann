@@ -22,6 +22,7 @@ Ankara Üniversitesi — COM4573 Yapay Sinir Ağları — Dönem Projesi
 - [Depo yapısı](#depo-yapısı)
 - [Yöntem](#yöntem)
 - [Tekrarlanabilirlik](#tekrarlanabilirlik)
+- [Ek çözümlemeler](#ek-çözümlemeler)
 - [Sınırlamalar](#sınırlamalar)
 - [Yol haritası](#yol-haritası)
 - [Referanslar](#referanslar)
@@ -170,7 +171,21 @@ python error_analysis.py                    #   2 dk   -> figures/
 python analyze_gnn.py                       #   3 dk   -> figures/
 python analyze_bands_multiseed.py           #   2 dk   -> figures/
 python analyze_feedback.py                  #   2 dk   (analyze_gnn.py'den sonra)
+
+# 7 — ek cozumlemeler (hepsi mevcut ciktilardan, yeniden egitim YOK)
+python analyze_sharing_gain.py              #   1 dk   paylasim kazanci + Spearman rho
+python analyze_screening.py                 #   2 dk   zenginlestirme faktoru, butce egrisi
+python analyze_pertask_uncertainty.py       #   3 dk   tahlil basina bootstrap GA + lift
+python analyze_calibration.py               #   2 dk   Brier, ECE, Platt/isotonic
+python analyze_acyclic.py                   #   2 dk   halkasiz molekul ayristirmasi
+python analyze_rho_robustness.py            #   1 dk   jackknife + bootstrap + kismi korelasyon
+python probe_boosting.py                    #   2 dk   HistGradientBoosting sondaji (YALNIZCA validation)
+python make_figures_v2.py                   #   1 dk   -> "guncel resimler/"
 ```
+
+> `make_figures_v2.py`, 10 tohumlu sonuclardan ve yukaridaki ek cozumlemelerden
+> dokuz sekil uretir ve bunlari **`guncel resimler/`** klasorune yazar.
+> `make_figures.py` ve `figures/` eski turdan kalmadir, oldugu gibi birakilmistir.
 
 Ayar betikleri seçtikleri değerleri ekrana basar; bu değerler `src/config.py`
 içine yazılır ve her birinin yanında onu seçen validation AUC'si kayıtlıdır.
@@ -207,7 +222,7 @@ içine yazılır ve her birinin yanında onu seçen validation AUC'si kayıtlıd
 | Ne | Neden |
 |---|---|
 | `data/tox21.csv.gz` | Yeniden dağıtılmaz; kaynağından indirilir (komut yukarıda) |
-| `figures/` | `make_figures.py`, `error_analysis.py` ve `analyze_gnn.py` tarafından üretilir |
+| `figures/` | Eski turdan kalma; `make_figures.py` tarafından üretilir. Güncel şekiller `guncel resimler/` altındadır ve depoya dahildir |
 | `reports/` | Yazılı rapor depo kapsamı dışındadır |
 | `.venv/` | `requirements.txt` ile kurulur |
 
@@ -305,9 +320,17 @@ büyüktür.
    7.426 düz yapıya iner. Rastgele bölmede 23 düz yapı hem eğitimde hem testte
    görünür. İskelet bölmesi etkilenmez (0 çakışma). Tautomer standardizasyonu
    yapılmamıştır.
-3. **İskelet bölmesinin yapısı.** Halka içermeyen 1.695 molekül (%22) tek bir
+3. **İskelet bölmesinin yapısı.** Halka içermeyen 1.695 molekül (%22,4) tek bir
    grup oluşturur ve bölmede bütün olarak eğitim kümesine gider; iskelet test
-   kümesinde halkasız molekül bulunmaz.
+   kümesinde **hiç halkasız molekül bulunmaz**. Bu etki ölçülmüştür
+   (`analyze_acyclic.py`) ve sonuç beklenenin tersidir: halkasız moleküller
+   **daha zordur** (rastgele protokolde 0,757'ye karşı 0,855 ROC-AUC, eşli,
+   *p* = 0,0036). Dolayısıyla iskelet test kümesi en zor %22'yi dışarıda bırakır
+   ve iskelet skoru bu ölçüde **iyimser taraflıdır** — "iskelet bölmesi kötümser
+   protokoldür" okumasının tersi yönde. Uyarı: bu alt kümenin pozitif oranı da
+   düşüktür (%3,4'e karşı %9,4), yani zorluk ile seyreklik iç içedir. Halkasız
+   moleküllerin *iskelet protokolü altındaki* başarısı ölçülememiştir; o tahminler
+   hiç üretilmemiştir.
 4. **Asimetrik tohum sayısı.** Ana karşılaştırmalar 10 tohumdur; GNN, tanımlayıcı
    ablasyonu, veri azaltma, görev gruplaması ve topluluk kolları 5 tohumdur.
 5. **Topluluğun kapsamı.** Taban model kümesi bir arama sonucu değildir ve
@@ -315,22 +338,34 @@ büyüktür.
 6. **Tek veri kümesi.** Tüm bulgular Tox21 üzerindedir; ToxCast, ClinTox veya
    SIDER'a aktarılabilirlik test edilmemiştir.
 
+## Ek çözümlemeler
+
+Aşağıdakiler ana deneylerden sonra, **yeniden eğitim yapılmadan**, kaydedilmiş
+tahminler üzerinden hesaplanmıştır.
+
+| Çözümleme | Sonuç | Dosya |
+|---|---|---|
+| **Tarama başarısı** | En üst %1'de kesinlik %77, rastgeleye göre **10,8 kat** zenginleştirme (iskelet bölmesi). Dar bütçede tek model, geniş bütçede topluluk öndedir | `screening_enrichment.csv`, `screening_budget_curve.csv` |
+| **Kalibrasyon** | Sinir ağları aşırı güvenli: çok-görevli MLP ortalama 0,31 olasılık verir, gerçek oran 0,10. Rastgele orman neredeyse kusursuz. Platt düzeltir (ECE 0,21→0,03) ve ROC/PR'ı **tam olarak değiştirmez** (Δ = 0,000). Isotonic zarar verir | `calibration_metrics.csv` |
+| **Taban orana göre başarı** | Ham PR-AUC yanıltıcıdır: normalize edilince tahlil sıralaması tersine döner (SR-MMP 1.→10., NR-PPAR-gamma 11.→3.) | `pertask_lift.csv` |
+| **Tahlil başına belirsizlik** | Bootstrap %95 GA'ları; PR-AUC aralıkları seyrek tahlillerde çok geniştir | `pertask_bootstrap_ci.csv` |
+| **Halkasız moleküller** | Daha zordurlar (0,757'ye karşı 0,855, *p* = 0,0036) ve iskelet test kümesinde hiç yoktur; bkz. sınırlama 3 | `acyclic_decomposition.csv` |
+| **ρ sağlamlığı** | ρ = −0,685; 12 jackknife'ın 11'inde *p* < 0,05, bootstrap GA [−0,797; −0,287] sıfırı içermez, `n_labeled` kontrol edilince kısmi ρ = −0,640 | `rho_robustness.csv` |
+| **Gradient boosting** | `HistGradientBoostingClassifier`, yalnızca validation, 3 tohum: üç varyant da rastgele ormanın altında (ΔROC −0,016…−0,021). Null sonuç | `boosting_probe.csv` |
+
 ## Yol haritası
 
 Yeniden eğitim gerektirmeyenler:
 
-- [ ] Zenginleştirme faktörü / precision@top-k — modelin önceliklendirme aracı
-      olarak başarısını ölçer; mevcut `results/*.npz` üzerinden hesaplanabilir
-- [ ] Halkasız molekül etkisinin ayrıştırılması (sınırlama 3)
-- [ ] Olasılık kalibrasyonu ve kalibrasyon eğrileri — ROC/PR sıralamaya dayalı
-      olduğu için bu metrikleri **artırmaz**, yalnızca yorumlanabilirliği düzeltir
-- [ ] Uygulanabilirlik alanı eşikleri (Tanimoto bantları hâlihazırda hesaplı)
-- [ ] Notebook çıktılarının kaydedilmesi
+- [ ] `figures/` altındaki 12 eski PNG'nin yerini `guncel resimler/` aldı;
+      `make_figures.py`'ın da 10 tohumlu veriye taşınması
+- [ ] Notebook çıktılarının kaydedilmesi (`notebooks/tox21_multitask.ipynb`
+      şu anda çıktısızdır ve eski tek-görevli bütçeyi gösterir)
+- [ ] Uygulanabilirlik alanı eşikleri — Tanimoto bantları hesaplıdır
+      (`similarity_vs_error.csv`), bir güven eşiğine çevrilmesi kalmıştır
 
 Yeniden eğitim gerektirenler:
 
-- [ ] **Gradient boosting** (XGBoost / LightGBM) — tabular tanımlayıcılarda
-      rastgele ormanı geçmesi beklenir ve en iyi tek model şu an odur
 - [ ] **Focal loss veya PR-AUC vekil amacı** — sinir ağlarının PR-AUC açığını
       kapatmaya yönelik. **Not:** bu açığın `pos_weight` tavanından kaynaklandığı
       hipotezi veriyle test edilmiş ve **desteklenmemiştir**: tavanın devrede
@@ -338,7 +373,7 @@ Yeniden eğitim gerektirenler:
       0,063'tür. Dolayısıyla bu madde, nedeni bilinen bir sorunun çözümü değil,
       açık uçlu bir denemedir
 - [ ] Yardımcı kolların 10 tohuma çıkarılması (sınırlama 4)
-- [ ] Halkasız molekülleri dağıtan bir iskelet bölme çeşidi
+- [ ] Halkasız molekülleri dağıtan bir iskelet bölme çeşidi (sınırlama 3)
 - [ ] Kendi kendine denetimli ön eğitim; ToxCast/ClinTox/SIDER'a aktarım
 
 ## Referanslar

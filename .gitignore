@@ -16,11 +16,17 @@ data/tox21.csv.gz
 data/*.csv
 data/*.gz
 
-# Yazili raporlar ve uretilmis sekiller depoya dahil degildir.
-# Depo kod ve sayisal sonuclardan olusur; sekiller make_figures.py,
-# error_analysis.py ve analyze_gnn.py tarafindan yeniden uretilir.
+# Yazili raporlar depo kapsami disindadir.
 reports/
+
+# figures/ ESKI turdan (5 tohum, yalnizca Morgan) kalmadir ve guncel manset
+# sonucu yansitmaz; make_figures.py ile yeniden uretilir. Guncel sekiller
+# "guncel resimler/" altindadir ve depoya DAHILDIR (make_figures_v2.py uretir).
 figures/
+
+# Surec gunlukleri -- calisma kaydi, teslim kapsami disinda
+results/overnight_log.md
+results/overnight_summary.md
 
 # Isletim sistemi / editor
 .DS_Store
